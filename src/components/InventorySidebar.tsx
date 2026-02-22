@@ -40,19 +40,19 @@ const InventorySidebar: React.FC<InventorySidebarProps> = ({
       )}
 
       <aside
-        className={`fixed md:relative h-screen md:h-auto bg-black border-r border-white/20 overflow-y-auto transition-all duration-300 z-50 md:z-0 ${isOpen ? 'w-72' : '-translate-x-full md:translate-x-0 w-72'
+        className={`fixed md:relative h-screen md:h-auto bg-white border-r border-gray-100 overflow-y-auto transition-all duration-300 z-50 md:z-0 ${isOpen ? 'w-72' : '-translate-x-full md:translate-x-0 w-72'
           }`}
       >
         <div className="p-6 space-y-6">
           <button
             onClick={onClose}
-            className="md:hidden absolute top-6 right-6 p-2 hover:bg-white/10 transition-colors"
+            className="md:hidden absolute top-6 right-6 p-2 hover:bg-gray-100 transition-colors rounded-full"
           >
-            <X className="h-5 w-5" />
+            <X className="h-5 w-5 text-gray-500" />
           </button>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-widest text-gray-400 mb-3">
+            <label className="block text-xs font-bold uppercase tracking-widest text-brand-orange mb-3">
               Search
             </label>
             <div className="relative">
@@ -62,20 +62,20 @@ const InventorySidebar: React.FC<InventorySidebarProps> = ({
                 placeholder="Search..."
                 value={searchTerm}
                 onChange={(e) => onSearchChange(e.target.value)}
-                className="w-full bg-black border border-white/20 pl-10 pr-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-white/40 transition-all duration-200"
+                className="w-full bg-gray-50 border border-gray-100 pl-10 pr-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-brand-orange transition-all duration-200 rounded-lg"
               />
             </div>
           </div>
 
           {filters.map((filter, index) => (
-            <div key={index}>
+            <div key={index} className="pt-4 border-t border-gray-50 first:border-t-0 first:pt-0">
               <button
                 onClick={() => setExpandedFilter(expandedFilter === filter.label ? null : filter.label)}
-                className="w-full flex items-center justify-between text-xs font-semibold uppercase tracking-widest text-gray-400 hover:text-white transition-colors py-2 px-0"
+                className="w-full flex items-center justify-between text-xs font-bold uppercase tracking-widest text-gray-800 hover:text-brand-orange transition-colors py-2 px-0"
               >
                 <span>{filter.label}</span>
                 <ChevronDown
-                  className={`h-4 w-4 transition-transform duration-200 ${expandedFilter === filter.label ? 'rotate-180' : ''
+                  className={`h-4 w-4 transition-transform duration-200 ${expandedFilter === filter.label ? 'rotate-180 text-brand-orange' : 'text-gray-400'
                     }`}
                 />
               </button>
@@ -85,10 +85,10 @@ const InventorySidebar: React.FC<InventorySidebarProps> = ({
                   <select
                     value={filter.value}
                     onChange={(e) => filter.onChange(e.target.value)}
-                    className="w-full bg-black border border-white/20 px-3 py-2 text-sm text-white focus:outline-none focus:border-white/40 transition-all duration-200"
+                    className="w-full bg-gray-50 border border-gray-100 px-3 py-2.5 text-sm text-gray-900 focus:outline-none focus:border-brand-orange transition-all duration-200 rounded-lg appearance-none cursor-pointer"
                   >
                     {filter.options.map((option) => (
-                      <option key={option} value={option} className="bg-black text-white">
+                      <option key={option} value={option} className="bg-white text-gray-900">
                         {option === 'all' ? `All ${filter.label}` : option}
                       </option>
                     ))}
@@ -100,7 +100,7 @@ const InventorySidebar: React.FC<InventorySidebarProps> = ({
 
           <button
             onClick={onReset}
-            className="w-full py-2 px-3 text-sm font-semibold uppercase tracking-widest bg-white/10 hover:bg-white/20 text-white border border-white/20 hover:border-white/40 transition-all duration-200 mt-8"
+            className="w-full py-3 px-3 text-sm font-bold uppercase tracking-widest bg-gray-50 hover:bg-black text-gray-500 hover:text-white border border-gray-100 transition-all duration-200 mt-8 rounded-lg"
           >
             Clear Filters
           </button>

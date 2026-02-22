@@ -111,7 +111,7 @@ export const AutomotiveForm = ({ automotive, onSubmit, onCancel }: AutomotiveFor
         </h2>
         <button
           onClick={onCancel}
-          className="text-gray-400 hover:text-gray-600 transition-colors"
+          className="text-white/80 hover:text-gray-600 transition-colors"
         >
           <X className="h-6 w-6" />
         </button>
@@ -123,7 +123,7 @@ export const AutomotiveForm = ({ automotive, onSubmit, onCancel }: AutomotiveFor
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-6 text-black">
+      <form onSubmit={handleSubmit} className="space-y-6 text-brand-orange">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Model *</label>

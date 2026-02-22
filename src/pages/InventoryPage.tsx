@@ -66,7 +66,7 @@ const InventoryPage: React.FC = () => {
   }, [searchTerm, selectedBrand, selectedStyle, vehicles]);
 
   return (
-    <div className="bg-black text-white min-h-screen pt-20 flex flex-col">
+    <div className="bg-white text-gray-900 min-h-screen pt-20 flex flex-col">
       <div className="flex flex-1">
         <InventorySidebar
           searchTerm={searchTerm}
@@ -97,11 +97,11 @@ const InventoryPage: React.FC = () => {
         />
 
         <div className="flex-1 w-full">
-          <div className="sticky top-20 z-30 px-6 py-4 bg-black border-b border-white/10">
+          <div className="sticky top-20 z-30 px-6 py-4 bg-white border-b border-gray-200">
             <div className="flex items-center justify-between">
               <button
                 onClick={() => setSidebarOpen(!sidebarOpen)}
-                className="md:hidden flex items-center gap-2 px-4 py-3 border-2 border-white/30 text-white hover:bg-white hover:text-black transition-all duration-300 font-semibold"
+                className="md:hidden flex items-center gap-2 px-4 py-3 border border-gray-200 text-gray-900 hover:bg-gray-50 hover:text-brand-orange transition-all duration-300 font-semibold rounded-sm"
               >
                 <Filter className="h-5 w-5" />
                 Filters
@@ -109,9 +109,9 @@ const InventoryPage: React.FC = () => {
               <div className="flex items-center gap-2 ml-auto">
                 <button
                   onClick={() => setViewMode('compact')}
-                  className={`p-3 border-2 transition-all duration-300 ${viewMode === 'compact'
-                    ? 'bg-white text-black border-white'
-                    : 'text-white border-white/30 hover:bg-white hover:text-black'
+                  className={`p-3 border rounded-sm transition-all duration-300 ${viewMode === 'compact'
+                    ? 'bg-gray-50 text-brand-orange border-gray-200'
+                    : 'text-gray-500 border-gray-200 hover:bg-gray-50 hover:text-brand-orange'
                     }`}
                   aria-label="Compact view"
                   aria-pressed={viewMode === 'compact'}
@@ -120,9 +120,9 @@ const InventoryPage: React.FC = () => {
                 </button>
                 <button
                   onClick={() => setViewMode('grid')}
-                  className={`p-3 border-2 transition-all duration-300 ${viewMode === 'grid'
-                    ? 'bg-white text-black border-white'
-                    : 'text-white border-white/30 hover:bg-white hover:text-black'
+                  className={`p-3 border rounded-sm transition-all duration-300 ${viewMode === 'grid'
+                    ? 'bg-gray-50 text-brand-orange border-gray-200'
+                    : 'text-gray-500 border-gray-200 hover:bg-gray-50 hover:text-brand-orange'
                     }`}
                   aria-label="Grid view"
                   aria-pressed={viewMode === 'grid'}
@@ -133,12 +133,12 @@ const InventoryPage: React.FC = () => {
             </div>
           </div>
 
-          <section ref={resultsRef} className="py-8 px-6 bg-black">
+          <section ref={resultsRef} className="py-8 px-6 bg-gray-50">
             <div className="max-w-7xl mx-auto">
               {loading ? (
                 <div className="text-center py-20">
-                  <div className="animate-spin border-4 border-white border-t-transparent h-12 w-12 mx-auto mb-4"></div>
-                  <p className="text-xl text-gray-300">Loading our premium collection...</p>
+                  <div className="animate-spin border-4 border-gray-300 border-t-brand-orange h-12 w-12 mx-auto mb-4"></div>
+                  <p className="text-xl text-gray-600">Loading our premium collection...</p>
                 </div>
               ) : (
                 <>
@@ -149,11 +149,11 @@ const InventoryPage: React.FC = () => {
                         {filteredVehicles.map((vehicle, index) => (
                           <div
                             key={vehicle.id}
-                            className="group bg-black border-2 border-white/10 overflow-hidden diagonal-cut flex items-stretch"
+                            className="group bg-white border border-gray-200 rounded-sm overflow-hidden flex items-stretch hover:shadow-md transition-all duration-300 hover:border-brand-orange"
                             style={{ animationDelay: `${index * 50}ms` }}
                           >
                             {/* Horizontal Row Image */}
-                            <div className="relative bg-black w-[120px] aspect-[4/5] flex-shrink-0 border-r border-white/10">
+                            <div className="relative bg-white w-[120px] aspect-[4/5] flex-shrink-0 border-r border-gray-100">
                               <img
                                 src={vehicle.primary_image}
                                 alt={vehicle.model}
@@ -166,10 +166,10 @@ const InventoryPage: React.FC = () => {
                                 <span className="text-[10px] font-black uppercase tracking-widest text-gray-500 mb-1 block">
                                   {vehicle.brand}
                                 </span>
-                                <h3 className="text-base font-black mb-1 line-clamp-1 text-white uppercase tracking-tight">
+                                <h3 className="text-base font-black mb-1 line-clamp-1 text-gray-900 uppercase tracking-tight">
                                   {vehicle.model}
                                 </h3>
-                                <div className="flex items-center gap-2 text-gray-400 font-bold text-[10px] tracking-wider">
+                                <div className="flex items-center gap-2 text-gray-600 font-bold text-[10px] tracking-wider">
                                   <span>{vehicle.year}</span>
                                   <span>•</span>
                                   <span>{vehicle.engine}</span>
@@ -178,7 +178,7 @@ const InventoryPage: React.FC = () => {
                               <div className="mt-4">
                                 <Link
                                   to={`/vehicle/${vehicle.id}`}
-                                  className="w-full bg-white text-black py-2 px-4 text-center block text-[10px] font-black uppercase tracking-widest hover:bg-black hover:text-white border-2 border-white transition-all duration-300"
+                                  className="w-full btn-primary py-2 px-4 text-center block text-[10px] font-black uppercase tracking-widest transition-all duration-300 rounded-sm"
                                 >
                                   View Details
                                 </Link>
@@ -193,10 +193,10 @@ const InventoryPage: React.FC = () => {
                         {filteredVehicles.map((vehicle, index) => (
                           <div
                             key={vehicle.id}
-                            className="group overflow-hidden card-hover transition-all duration-300 flex flex-col bg-black border border-white/10"
+                            className="group overflow-hidden card-hover transition-all duration-300 flex flex-col bg-white border border-gray-200 rounded-sm"
                             style={{ animationDelay: `${index * 100}ms` }}
                           >
-                            <div className="relative w-full aspect-[4/3] overflow-hidden bg-black">
+                            <div className="relative w-full aspect-[4/3] overflow-hidden bg-white border-b border-gray-100">
                               <img
                                 src={vehicle.primary_image}
                                 alt={vehicle.model}
@@ -206,10 +206,10 @@ const InventoryPage: React.FC = () => {
 
                             <div className="px-6 py-4 flex flex-col flex-1">
                               <div className="mb-4 flex-1">
-                                <h3 className="text-xl font-bold mb-1">
+                                <h3 className="text-xl font-bold mb-1 text-gray-900">
                                   {vehicle.model}
                                 </h3>
-                                <div className="flex items-center gap-2 text-gray-400 text-sm">
+                                <div className="flex items-center gap-2 text-gray-500 text-sm">
                                   <span className="font-semibold">{vehicle.brand}</span>
                                   <span>•</span>
                                   <span>{vehicle.year}</span>
@@ -233,10 +233,10 @@ const InventoryPage: React.FC = () => {
                         {filteredVehicles.map((vehicle, index) => (
                           <article
                             key={vehicle.id}
-                            className="inventory-card border-2 border-white bg-black overflow-hidden group transition-all duration-300"
+                            className="inventory-card border border-gray-200 rounded-sm bg-white overflow-hidden group transition-all duration-300 hover:border-brand-orange"
                             style={{ animationDelay: `${index * 80}ms` }}
                           >
-                            <div className="relative w-full aspect-[4/3] overflow-hidden bg-black">
+                            <div className="relative w-full aspect-[4/3] overflow-hidden bg-white border-b border-gray-100">
                               <img
                                 src={vehicle.primary_image}
                                 alt={vehicle.model}
@@ -245,10 +245,10 @@ const InventoryPage: React.FC = () => {
                             </div>
                             <div className="inventory-card-body px-4 py-4 gap-2">
                               <div className="space-y-1 flex-1">
-                                <h3 className="text-sm font-semibold line-clamp-1">
+                                <h3 className="text-sm font-semibold line-clamp-1 text-gray-900">
                                   {vehicle.model}
                                 </h3>
-                                <div className="flex flex-wrap items-center gap-1 text-[11px] text-gray-400">
+                                <div className="flex flex-wrap items-center gap-1 text-[11px] text-gray-500">
                                   <span className="font-semibold">{vehicle.brand}</span>
                                   <span>•</span>
                                   <span>{vehicle.year}</span>
@@ -272,22 +272,22 @@ const InventoryPage: React.FC = () => {
                         {filteredVehicles.map((vehicle, index) => (
                           <div
                             key={vehicle.id}
-                            className="group overflow-hidden card-hover transition-all duration-300 flex flex-col bg-black border border-white/10"
+                            className="group overflow-hidden card-hover transition-all duration-300 flex flex-col bg-white border border-gray-200 rounded-sm"
                             style={{ animationDelay: `${index * 80}ms` }}
                           >
-                            <div className="relative overflow-hidden aspect-[4/3] bg-black">
+                            <div className="relative overflow-hidden aspect-[4/3] bg-white border-b border-gray-100">
                               <img
                                 src={vehicle.primary_image}
                                 alt={vehicle.model}
-                                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 p-2"
                               />
                             </div>
                             <div className="p-4 flex flex-col flex-1">
                               <div className="mb-4 flex-1">
-                                <h3 className="text-xl font-bold mb-1">
+                                <h3 className="text-xl font-bold mb-1 text-gray-900">
                                   {vehicle.model}
                                 </h3>
-                                <div className="flex items-center gap-2 text-gray-400 text-sm">
+                                <div className="flex items-center gap-2 text-gray-500 text-sm">
                                   <span className="font-semibold">{vehicle.brand}</span>
                                   <span>•</span>
                                   <span>{vehicle.year}</span>
@@ -308,12 +308,12 @@ const InventoryPage: React.FC = () => {
 
                   {filteredVehicles.length === 0 && !loading && (
                     <div className="text-center py-20">
-                      <div className="border-2 border-white p-12 max-w-md mx-auto">
-                        <div className="w-16 h-16 mx-auto mb-6 bg-gray-800 text-white flex items-center justify-center">
+                      <div className="border border-gray-200 bg-white p-12 max-w-md mx-auto shadow-sm rounded-sm">
+                        <div className="w-16 h-16 mx-auto mb-6 bg-gray-50 text-gray-400 flex items-center justify-center rounded-full">
                           <Search className="h-8 w-8" />
                         </div>
-                        <h3 className="text-2xl font-bold mb-4">No Automotive Found</h3>
-                        <p className="text-gray-400 mb-6">Try adjusting your search criteria or browse all automotive</p>
+                        <h3 className="text-2xl font-bold mb-4 text-gray-900">No Automotive Found</h3>
+                        <p className="text-gray-500 mb-6">Try adjusting your search criteria or browse all automotive</p>
                         <button
                           onClick={() => {
                             setSearchTerm('');
@@ -332,18 +332,18 @@ const InventoryPage: React.FC = () => {
             </div>
           </section>
 
-          <section className="py-16 px-6 text-white bg-black">
+          <section className="py-16 px-6 text-gray-900 bg-white border-t border-gray-200">
             <div className="max-w-4xl mx-auto text-center">
-              <h2 className="font-display text-4xl md:text-5xl font-bold mb-6">
+              <h2 className="font-display text-4xl md:text-5xl font-bold mb-6 text-gray-900">
                 Can't Find What You're Looking For?
               </h2>
-              <p className="text-xl text-gray-300 mb-8">
+              <p className="text-xl text-gray-600 mb-8">
                 Our experts can help you find the perfect automotive or import your dream vehicle
               </p>
               <div className="flex flex-col sm:flex-row gap-6 justify-center">
                 <Link
                   to="/contact"
-                  className="bg-white text-black font-bold px-8 py-4 text-lg hover:bg-black hover:text-white border-2 border-white hover:scale-105 transition-all duration-300"
+                  className="btn-primary shadow-lg"
                 >
                   Contact Our Experts
                 </Link>
@@ -351,7 +351,7 @@ const InventoryPage: React.FC = () => {
                   onClick={() => {
                     const message = "Hi! I'm looking for a specific automotive. Can you help me find it or import it?";
                     const encodedMessage = encodeURIComponent(message);
-                    const whatsappUrl = `https://wa.me/96103052854?text=${encodedMessage}`;
+                    const whatsappUrl = `https://wa.me/96170994538?text=${encodedMessage}`;
                     window.open(whatsappUrl, '_blank');
                   }}
                   className="btn-secondary hover:scale-105 transition-all duration-300"

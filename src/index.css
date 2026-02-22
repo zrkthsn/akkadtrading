@@ -11,8 +11,8 @@
 body {
   font-family: 'Inter', sans-serif;
   font-weight: 500;
-  background: #000000;
-  color: #ffffff;
+  background: #ffffff;
+  color: #111827;
   line-height: 1.6;
   min-height: 100vh;
   overflow-x: hidden;
@@ -24,21 +24,21 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: #f8fafc;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #ffffff;
+  background: #cbd5e1;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #cccccc;
+  background: #94a3b8;
 }
 
 /* Selection styling */
 ::selection {
-  background: #ffffff;
-  color: #000000;
+  background: #f97316;
+  color: #ffffff;
 }
 
 /* Smooth scrolling */
@@ -52,6 +52,7 @@ html {
     opacity: 0;
     transform: translateY(50px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -63,6 +64,7 @@ html {
     opacity: 0;
     transform: translateX(-50px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -74,6 +76,7 @@ html {
     opacity: 0;
     transform: translateX(50px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -84,6 +87,7 @@ html {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -111,6 +115,7 @@ html {
     transform: translateX(100%);
     opacity: 0;
   }
+
   to {
     transform: translateX(0);
     opacity: 1;
@@ -122,6 +127,7 @@ html {
     transform: translateX(0);
     opacity: 1;
   }
+
   to {
     transform: translateX(100%);
     opacity: 0;
@@ -141,6 +147,7 @@ html {
   0% {
     transform: translateX(-100%);
   }
+
   100% {
     transform: translateX(300%);
   }
@@ -152,8 +159,8 @@ html {
 
 /* Button styles */
 .btn-primary {
-  background: #ffffff;
-  color: #000000;
+  background: #f97316;
+  color: #ffffff;
   font-weight: 800;
   padding: 16px 32px;
   border: none;
@@ -166,8 +173,8 @@ html {
 }
 
 .btn-primary:hover {
-  background: #000000;
-  color: #ffffff;
+  background: #ffffff;
+  color: #000000;
   border: 3px solid #ffffff;
   transform: translateY(-2px);
   box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
@@ -175,8 +182,8 @@ html {
 
 /* Smaller primary button variant for compact mobile grid cards */
 .btn-primary-sm {
-  background: #ffffff;
-  color: #000000;
+  background: #f97316;
+  color: #ffffff;
   font-weight: 800;
   padding: 8px 12px;
   border: none;
@@ -189,8 +196,8 @@ html {
 }
 
 .btn-primary-sm:hover {
-  background: #000000;
-  color: #ffffff;
+  background: #ffffff;
+  color: #000000;
   border: 2px solid #ffffff;
   transform: translateY(-1px);
   box-shadow: 0 4px 16px rgba(255, 255, 255, 0.2);
@@ -198,10 +205,10 @@ html {
 
 .btn-secondary {
   background: transparent;
-  color: #ffffff;
+  color: #111827;
   font-weight: 800;
   padding: 16px 32px;
-  border: 3px solid #ffffff;
+  border: 2px solid #d1d5db;
   cursor: pointer;
   transition: all 0.3s ease;
   text-transform: uppercase;
@@ -210,10 +217,11 @@ html {
 }
 
 .btn-secondary:hover {
-  background: #ffffff;
-  color: #000000;
+  background: transparent;
+  color: #f97316;
+  border-color: #f97316;
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 25px rgba(249, 115, 22, 0.15);
 }
 
 /* Card hover effects */
@@ -257,7 +265,7 @@ html {
   left: -50%;
   width: 200%;
   height: 200%;
-  background: 
+  background:
     linear-gradient(45deg, transparent 40%, rgba(255, 255, 255, 0.02) 50%, transparent 60%),
     linear-gradient(-45deg, transparent 40%, rgba(255, 255, 255, 0.02) 50%, transparent 60%);
   animation: geometricMove 20s linear infinite;
@@ -265,8 +273,13 @@ html {
 }
 
 @keyframes geometricMove {
-  0% { transform: translate(-50%, -50%) rotate(0deg); }
-  100% { transform: translate(-50%, -50%) rotate(360deg); }
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
 }
 
 /* Diagonal cuts */

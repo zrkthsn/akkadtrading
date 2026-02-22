@@ -85,7 +85,7 @@ export const AdminLeadsPage = () => {
                                     <div className="flex-1 space-y-4">
                                         <div className="flex items-center justify-between">
                                             <h3 className="text-xl font-bold text-gray-900">{lead.full_name}</h3>
-                                            <div className="flex items-center gap-2 text-xs text-gray-400">
+                                            <div className="flex items-center gap-2 text-xs text-white/80">
                                                 <Calendar className="h-3 w-3" />
                                                 {new Date(lead.created_at).toLocaleDateString()} at {new Date(lead.created_at).toLocaleTimeString()}
                                             </div>
@@ -122,12 +122,12 @@ export const AdminLeadsPage = () => {
                                             )}
 
                                             <div className="flex items-center gap-3 text-gray-600">
-                                                <div className="w-8 h-8 bg-black text-white rounded flex items-center justify-center">
+                                                <div className="w-8 h-8 bg-brand-orange text-white rounded flex items-center justify-center">
                                                     <ExternalLink className="h-4 w-4" />
                                                 </div>
                                                 <span className="font-medium text-gray-900">
                                                     {lead.product_name}
-                                                    <span className="text-xs ml-2 uppercase text-gray-400">({lead.product_type})</span>
+                                                    <span className="text-xs ml-2 uppercase text-white/80">({lead.product_type})</span>
                                                 </span>
                                             </div>
                                         </div>
@@ -136,7 +136,7 @@ export const AdminLeadsPage = () => {
                                     {/* Actions & Status */}
                                     <div className="flex flex-row md:flex-col justify-between items-end gap-3 min-w-[150px]">
                                         <div className="flex flex-col gap-2 w-full">
-                                            <label className="text-[10px] uppercase tracking-widest text-gray-400 font-bold">Status Control</label>
+                                            <label className="text-[10px] uppercase tracking-widest text-white/80 font-bold">Status Control</label>
                                             <select
                                                 value={lead.status}
                                                 onChange={(e) => handleStatusUpdate(lead.id, e.target.value as Lead['status'])}

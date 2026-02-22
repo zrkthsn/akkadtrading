@@ -111,7 +111,7 @@ export const AdminDashboardPage = () => {
             <div className="flex gap-4">
               <button
                 onClick={() => navigate('/admin/leads')}
-                className="flex items-center gap-2 bg-black text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition-colors"
+                className="flex items-center gap-2 bg-brand-orange text-white px-6 py-3 rounded-lg hover:bg-brand-orange transition-colors"
               >
                 <Eye className="h-5 w-5" />
                 View Leads

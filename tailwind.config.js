@@ -10,6 +10,7 @@ export default {
       },
       colors: {
         black: '#000000',
+        'brand-orange': '#f97316',
         white: '#ffffff',
         'custom-gray': '#71797E',
         gray: {

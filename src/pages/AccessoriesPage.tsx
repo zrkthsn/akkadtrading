@@ -61,7 +61,7 @@ const AccessoriesPage: React.FC = () => {
 
 
   return (
-    <div className="bg-black text-white min-h-screen pt-20 flex flex-col">
+    <div className="bg-white text-gray-900 min-h-screen pt-20 flex flex-col">
       <div className="flex flex-1">
         <InventorySidebar
           searchTerm={searchTerm}
@@ -92,27 +92,27 @@ const AccessoriesPage: React.FC = () => {
         />
 
         <div className="flex-1 w-full">
-          <div className="sticky top-20 z-30 px-6 py-4 bg-black border-b border-white/10">
+          <div className="sticky top-20 z-30 px-6 py-4 bg-white border-b border-gray-200">
             <div className="flex items-center justify-between">
               <button
                 onClick={() => setSidebarOpen(!sidebarOpen)}
-                className="md:hidden flex items-center gap-2 px-4 py-3 border-2 border-white/30 text-white hover:bg-white hover:text-black transition-all duration-300 font-semibold"
+                className="md:hidden flex items-center gap-2 px-4 py-3 border-2 border-gray-200 text-gray-900 hover:bg-gray-50 hover:text-brand-orange transition-all duration-300 font-semibold"
               >
                 <Filter className="h-5 w-5" />
                 Filters
               </button>
-              <div className="text-gray-400 text-sm ml-auto">
+              <div className="text-gray-600 text-sm ml-auto">
                 Showing {filteredAccessories.length} Results
               </div>
             </div>
           </div>
 
-          <section ref={resultsRef} className="py-8 px-6 bg-black">
+          <section ref={resultsRef} className="py-8 px-6 bg-gray-50">
             <div className="max-w-7xl mx-auto">
               {loading ? (
                 <div className="text-center py-20">
-                  <div className="animate-spin border-4 border-white border-t-transparent h-12 w-12 mx-auto mb-4"></div>
-                  <p className="text-xl text-gray-300">Loading accessories...</p>
+                  <div className="animate-spin border-4 border-gray-300 border-t-brand-orange h-12 w-12 mx-auto mb-4"></div>
+                  <p className="text-xl text-gray-600">Loading accessories...</p>
                 </div>
               ) : (
                 <>
@@ -120,11 +120,11 @@ const AccessoriesPage: React.FC = () => {
                     {filteredAccessories.map((accessory, index) => (
                       <div
                         key={accessory.id}
-                        className="group overflow-hidden card-hover hover:bg-gray-800 transition-all duration-300 flex flex-col border border-white/5 md:border-0"
+                        className="group overflow-hidden card-hover bg-white hover:bg-gray-50 transition-all duration-300 flex flex-col border border-gray-200 rounded-sm"
                         style={{ animationDelay: `${index * 100}ms` }}
                       >
                         {/* Grid image: Squared aspect ratio */}
-                        <div className="relative overflow-hidden bg-black aspect-square flex-shrink-0">
+                        <div className="relative overflow-hidden bg-white border-b border-gray-100 aspect-square flex-shrink-0">
                           <img
                             src={getImageUrl(accessory.primary_image)}
                             alt={accessory.name}
@@ -132,15 +132,15 @@ const AccessoriesPage: React.FC = () => {
                           />
                         </div>
 
-                        <div className="flex-1 p-1.5 md:p-3 flex flex-col">
-                          <div className="flex-1 mb-1.5 md:mb-2">
-                            <h3 className="text-[9px] md:text-base font-bold mb-0.5 line-clamp-2 md:line-clamp-1 text-white leading-tight">
+                        <div className="flex-1 p-3 md:p-4 flex flex-col">
+                          <div className="flex-1 mb-2 md:mb-3">
+                            <h3 className="text-xs md:text-base font-bold mb-1 line-clamp-2 md:line-clamp-1 text-gray-900 leading-tight">
                               {accessory.name}
                             </h3>
-                            <div className="flex flex-wrap items-center gap-0.5 md:gap-2 text-gray-400">
-                              <span className="font-semibold text-[8px] md:text-sm">{accessory.brand}</span>
-                              <span className="text-[8px] md:text-sm hidden md:inline">•</span>
-                              <span className="text-[8px] md:text-xs">{accessory.category}</span>
+                            <div className="flex flex-wrap items-center gap-1 md:gap-2 text-gray-500">
+                              <span className="font-semibold text-[10px] md:text-sm">{accessory.brand}</span>
+                              <span className="text-[10px] md:text-sm hidden md:inline">•</span>
+                              <span className="text-[10px] md:text-xs">{accessory.category}</span>
                             </div>
                           </div>
 
@@ -159,12 +159,12 @@ const AccessoriesPage: React.FC = () => {
 
               {filteredAccessories.length === 0 && !loading && (
                 <div className="text-center py-20">
-                  <div className="border-2 border-white p-12 max-w-md mx-auto">
-                    <div className="w-16 h-16 mx-auto mb-6 bg-gray-800 text-white flex items-center justify-center">
+                  <div className="border border-gray-200 bg-white p-12 max-w-md mx-auto shadow-sm rounded-sm">
+                    <div className="w-16 h-16 mx-auto mb-6 bg-gray-50 text-gray-400 flex items-center justify-center rounded-full">
                       <Search className="h-8 w-8" />
                     </div>
-                    <h3 className="text-2xl font-bold mb-4">No Accessories Found</h3>
-                    <p className="text-gray-400 mb-6">Try adjusting your search criteria or browse all accessories</p>
+                    <h3 className="text-2xl font-bold mb-4 text-gray-900">No Accessories Found</h3>
+                    <p className="text-gray-500 mb-6">Try adjusting your search criteria or browse all accessories</p>
                     <button
                       onClick={() => {
                         setSearchTerm('');
@@ -181,12 +181,12 @@ const AccessoriesPage: React.FC = () => {
             </div>
           </section>
 
-          <section className="py-16 px-6 text-white bg-black">
+          <section className="py-16 px-6 text-gray-900 bg-white border-t border-gray-200">
             <div className="max-w-4xl mx-auto text-center">
-              <h2 className="font-display text-4xl md:text-5xl font-bold mb-6">
+              <h2 className="font-display text-4xl md:text-5xl font-bold mb-6 text-gray-900">
                 Can't Find What You're Looking For?
               </h2>
-              <p className="text-xl text-gray-300 mb-8">
+              <p className="text-xl text-gray-600 mb-8">
                 Contact us for custom accessories or special orders
               </p>
               <div className="flex flex-col sm:flex-row gap-6 justify-center">
@@ -194,10 +194,10 @@ const AccessoriesPage: React.FC = () => {
                   onClick={() => {
                     const message = "Hi! I'm looking for specific automotive accessories. Can you help?";
                     const encodedMessage = encodeURIComponent(message);
-                    const whatsappUrl = `https://wa.me/96176433359?text=${encodedMessage}`;
+                    const whatsappUrl = `https://wa.me/96170994538?text=${encodedMessage}`;
                     window.open(whatsappUrl, '_blank');
                   }}
-                  className="bg-white text-black font-bold px-8 py-4 text-lg hover:bg-black hover:text-white border-2 border-white hover:scale-105 transition-all duration-300"
+                  className="btn-secondary"
                 >
                   Contact Us
                 </button>

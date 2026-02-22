@@ -16,11 +16,11 @@ const SEO: React.FC<SEOProps> = ({
     url,
     type = 'website'
 }) => {
-    const siteName = 'INVELTA';
-    const fullTitle = title ? `${title} | ${siteName}` : 'INVELTA - Premium Automotive Dealer in Lebanon';
+    const siteName = 'MANTASH AUTOMOTIVES';
+    const fullTitle = title ? `${title} | ${siteName}` : 'MANTASH AUTOMOTIVES - Premium Automotive Dealer in Lebanon';
     const defaultDescription = 'Premium imported automotive and accessories, curated for drivers in Lebanon. Explore our collection of high-performance vehicles, parts, and gear.';
     const defaultImage = '/social-preview.png'; // Homepage screenshot
-    const siteUrl = 'https://invelta.xyz';
+    const siteUrl = 'https://mantashautomotives.com';
 
     const seoData = {
         title: fullTitle,

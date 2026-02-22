@@ -63,10 +63,10 @@ const AccessoryDetailsPage: React.FC = () => {
 
     if (loading) {
         return (
-            <div className="bg-black text-white min-h-screen pt-20">
+            <div className="bg-white text-gray-900 min-h-screen pt-20">
                 <div className="max-w-7xl mx-auto px-6 py-20 text-center">
-                    <div className="animate-spin border-4 border-white border-t-transparent h-12 w-12 mx-auto mb-4"></div>
-                    <p className="text-xl text-gray-300">Loading accessory details...</p>
+                    <div className="animate-spin border-4 border-gray-300 border-t-brand-orange h-12 w-12 mx-auto mb-4 rounded-full"></div>
+                    <p className="text-xl text-gray-600">Loading accessory details...</p>
                 </div>
             </div>
         );
@@ -74,11 +74,11 @@ const AccessoryDetailsPage: React.FC = () => {
 
     if (error || !accessory) {
         return (
-            <div className="bg-black text-white min-h-screen pt-20">
-                <div className="max-w-4xl mx-auto px-6 py-20 text-center text-white">
-                    <div className="border-2 border-white p-12">
+            <div className="bg-white text-gray-900 min-h-screen pt-20 flex items-center justify-center">
+                <div className="max-w-4xl mx-auto px-6 py-20 text-center text-gray-900">
+                    <div className="border border-gray-200 bg-white p-12 shadow-sm rounded-sm">
                         <h1 className="text-4xl font-bold mb-6">Not Found</h1>
-                        <p className="text-gray-400 mb-8 text-lg">{error || 'Accessory could not be found.'}</p>
+                        <p className="text-gray-600 mb-8 text-lg">{error || 'Accessory could not be found.'}</p>
                         <Link to="/accessories" className="btn-primary inline-flex items-center gap-3">
                             <ArrowLeft className="h-5 w-5" />
                             Back to Accessories
@@ -90,7 +90,7 @@ const AccessoryDetailsPage: React.FC = () => {
     }
 
     return (
-        <div className="bg-black text-white min-h-screen pt-20">
+        <div className="bg-white text-gray-900 min-h-screen pt-20">
             <SEO
                 title={`${accessory.name} (${accessory.brand})`}
                 description={accessory.description}
@@ -99,78 +99,82 @@ const AccessoryDetailsPage: React.FC = () => {
                 type="article"
             />
 
-            <section className="py-12 px-6">
+            <section className="py-12 px-6 bg-white geometric-bg flex-grow">
                 <div className="max-w-7xl mx-auto">
-                    <Link to="/accessories" className="inline-flex items-center gap-3 text-gray-400 hover:text-white transition-colors mb-8 group">
-                        <ArrowLeft className="h-5 w-5 group-hover:-translate-x-1 transition-transform" />
+                    <Link to="/accessories" className="inline-flex items-center gap-2 text-gray-500 hover:text-brand-orange font-semibold transition-colors mb-6 md:mb-8 group text-sm">
+                        <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
                         <span>Back to Accessories</span>
                     </Link>
 
-                    <div className="grid lg:grid-cols-2 gap-16">
-                        <div className="space-y-6">
-                            <div className="relative border-2 border-white overflow-hidden group cursor-pointer" onClick={() => setIsFullscreen(true)}>
+                    <div className="grid lg:grid-cols-2 gap-16 items-start">
+                        <div className="space-y-6 animate-slide-left">
+                            <div className="relative border border-gray-200 bg-gray-50 overflow-hidden group cursor-pointer rounded-sm" onClick={() => setIsFullscreen(true)}>
                                 <img
                                     src={getImageUrl(allImages[currentImageIndex])}
                                     alt={accessory.name}
-                                    className="w-full h-64 md:h-[500px] object-contain transition-all duration-500"
+                                    className="w-full h-64 md:h-[500px] object-contain transition-all duration-500 p-4"
                                 />
 
                                 {allImages.length > 1 && (
                                     <>
-                                        <button onClick={(e) => { e.stopPropagation(); prevImage(); }} className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white text-black p-3 opacity-0 group-hover:opacity-100 transition-all duration-300">
+                                        <button onClick={(e) => { e.stopPropagation(); prevImage(); }} className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white text-brand-orange shadow-md p-3 opacity-0 group-hover:opacity-100 transition-all duration-300 rounded-sm hover:scale-110">
                                             <ChevronLeft className="h-6 w-6" />
                                         </button>
-                                        <button onClick={(e) => { e.stopPropagation(); nextImage(); }} className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white text-black p-3 opacity-0 group-hover:opacity-100 transition-all duration-300">
+                                        <button onClick={(e) => { e.stopPropagation(); nextImage(); }} className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white text-brand-orange shadow-md p-3 opacity-0 group-hover:opacity-100 transition-all duration-300 rounded-sm hover:scale-110">
                                             <ChevronRight className="h-6 w-6" />
                                         </button>
                                     </>
                                 )}
 
-                                <button onClick={(e) => { e.stopPropagation(); setIsFullscreen(true); }} className="absolute top-4 right-4 bg-white text-black p-3 opacity-0 group-hover:opacity-100 transition-all duration-300">
+                                <button onClick={(e) => { e.stopPropagation(); setIsFullscreen(true); }} className="absolute top-4 right-4 bg-white text-brand-orange shadow-md p-3 opacity-0 group-hover:opacity-100 transition-all duration-300 rounded-sm hover:scale-110">
                                     <Maximize2 className="h-5 w-5" />
                                 </button>
+
+                                <div className="absolute bottom-4 right-4 bg-white/90 backdrop-blur text-gray-900 shadow-sm px-4 py-2 text-sm font-semibold rounded-sm opacity-0 group-hover:opacity-100 transition-opacity">
+                                    {currentImageIndex + 1} / {allImages.length}
+                                </div>
                             </div>
 
                             {allImages.length > 1 && (
                                 <div className="grid grid-cols-5 gap-4">
                                     {allImages.map((image, index) => (
-                                        <button key={index} onClick={() => setCurrentImageIndex(index)} className={`border-2 transition-all ${currentImageIndex === index ? 'border-white' : 'border-white/30 opacity-50'}`}>
-                                            <img src={getImageUrl(image)} alt="" className="w-full h-20 object-cover" />
+                                        <button key={index} onClick={() => setCurrentImageIndex(index)} className={`relative overflow-hidden transition-all duration-300 rounded-sm bg-gray-50 flex items-center justify-center ${currentImageIndex === index ? 'border-2 border-brand-orange shadow-sm scale-105' : 'border border-gray-200 hover:scale-105 opacity-70 hover:opacity-100'}`}>
+                                            <img src={getImageUrl(image)} alt="" className="w-full h-20 object-contain p-1" />
                                         </button>
                                     ))}
                                 </div>
                             )}
                         </div>
 
-                        <div className="space-y-8">
+                        <div className="space-y-8 animate-slide-right">
                             <div>
-                                <h1 className="text-4xl font-bold mb-4">{accessory.name}</h1>
-                                <div className="flex items-center gap-4 text-gray-400 mb-6 font-semibold">
-                                    <span className="text-white bg-gray-800 px-3 py-1">{accessory.brand}</span>
+                                <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-gray-900 leading-tight">{accessory.name}</h1>
+                                <div className="flex items-center gap-3 text-gray-500 mb-6 text-sm md:text-base">
+                                    <span className="bg-brand-orange/10 text-brand-orange px-2 py-1 uppercase tracking-wider text-xs font-bold rounded-sm border border-brand-orange/20">{accessory.brand}</span>
                                     <span>•</span>
-                                    <span>{accessory.category}</span>
+                                    <span className="font-semibold">{accessory.category}</span>
                                 </div>
-                                <p className="text-gray-300 text-lg leading-relaxed">{accessory.description}</p>
+                                <p className="text-gray-600 text-lg leading-relaxed">{accessory.description}</p>
 
                                 {accessory.price && (
-                                    <div className="mt-6 text-3xl font-bold text-white">${accessory.price.toFixed(2)}</div>
+                                    <div className="mt-8 text-3xl font-bold text-gray-900">${accessory.price.toFixed(2)}</div>
                                 )}
                             </div>
 
-                            <div className="pt-6 border-t border-white/10">
-                                <button onClick={handleInquiry} className="btn-primary w-full py-4 text-lg font-bold hover:scale-105 transition-all duration-300">
+                            <div className="pt-8 border-t border-gray-200">
+                                <button onClick={handleInquiry} className="btn-primary shadow-lg rounded-sm w-full py-5 text-xl hover:scale-105 transition-all duration-300">
                                     💬 WhatsApp for Inquiry
                                 </button>
                             </div>
 
                             {accessory.specifications && Object.keys(accessory.specifications).length > 0 && (
-                                <div className="border-2 border-white p-6">
-                                    <h2 className="text-xl font-bold mb-4">Specifications</h2>
-                                    <div className="space-y-2">
+                                <div className="border border-gray-200 bg-gray-50 p-6 md:p-8 rounded-sm mt-8">
+                                    <h2 className="text-xl font-bold mb-6 text-gray-900">Specifications</h2>
+                                    <div className="space-y-3">
                                         {Object.entries(accessory.specifications).map(([key, value]) => (
-                                            <div key={key} className="flex justify-between border-b border-white/10 py-2">
-                                                <span className="text-gray-400">{key}</span>
-                                                <span className="font-semibold">{value}</span>
+                                            <div key={key} className="flex justify-between border-b border-gray-200 py-3 last:border-b-0">
+                                                <span className="text-gray-600 font-medium">{key}</span>
+                                                <span className="font-semibold text-gray-900">{value}</span>
                                             </div>
                                         ))}
                                     </div>
@@ -183,8 +187,8 @@ const AccessoryDetailsPage: React.FC = () => {
 
             {/* Fullscreen Modal */}
             {isFullscreen && (
-                <div className="fixed inset-0 z-50 bg-black flex items-center justify-center" onClick={() => setIsFullscreen(false)}>
-                    <button className="absolute top-6 right-6 text-white bg-white/10 p-4 hover:bg-white/20 transition-all">
+                <div className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex items-center justify-center group" onClick={() => setIsFullscreen(false)}>
+                    <button className="absolute top-6 right-6 text-white p-4 hover:scale-110 transition-all opacity-0 group-hover:opacity-100 z-50">
                         <X className="h-8 w-8" />
                     </button>
                     <img src={getImageUrl(allImages[currentImageIndex])} alt="" className="max-h-[85vh] max-w-[90vw] object-contain" onClick={(e) => e.stopPropagation()} />

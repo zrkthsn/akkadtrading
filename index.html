@@ -4,14 +4,21 @@
 <head>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/jpeg" href="/logo.jpg" />
+  <link rel="manifest" href="/manifest.json" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Mantash" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
 
   <!-- Primary Meta Tags -->
   <title>MANTASH AUTOMOTIVES - Premium Motorcycles Dealer in Lebanon</title>
   <meta name="title" content="MANTASH AUTOMOTIVES - Premium Motorcycles Dealer in Lebanon" />
   <meta name="description"
     content="Premium imported motorcycles and accessories, curated for riders in Lebanon. Explore our collection of high-performance bikes, parts, and gear." />
-  <meta name="keywords" content="motorcycles, Lebanon, import, export, bikes, accessories, parts, MANTASH AUTOMOTIVES" />
+  <meta name="keywords"
+    content="motorcycles, Lebanon, import, export, bikes, accessories, parts, MANTASH AUTOMOTIVES" />
   <meta name="author" content="MANTASH AUTOMOTIVES" />
 
   <!-- Open Graph / Facebook -->
@@ -40,6 +47,15 @@
 <body>
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(reg => console.log('SW registered!', reg))
+          .catch(err => console.log('SW registration failed!', err));
+      });
+    }
+  </script>
 </body>
 
 </html>

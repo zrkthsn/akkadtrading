@@ -28,8 +28,8 @@ interface Preferences {
 const INITIAL_MESSAGE: Message = {
     id: 'welcome',
     role: 'bot',
-    text: "Hello! Welcome to Mantash Automotives. To get started, what is your name?",
-    requiresInput: true
+    text: "Hello! Welcome to Mantash Automotive. How can I help you today?",
+    options: ['Bikes', 'Accessories', 'Parts']
 };
 
 const MOCK_DATABASE = {
@@ -117,27 +117,28 @@ export const AIChatbot: React.FC = () => {
             const currentPrefs = { ...preferences };
 
             if (step === 0) {
-                currentLead.name = text;
-                nextMsg = { id: Date.now().toString(), role: 'bot', text: `Nice to meet you, ${text}! Could we get your phone number?`, requiresInput: true };
+                currentPrefs.category = text;
+                nextMsg = { id: Date.now().toString(), role: 'bot', text: "Nice choice! To get started, what is your name?", requiresInput: true };
                 setStep(1);
             } else if (step === 1) {
-                currentLead.phone = text;
-                nextMsg = { id: Date.now().toString(), role: 'bot', text: "Thanks! And your email address?", requiresInput: true };
+                currentLead.name = text;
+                nextMsg = { id: Date.now().toString(), role: 'bot', text: `Nice to meet you, ${text}! Could we get your phone number?`, requiresInput: true };
                 setStep(2);
             } else if (step === 2) {
-                currentLead.email = text;
-                nextMsg = { id: Date.now().toString(), role: 'bot', text: "Perfect! How can I help you today?", options: ['Bikes', 'Accessories', 'Parts'] };
+                currentLead.phone = text;
+                nextMsg = { id: Date.now().toString(), role: 'bot', text: "Thanks! And your email address?", requiresInput: true };
                 setStep(3);
             } else if (step === 3) {
-                currentPrefs.category = text;
-                if (text === 'Bikes') {
-                    nextMsg = { id: Date.now().toString(), role: 'bot', text: "Are you a beginner or experienced?", options: ['Beginner', 'Experienced'] };
+                currentLead.email = text;
+                const category = currentPrefs.category;
+                if (category === 'Bikes') {
+                    nextMsg = { id: Date.now().toString(), role: 'bot', text: "Perfect! Now, are you a beginner or experienced?", options: ['Beginner', 'Experienced'] };
                     setStep(4);
-                } else if (text === 'Accessories') {
-                    nextMsg = { id: Date.now().toString(), role: 'bot', text: "What gear are you looking for?", options: ['Helmets', 'Jackets', 'Gloves'] };
+                } else if (category === 'Accessories') {
+                    nextMsg = { id: Date.now().toString(), role: 'bot', text: "Perfect! What gear are you looking for?", options: ['Helmets', 'Jackets', 'Gloves'] };
                     setStep(10);
                 } else {
-                    nextMsg = { id: Date.now().toString(), role: 'bot', text: "What kind of parts?", options: ['Exhaust', 'Brakes', 'Tires'] };
+                    nextMsg = { id: Date.now().toString(), role: 'bot', text: "Perfect! What kind of parts?", options: ['Exhaust', 'Brakes', 'Tires'] };
                     setStep(20);
                 }
             } else if (step === 4) {
@@ -216,7 +217,7 @@ export const AIChatbot: React.FC = () => {
     return (
         <div className="fixed bottom-6 right-6 z-50 pointer-events-none [&>*]:pointer-events-auto">
             {isOpen && (
-                <div className="absolute bottom-24 right-0 w-80 sm:w-96 bg-white border border-gray-200 shadow-2xl rounded-2xl overflow-hidden mb-4 animate-slide-up flex flex-col h-[500px]">
+                <div className="absolute bottom-0 right-0 w-80 sm:w-96 bg-white border border-gray-200 shadow-2xl rounded-2xl overflow-hidden animate-slide-up flex flex-col h-[500px]">
                     <div className="flex items-center justify-between p-4 bg-black text-white relative overflow-hidden">
                         <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
                         <div className="flex items-center space-x-3 relative z-10">
@@ -308,7 +309,7 @@ export const AIChatbot: React.FC = () => {
             )}
 
             <button onClick={() => setIsOpen(!isOpen)} className={`group relative transition-all duration-300 transform hover:scale-110 ${isOpen ? 'opacity-0 scale-75' : 'opacity-100 scale-100'}`}>
-                <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center p-3 border-4 border-brand-orange shadow-2xl overflow-hidden relative">
+                <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center p-2 border-2 border-brand-orange shadow-2xl overflow-hidden relative">
                     <img src="/logo.jpg" alt="Chat" className="w-full h-full object-contain mix-blend-multiply scale-110" />
                 </div>
                 <div className="absolute -top-1 -right-1 flex h-5 w-5 z-10">

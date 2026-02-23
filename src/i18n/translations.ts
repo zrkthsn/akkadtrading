@@ -75,7 +75,7 @@ export const translations: Translations = {
         'nav.hours.sunday': 'Sunday: 11AM-5PM',
         // Homepage
         'home.liveBadge': 'Live Update: New 2024 Collection Arrived',
-        'home.tagline': 'MANTASH AUTOMOTIVES',
+        'home.tagline': 'MANTASH MOTORCYCLES',
         'home.subtagline': 'Premium imported motorcycles and accessories, curated for riders in Lebanon.',
         'home.exploreCta': 'Explore Our Collection',
         'home.latestUpdates': 'Latest Updates & News',

@@ -4,8 +4,10 @@ import { Search, Filter } from 'lucide-react';
 import { partService, type Part } from '../lib/supabase';
 import { getImageUrl } from '../lib/imageUtils';
 import InventorySidebar from '../components/InventorySidebar';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const PartsPage: React.FC = () => {
+  const { t } = useLanguage();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedBrand, setSelectedBrand] = useState('all');
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -65,15 +67,15 @@ const PartsPage: React.FC = () => {
           onSearchChange={setSearchTerm}
           filters={[
             {
-              label: 'Brand',
-              placeholder: 'All Brands',
+              label: t('parts.filterBrand'),
+              placeholder: t('parts.allBrands'),
               options: brands,
               value: selectedBrand,
               onChange: setSelectedBrand,
             },
             {
-              label: 'Category',
-              placeholder: 'All Categories',
+              label: t('parts.filterCategory'),
+              placeholder: t('parts.allCategories'),
               options: categories,
               value: selectedCategory,
               onChange: setSelectedCategory,
@@ -96,10 +98,10 @@ const PartsPage: React.FC = () => {
                 className="md:hidden flex items-center gap-2 px-4 py-3 border-2 border-gray-200 text-gray-900 hover:bg-gray-50 hover:text-brand-orange transition-all duration-300 font-semibold"
               >
                 <Filter className="h-5 w-5" />
-                Filters
+                {t('parts.filterCategory')}
               </button>
               <div className="text-gray-600 text-sm ml-auto">
-                Showing {filteredParts.length} Results
+                {t('parts.inStock')} - {filteredParts.length}
               </div>
             </div>
           </div>
@@ -129,7 +131,7 @@ const PartsPage: React.FC = () => {
                           />
                           {!part.in_stock && (
                             <div className="absolute top-2 right-2 bg-gray-900 text-white px-2 py-1 text-[10px] md:text-xs font-bold rounded-sm">
-                              OUT OF STOCK
+                              {t('parts.outOfStock')}
                             </div>
                           )}
                         </div>
@@ -155,7 +157,7 @@ const PartsPage: React.FC = () => {
                             to={`/part/${part.id}`}
                             className="btn-primary w-full py-1 md:py-2 text-center block text-[9px] md:text-xs hover:scale-105 transition-all duration-300 mt-auto rounded-sm"
                           >
-                            Details
+                            {t('parts.inquireNow')}
                           </Link>
                         </div>
                       </div>
@@ -170,8 +172,8 @@ const PartsPage: React.FC = () => {
                     <div className="w-16 h-16 mx-auto mb-6 bg-gray-50 text-gray-400 flex items-center justify-center rounded-full">
                       <Search className="h-8 w-8" />
                     </div>
-                    <h3 className="text-2xl font-bold mb-4 text-gray-900">No Parts Found</h3>
-                    <p className="text-gray-500 mb-6">Try adjusting your search criteria or browse all parts</p>
+                    <h3 className="text-2xl font-bold mb-4 text-gray-900">{t('parts.noResults')}</h3>
+                    <p className="text-gray-500 mb-6">{t('parts.subtitle')}</p>
                     <button
                       onClick={() => {
                         setSearchTerm('');

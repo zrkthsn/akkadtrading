@@ -4,8 +4,10 @@ import { Search, Filter } from 'lucide-react';
 import { accessoryService, type Accessory } from '../lib/supabase';
 import { getImageUrl } from '../lib/imageUtils';
 import InventorySidebar from '../components/InventorySidebar';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const AccessoriesPage: React.FC = () => {
+  const { t } = useLanguage();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedBrand, setSelectedBrand] = useState('all');
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -68,15 +70,15 @@ const AccessoriesPage: React.FC = () => {
           onSearchChange={setSearchTerm}
           filters={[
             {
-              label: 'Brand',
-              placeholder: 'All Brands',
+              label: t('accessories.filterBrand'),
+              placeholder: t('accessories.allBrands'),
               options: brands,
               value: selectedBrand,
               onChange: setSelectedBrand,
             },
             {
-              label: 'Category',
-              placeholder: 'All Categories',
+              label: t('accessories.filterCategory'),
+              placeholder: t('accessories.allCategories'),
               options: categories,
               value: selectedCategory,
               onChange: setSelectedCategory,
@@ -99,10 +101,10 @@ const AccessoriesPage: React.FC = () => {
                 className="md:hidden flex items-center gap-2 px-4 py-3 border-2 border-gray-200 text-gray-900 hover:bg-gray-50 hover:text-brand-orange transition-all duration-300 font-semibold"
               >
                 <Filter className="h-5 w-5" />
-                Filters
+                {t('accessories.filterCategory')}
               </button>
               <div className="text-gray-600 text-sm ml-auto">
-                Showing {filteredAccessories.length} Results
+                {t('accessories.inStock')} - {filteredAccessories.length}
               </div>
             </div>
           </div>
@@ -148,7 +150,7 @@ const AccessoriesPage: React.FC = () => {
                             to={`/accessory/${accessory.id}`}
                             className="btn-primary w-full py-1 md:py-2 text-center block text-[9px] md:text-xs hover:scale-105 transition-all duration-300 mt-auto rounded-sm"
                           >
-                            Details
+                            {t('accessories.inquireNow')}
                           </Link>
                         </div>
                       </div>
@@ -163,8 +165,8 @@ const AccessoriesPage: React.FC = () => {
                     <div className="w-16 h-16 mx-auto mb-6 bg-gray-50 text-gray-400 flex items-center justify-center rounded-full">
                       <Search className="h-8 w-8" />
                     </div>
-                    <h3 className="text-2xl font-bold mb-4 text-gray-900">No Accessories Found</h3>
-                    <p className="text-gray-500 mb-6">Try adjusting your search criteria or browse all accessories</p>
+                    <h3 className="text-2xl font-bold mb-4 text-gray-900">{t('accessories.noResults')}</h3>
+                    <p className="text-gray-500 mb-6">{t('accessories.subtitle')}</p>
                     <button
                       onClick={() => {
                         setSearchTerm('');

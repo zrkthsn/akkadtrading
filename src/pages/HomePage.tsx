@@ -5,9 +5,11 @@ import { automotiveService, accessoryService, type AutomotiveItem, type Accessor
 import { getImageUrl } from '../lib/imageUtils';
 import SEO from '../components/SEO';
 import LeadCaptureModal from '../components/LeadCaptureModal';
+import { useLanguage } from '../contexts/LanguageContext';
 
 
 const HomePage: React.FC = () => {
+  const { t } = useLanguage();
   const [featuredVehicles, setFeaturedVehicles] = useState<AutomotiveItem[]>([]);
   const [featuredAccessories, setFeaturedAccessories] = useState<Accessory[]>([]);
   const [loading, setLoading] = useState(true);
@@ -105,7 +107,7 @@ const HomePage: React.FC = () => {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-orange opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-orange"></span>
               </span>
-              <span className="text-white text-xs font-bold tracking-widest uppercase">Live Update: New 2024 Collection Arrived</span>
+              <span className="text-white text-xs font-bold tracking-widest uppercase">{t('home.liveBadge')}</span>
               <ArrowRight className="h-3 w-3 text-white group-hover:translate-x-1 transition-transform" />
             </button>
           </div>
@@ -120,7 +122,7 @@ const HomePage: React.FC = () => {
 
           <div className="animate-slide-up delay-300">
             <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl mb-8 md:mb-12 text-gray-200 drop-shadow-md font-bold max-w-2xl leading-relaxed tracking-wide font-heading">
-              Premium imported automotive and accessories, curated for drivers in Lebanon.
+              {t('home.subtagline')}
             </p>
           </div>
 
@@ -129,7 +131,7 @@ const HomePage: React.FC = () => {
               to="/inventory"
               className="inline-flex items-center gap-3 md:gap-4 bg-brand-orange text-white font-black px-8 md:px-12 py-4 md:py-5 text-base md:text-xl hover:bg-white hover:text-brand-orange hover:scale-105 transition-all duration-300 font-heading tracking-widest diagonal-cut shadow-xl"
             >
-              <span>Explore Our Collection</span>
+              <span>{t('home.exploreCta')}</span>
               <ArrowRight className="h-5 w-5 md:h-6 md:w-6" />
             </Link>
           </div>
@@ -143,14 +145,14 @@ const HomePage: React.FC = () => {
             <div>
               <div className="flex items-center gap-3 text-brand-orange font-bold uppercase tracking-[0.3em] text-xs mb-4">
                 <span className="w-8 h-[2px] bg-brand-orange"></span>
-                Mantash Live
+                {t('home.latestLabel')}
               </div>
               <h2 className="font-display text-4xl md:text-5xl font-black text-gray-900 tracking-tight">
-                Latest Updates <span className="text-brand-orange">&</span> News
+                {t('home.latestUpdates')}
               </h2>
             </div>
             <p className="text-gray-500 font-medium max-w-md md:text-right">
-              Stay informed about our latest shipments, upcoming collections, and premium automotive events in Lebanon.
+              {t('home.newsSubtitle')}
             </p>
           </div>
 
@@ -160,11 +162,9 @@ const HomePage: React.FC = () => {
               <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
                 <Bot className="w-24 h-24 text-brand-orange" />
               </div>
-              <div className="text-brand-orange font-bold text-xs tracking-widest mb-4">FEBRUARY 22, 2024</div>
-              <h3 className="text-xl font-black text-gray-900 mb-4 group-hover:text-brand-orange transition-colors">2024 Premium Collection Now In Showroom</h3>
-              <p className="text-gray-600 mb-8 flex-1 leading-relaxed">
-                We are excited to announce the arrival of our latest imported collection. Featuring top brands and exclusive models ready for viewing.
-              </p>
+              <div className="text-brand-orange font-bold text-xs tracking-widest mb-4">{t('home.news1.date')}</div>
+              <h3 className="text-xl font-black text-gray-900 mb-4 group-hover:text-brand-orange transition-colors">{t('home.news1.title')}</h3>
+              <p className="text-gray-600 mb-8 flex-1 leading-relaxed">{t('home.news1.desc')}</p>
               <button
                 onClick={() => {
                   const message = "Hi! I'm interested in the new 2024 collection I saw on your news section.";
@@ -172,18 +172,16 @@ const HomePage: React.FC = () => {
                 }}
                 className="inline-flex items-center gap-2 text-black font-black uppercase tracking-widest text-xs group/link hover:text-brand-orange transition-colors"
               >
-                Learn More
+                {t('home.news1.cta')}
                 <ArrowRight className="h-4 w-4 group-hover/link:translate-x-2 transition-transform" />
               </button>
             </div>
 
             {/* News Item 2 */}
             <div className="group flex flex-col bg-gray-50 border border-gray-100 p-8 hover:bg-white hover:border-brand-orange hover:shadow-2xl transition-all duration-500 rounded-sm relative overflow-hidden text-black">
-              <div className="text-brand-orange font-bold text-xs tracking-widest mb-4">FEBRUARY 18, 2024</div>
-              <h3 className="text-xl font-black text-gray-900 mb-4 group-hover:text-brand-orange transition-colors">Exclusive Parts Shipment Arriving Next Week</h3>
-              <p className="text-gray-600 mb-8 flex-1 leading-relaxed">
-                A highly anticipated shipment of premium parts and accessories is currently in transit. Pre-order now to secure your items.
-              </p>
+              <div className="text-brand-orange font-bold text-xs tracking-widest mb-4">{t('home.news2.date')}</div>
+              <h3 className="text-xl font-black text-gray-900 mb-4 group-hover:text-brand-orange transition-colors">{t('home.news2.title')}</h3>
+              <p className="text-gray-600 mb-8 flex-1 leading-relaxed">{t('home.news2.desc')}</p>
               <button
                 onClick={() => {
                   const message = "Hi! I'd like to pre-order parts from the upcoming shipment.";
@@ -191,23 +189,18 @@ const HomePage: React.FC = () => {
                 }}
                 className="inline-flex items-center gap-2 text-black font-black uppercase tracking-widest text-xs group/link hover:text-brand-orange transition-colors"
               >
-                Pre-Order Now
+                {t('home.news2.cta')}
                 <ArrowRight className="h-4 w-4 group-hover/link:translate-x-2 transition-transform" />
               </button>
             </div>
 
             {/* News Item 3 */}
             <div className="group flex flex-col bg-gray-50 border border-gray-100 p-8 hover:bg-white hover:border-brand-orange hover:shadow-2xl transition-all duration-500 rounded-sm relative overflow-hidden text-black">
-              <div className="text-brand-orange font-bold text-xs tracking-widest mb-4">FEBRUARY 10, 2024</div>
-              <h3 className="text-xl font-black text-gray-900 mb-4 group-hover:text-brand-orange transition-colors">New Showroom Experience in Beirut</h3>
-              <p className="text-gray-600 mb-8 flex-1 leading-relaxed">
-                Visit our newly renovated space designed to provide the ultimate showcase for our premium automotive collection.
-              </p>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 text-black font-black uppercase tracking-widest text-xs group/link hover:text-brand-orange transition-colors"
-              >
-                Visit Us
+              <div className="text-brand-orange font-bold text-xs tracking-widest mb-4">{t('home.news3.date')}</div>
+              <h3 className="text-xl font-black text-gray-900 mb-4 group-hover:text-brand-orange transition-colors">{t('home.news3.title')}</h3>
+              <p className="text-gray-600 mb-8 flex-1 leading-relaxed">{t('home.news3.desc')}</p>
+              <Link to="/contact" className="inline-flex items-center gap-2 text-black font-black uppercase tracking-widest text-xs group/link hover:text-brand-orange transition-colors">
+                {t('home.news3.cta')}
                 <ArrowRight className="h-4 w-4 group-hover/link:translate-x-2 transition-transform" />
               </Link>
             </div>
@@ -228,16 +221,16 @@ const HomePage: React.FC = () => {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 text-center">
             <div>
-              <div className="font-display text-4xl md:text-5xl font-black text-gray-900 tracking-tight mb-2">15+</div>
-              <div className="text-gray-500 font-semibold uppercase tracking-widest text-sm">Years in Business</div>
+              <div className="font-display text-4xl md:text-5xl font-black text-gray-900 tracking-tight mb-2">{t('home.stat1.value')}</div>
+              <div className="text-gray-500 font-semibold uppercase tracking-widest text-sm">{t('home.stat1.label')}</div>
             </div>
             <div>
-              <div className="font-display text-4xl md:text-5xl font-black text-gray-900 tracking-tight mb-2">Premium</div>
-              <div className="text-gray-500 font-semibold uppercase tracking-widest text-sm">Brands & Selection</div>
+              <div className="font-display text-4xl md:text-5xl font-black text-gray-900 tracking-tight mb-2">{t('home.stat2.value')}</div>
+              <div className="text-gray-500 font-semibold uppercase tracking-widest text-sm">{t('home.stat2.label')}</div>
             </div>
             <div>
-              <div className="font-display text-4xl md:text-5xl font-black text-gray-900 tracking-tight mb-2">Lebanon</div>
-              <div className="text-gray-500 font-semibold uppercase tracking-widest text-sm">Trusted Dealer</div>
+              <div className="font-display text-4xl md:text-5xl font-black text-gray-900 tracking-tight mb-2">{t('home.stat3.value')}</div>
+              <div className="text-gray-500 font-semibold uppercase tracking-widest text-sm">{t('home.stat3.label')}</div>
             </div>
           </div>
         </div>
@@ -257,7 +250,7 @@ const HomePage: React.FC = () => {
           <div className="text-center mb-12 md:mb-20">
             <div className="w-24 md:w-48 h-1 bg-brand-orange mx-auto mb-6 md:mb-8"></div>
             <h2 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-4 md:6 tracking-wider leading-tight text-gray-900">
-              Featured Collection
+              {t('home.featuredCollection')}
             </h2>
             <div className="w-24 md:w-48 h-1 bg-brand-orange mx-auto mt-6 md:mt-8"></div>
           </div>
@@ -276,7 +269,7 @@ const HomePage: React.FC = () => {
             ) : hasError ? (
               <div className="col-span-full text-center py-20">
                 <p className="text-gray-600 text-xl">
-                  We couldn&apos;t load our automotive right now. Please refresh the page or contact us on WhatsApp.
+                  {t('home.loadingError')}
                 </p>
               </div>
             ) : featuredVehicles.length > 0 ? (
@@ -325,7 +318,7 @@ const HomePage: React.FC = () => {
               ))
             ) : (
               <div className="col-span-full text-center py-20">
-                <p className="text-gray-600 text-xl">Our premium collection will be available soon. Contact us for current stock.</p>
+                <p className="text-gray-600 text-xl">{t('home.comingSoon')}</p>
               </div>
             )}
           </div>
@@ -335,7 +328,7 @@ const HomePage: React.FC = () => {
               to="/inventory"
               className="bg-brand-orange text-white font-black px-12 py-5 text-xl hover:bg-white hover:text-black border-4 border-brand-orange hover:scale-105 transition-all duration-300 inline-flex items-center gap-4 font-heading tracking-widest diagonal-cut"
             >
-              <span>View Full Collection</span>
+              <span>{t('home.viewFullCollection')}</span>
               <ArrowRight className="h-6 w-6" />
             </Link>
           </div>
@@ -356,7 +349,7 @@ const HomePage: React.FC = () => {
           <div className="text-center mb-12 md:mb-20">
             <div className="w-24 md:w-48 h-1 bg-brand-orange mx-auto mb-6 md:mb-8"></div>
             <h2 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-4 md:mb-6 tracking-wider leading-tight text-gray-900">
-              Premium Accessories
+              {t('home.premiumAccessories')}
             </h2>
             <div className="w-24 md:w-48 h-1 bg-brand-orange mx-auto mt-6 md:mt-8"></div>
           </div>
@@ -375,7 +368,7 @@ const HomePage: React.FC = () => {
             ) : hasError ? (
               <div className="col-span-full text-center py-20">
                 <p className="text-gray-600 text-xl">
-                  We couldn&apos;t load accessories right now. Please refresh the page or contact us on WhatsApp.
+                  {t('home.loadingAccessoriesError')}
                 </p>
               </div>
             ) : featuredAccessories.length > 0 ? (
@@ -434,14 +427,14 @@ const HomePage: React.FC = () => {
                       }}
                       className="btn-primary w-full text-center block hover:scale-105 transition-all duration-300 diagonal-cut"
                     >
-                      Inquire Now
+                      {t('home.inquireNow')}
                     </button>
                   </div>
                 </div>
               ))
             ) : (
               <div className="col-span-full text-center py-20">
-                <p className="text-gray-600 text-xl">Loading our premium accessories...</p>
+                <p className="text-gray-600 text-xl">{t('home.loadingAccessories')}</p>
               </div>
             )}
           </div>
@@ -451,7 +444,7 @@ const HomePage: React.FC = () => {
               to="/accessories"
               className="bg-brand-orange text-white font-black px-12 py-5 text-xl hover:bg-white hover:text-black border-4 border-brand-orange hover:scale-105 transition-all duration-300 inline-flex items-center gap-4 font-heading tracking-widest diagonal-cut"
             >
-              <span>View All Accessories</span>
+              <span>{t('home.viewAllAccessories')}</span>
               <ArrowRight className="h-6 w-6" />
             </Link>
           </div>
@@ -470,29 +463,24 @@ const HomePage: React.FC = () => {
       <section className="py-32 px-6 text-gray-900 relative overflow-hidden bg-gray-50 geometric-bg border-y border-gray-100">
         <div className="relative max-w-4xl mx-auto text-center">
           <h2 className="font-display text-5xl md:text-6xl lg:text-7xl font-black mb-8 tracking-wider text-gray-900">
-            Ready to Drive?
+            {t('home.readyToDrive')}
           </h2>
           <p className="text-xl md:text-3xl mb-12 text-gray-600 leading-relaxed font-bold font-heading">
-            Join thousands of satisfied customers who found their perfect machine with us
+            {t('home.readySubtitle')}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <Link
-              to="/contact"
-              className="bg-brand-orange text-white font-black px-12 py-5 text-xl hover:bg-white hover:text-black border-4 border-brand-orange hover:scale-105 transition-all duration-300 font-heading tracking-widest diagonal-cut"
-            >
-              Get Started Today
+            <Link to="/contact" className="bg-brand-orange text-white font-black px-12 py-5 text-xl hover:bg-white hover:text-black border-4 border-brand-orange hover:scale-105 transition-all duration-300 font-heading tracking-widest diagonal-cut">
+              {t('home.getStarted')}
             </Link>
             <button
               onClick={() => {
                 const message = "Hi! I'm interested in your automotive. Can you help me find the perfect vehicle?";
-                const encodedMessage = encodeURIComponent(message);
-                const whatsappUrl = `https://wa.me/96170994538?text=${encodedMessage}`;
-                window.open(whatsappUrl, '_blank');
+                window.open(`https://wa.me/96170994538?text=${encodeURIComponent(message)}`, '_blank');
               }}
               className="btn-secondary hover:scale-105 transition-all duration-300 diagonal-cut"
             >
-              WhatsApp Us
+              {t('home.whatsappUs')}
             </button>
           </div>
         </div>

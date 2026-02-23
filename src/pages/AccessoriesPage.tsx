@@ -15,7 +15,7 @@ const AccessoriesPage: React.FC = () => {
   const [brands, setBrands] = useState<string[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
 
   const resultsRef = React.useRef<HTMLElement>(null);
@@ -103,7 +103,7 @@ const AccessoriesPage: React.FC = () => {
               >
                 <Filter className="h-5 w-5" />
                 <span className="hidden md:inline">{sidebarOpen ? 'Hide Filters' : 'Show Filters'}</span>
-                <span className="md:hidden">{t('accessories.filterCategory')}</span>
+                <span className="md:hidden">{t('common.filter')}</span>
               </button>
               <div className="flex items-center gap-3 ml-auto">
                 <span className="text-gray-500 text-sm hidden md:inline">

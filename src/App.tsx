@@ -1,3 +1,4 @@
+/** Deployment trigger: manual PR for Vercel synchronization */
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, Link } from 'react-router-dom';
 import { Instagram } from 'lucide-react';

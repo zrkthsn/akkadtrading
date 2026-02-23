@@ -102,7 +102,7 @@ const Navigation: React.FC = () => {
             <div className="relative">
               <img src="/logo.jpg" alt="Logo" className="w-12 h-12 object-contain group-hover:scale-110 transition-transform duration-300 mix-blend-multiply" />
             </div>
-            <span className="font-display text-2xl font-black text-black tracking-wider">MANTASH AUTOMOTIVES</span>
+            <span className="font-display text-2xl font-black text-black tracking-wider">{t('home.tagline')}</span>
           </NavLink>
 
           {/* Desktop Navigation */}
@@ -134,8 +134,8 @@ const Navigation: React.FC = () => {
         {/* Mobile Menu */}
         {(isMobileMenuOpen || isAnimating) && (
           <div className={`lg:hidden bg-white/95 backdrop-blur-xl fixed inset-0 z-40 overflow-y-auto overscroll-contain ${isAnimating
-              ? (isRtl ? 'animate-slide-out-left' : 'animate-slide-out-right')
-              : (isRtl ? 'animate-slide-in-left' : 'animate-slide-in-right')
+            ? (isRtl ? 'animate-slide-out-left' : 'animate-slide-out-right')
+            : (isRtl ? 'animate-slide-in-left' : 'animate-slide-in-right')
             }`}>
             <div className="px-8 py-8 pt-16 pb-20 min-h-full flex flex-col bg-white">
               {/* Language Switcher in Mobile */}

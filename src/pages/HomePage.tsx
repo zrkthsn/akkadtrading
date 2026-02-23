@@ -115,7 +115,7 @@ const HomePage: React.FC = () => {
           <div className="animate-slide-up">
             <h1 className="font-heading font-black mb-6 md:mb-8 leading-none">
               <span className="text-white drop-shadow-lg font-heading text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tighter block">
-                MANTASH AUTOMOTIVES
+                {t('home.tagline')}
               </span>
             </h1>
           </div>

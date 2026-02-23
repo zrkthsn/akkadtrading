@@ -83,7 +83,7 @@ export const mockAccessories: Accessory[] = [
         category: 'Helmets',
         description: 'The ultimate racing helmet, as worn by MotoGP legends. Made entirely of carbon fiber for maximum safety and performance.',
         price: 1599.95,
-        primary_image: 'https://images.unsplash.com/photo-1544177259-19dec0168345?q=80&w=2070&auto=format&fit=crop',
+        primary_image: 'https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?q=80&w=2070&auto=format&fit=crop',
         sub_images: [],
         specifications: { 'Shell': '100% Carbon Fiber', 'Weight': '1.35 kg', 'Safety': 'ECE 22.06' },
         features: ['Integrated Hydration System', 'Pro Spoiler', 'Racing Shield'],

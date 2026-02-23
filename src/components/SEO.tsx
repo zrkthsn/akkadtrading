@@ -16,7 +16,7 @@ const SEO: React.FC<SEOProps> = ({
     url,
     type = 'website'
 }) => {
-    const siteName = 'MANTASH AUTOMOTIVES';
+    const siteName = 'MANTASH MOTORCYCLES';
     const fullTitle = title ? `${title} | ${siteName}` : 'MANTASH AUTOMOTIVES - Premium Motorcycles Dealer in Lebanon';
     const defaultDescription = 'Premium imported motorcycles and accessories, curated for riders in Lebanon. Explore our collection of high-performance bikes, parts, and gear.';
     const defaultImage = '/social-preview.png'; // Homepage screenshot

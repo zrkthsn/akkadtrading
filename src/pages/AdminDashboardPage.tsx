@@ -26,7 +26,7 @@ export const AdminDashboardPage = () => {
       setLoading(true);
       const data = await automotiveService.getAll();
       setAutomotive(data);
-    } catch (error) {
+    } catch {
       // Error is handled by UI state if needed
     } finally {
       setLoading(false);
@@ -49,24 +49,20 @@ export const AdminDashboardPage = () => {
     try {
       await automotiveService.delete(id);
       await loadAutomotive();
-    } catch (error) {
+    } catch {
       alert('Failed to delete automotive');
     }
   };
 
   const handleFormSubmit = async (data: Omit<AutomotiveItem, 'id' | 'created_at' | 'updated_at'>) => {
-    try {
-      if (editingAutomotiveItem) {
-        await automotiveService.update(editingAutomotiveItem.id, data);
-      } else {
-        await automotiveService.create(data);
-      }
-      setShowForm(false);
-      setEditingAutomotiveItem(null);
-      await loadAutomotive();
-    } catch (error) {
-      throw error;
+    if (editingAutomotiveItem) {
+      await automotiveService.update(editingAutomotiveItem.id, data);
+    } else {
+      await automotiveService.create(data);
     }
+    setShowForm(false);
+    setEditingAutomotiveItem(null);
+    await loadAutomotive();
   };
 
   const handleSignOut = async () => {

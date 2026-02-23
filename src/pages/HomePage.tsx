@@ -10,6 +10,55 @@ import { useLanguage } from '../contexts/LanguageContext';
 
 const HomePage: React.FC = () => {
   const { t } = useLanguage();
+
+  // JSON-LD Structured Data for LocalBusiness
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "AutoDealer",
+    "name": "MANTASH AUTOMOTIVES",
+    "image": "https://mantashautomotives.com/logo.jpg",
+    "url": "https://mantashautomotives.com/",
+    "telephone": "+96170994538",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Haret Hreik",
+      "addressLocality": "Beirut",
+      "addressCountry": "LB"
+    },
+    "areaServed": [
+      {
+        "@type": "Country",
+        "name": "Lebanon"
+      },
+      {
+        "@type": "Country",
+        "name": "Worldwide"
+      }
+    ],
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 33.8497,
+      "longitude": 35.5126
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "09:00",
+        "closes": "18:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "09:00",
+        "closes": "14:00"
+      }
+    ],
+    "sameAs": [
+      "https://www.instagram.com/mantash_motorcycles/"
+    ]
+  };
+
   const [featuredVehicles, setFeaturedVehicles] = useState<AutomotiveItem[]>([]);
   const [featuredAccessories, setFeaturedAccessories] = useState<Accessory[]>([]);
   const [loading, setLoading] = useState(true);
@@ -26,6 +75,7 @@ const HomePage: React.FC = () => {
   const scrollToNews = () => {
     newsRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
+
 
 
   useEffect(() => {
@@ -79,6 +129,10 @@ const HomePage: React.FC = () => {
   return (
     <div className="bg-white text-black">
       <SEO />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center bg-black">
         {/* Background Video - single full-bleed for desktop and mobile */}
@@ -165,6 +219,8 @@ const HomePage: React.FC = () => {
               <div className="text-brand-orange font-bold text-xs tracking-widest mb-4">{t('home.news1.date')}</div>
               <h3 className="text-xl font-black text-gray-900 mb-4 group-hover:text-brand-orange transition-colors">{t('home.news1.title')}</h3>
               <p className="text-gray-600 mb-8 flex-1 leading-relaxed">{t('home.news1.desc')}</p>
+
+
               <button
                 onClick={() => {
                   const message = "Hi! I'm interested in the new 2024 collection I saw on your news section.";

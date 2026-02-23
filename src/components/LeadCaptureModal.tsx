@@ -61,7 +61,8 @@ const LeadCaptureModal: React.FC<LeadCaptureModalProps> = ({
                 }, 500);
             }, 1500);
 
-        } catch (error: any) {
+        } catch (err: unknown) {
+            const error = err as Error;
             console.error('Error submitting lead:', error);
             alert(`Failed to register request: ${error.message || 'Unknown error'}. Please try again.`);
         } finally {

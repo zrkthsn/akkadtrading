@@ -89,8 +89,46 @@ const PartDetailsPage: React.FC = () => {
         );
     }
 
+    const productData = part ? {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": `${part.name} (${part.brand})`,
+        "image": [part.primary_image, ...(part.sub_images || [])].map(img => getImageUrl(img)),
+        "description": part.description,
+        "brand": {
+            "@type": "Brand",
+            "name": part.brand
+        },
+        "offers": {
+            "@type": "Offer",
+            "url": window.location.href,
+            "priceCurrency": "USD",
+            "price": part.price || undefined,
+            "itemCondition": "https://schema.org/NewCondition",
+            "availability": part.in_stock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"
+        },
+        "additionalProperty": [
+            ...(part.part_number ? [{
+                "@type": "PropertyValue",
+                "name": "Part Number",
+                "value": part.part_number
+            }] : []),
+            ...Object.entries(part.specifications || {}).map(([key, value]) => ({
+                "@type": "PropertyValue",
+                "name": key,
+                "value": value
+            }))
+        ]
+    } : null;
+
     return (
         <div className="bg-white text-gray-900 min-h-screen pt-20">
+            {productData && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(productData) }}
+                />
+            )}
             <SEO
                 title={`${part.name} (${part.brand})`}
                 description={part.description}

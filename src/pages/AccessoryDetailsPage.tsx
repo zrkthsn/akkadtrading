@@ -89,8 +89,39 @@ const AccessoryDetailsPage: React.FC = () => {
         );
     }
 
+    const productData = accessory ? {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": `${accessory.name} (${accessory.brand})`,
+        "image": [accessory.primary_image, ...(accessory.sub_images || [])].map(img => getImageUrl(img)),
+        "description": accessory.description,
+        "brand": {
+            "@type": "Brand",
+            "name": accessory.brand
+        },
+        "offers": {
+            "@type": "Offer",
+            "url": window.location.href,
+            "priceCurrency": "USD",
+            "price": accessory.price || undefined,
+            "itemCondition": "https://schema.org/NewCondition",
+            "availability": accessory.in_stock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"
+        },
+        "additionalProperty": Object.entries(accessory.specifications || {}).map(([key, value]) => ({
+            "@type": "PropertyValue",
+            "name": key,
+            "value": value
+        }))
+    } : null;
+
     return (
         <div className="bg-white text-gray-900 min-h-screen pt-20">
+            {productData && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(productData) }}
+                />
+            )}
             <SEO
                 title={`${accessory.name} (${accessory.brand})`}
                 description={accessory.description}

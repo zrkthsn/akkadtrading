@@ -4,6 +4,7 @@ import { Search, Filter, LayoutGrid, LayoutList } from 'lucide-react';
 import { partService, type Part } from '../lib/supabase';
 import { getImageUrl } from '../lib/imageUtils';
 import InventorySidebar from '../components/InventorySidebar';
+import SEO from '../components/SEO';
 import { useLanguage } from '../contexts/LanguageContext';
 
 const PartsPage: React.FC = () => {
@@ -62,6 +63,11 @@ const PartsPage: React.FC = () => {
 
   return (
     <div className="bg-white text-gray-900 min-h-screen pt-20 flex flex-col">
+      <SEO
+        title="Motorcycle Parts & Spares"
+        description="Find genuine and high-performance motorcycle parts in Lebanon. We source everything your bike needs."
+        url="/parts"
+      />
       <div className="flex flex-1">
         <InventorySidebar
           searchTerm={searchTerm}

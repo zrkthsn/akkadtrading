@@ -328,7 +328,7 @@ export const partService = {
       .order('brand');
 
     if (error) throw new Error(`Failed to fetch brands: ${error.message}`);
-    return [...new Set(data?.map((item: any) => item.brand) || [])].sort() as string[];
+    return [...new Set((data as { brand: string }[] | null)?.map((item) => item.brand) || [])].sort();
   },
 
   async getCategories(): Promise<string[]> {
@@ -339,7 +339,7 @@ export const partService = {
       .order('category');
 
     if (error) throw new Error(`Failed to fetch categories: ${error.message}`);
-    return [...new Set(data?.map((item: any) => item.category) || [])].sort() as string[];
+    return [...new Set((data as { category: string }[] | null)?.map((item: { category: string }) => item.category) || [])].sort();
   }
 };
 

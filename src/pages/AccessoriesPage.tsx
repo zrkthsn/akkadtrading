@@ -4,6 +4,7 @@ import { Search, Filter, LayoutGrid, LayoutList } from 'lucide-react';
 import { accessoryService, type Accessory } from '../lib/supabase';
 import { getImageUrl } from '../lib/imageUtils';
 import InventorySidebar from '../components/InventorySidebar';
+import SEO from '../components/SEO';
 import { useLanguage } from '../contexts/LanguageContext';
 
 const AccessoriesPage: React.FC = () => {
@@ -65,6 +66,11 @@ const AccessoriesPage: React.FC = () => {
 
   return (
     <div className="bg-white text-gray-900 min-h-screen pt-20 flex flex-col">
+      <SEO
+        title="Premium Motorcycle Accessories"
+        description="Explore our high-performance motorcycle accessories in Lebanon. Helmets, gear, and more."
+        url="/accessories"
+      />
       <div className="flex flex-1">
         <InventorySidebar
           searchTerm={searchTerm}

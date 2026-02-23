@@ -1,6 +1,7 @@
 import React from 'react';
 import { Phone, MapPin, Clock, Instagram, MessageCircle } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import SEO from '../components/SEO';
 
 const ContactPage: React.FC = () => {
   const { t } = useLanguage();
@@ -37,6 +38,11 @@ const ContactPage: React.FC = () => {
 
   return (
     <div className="bg-white text-gray-900 min-h-screen pt-20">
+      <SEO
+        title="Contact Us"
+        description="Get in touch with MANTASH AUTOMOTIVES in Beirut. Visit our showroom or contact us via WhatsApp."
+        url="/contact"
+      />
       {/* Hero Section */}
       <section className="py-32 px-6 text-center relative overflow-hidden bg-white geometric-bg">
         <div className="relative max-w-4xl mx-auto">

@@ -50,13 +50,13 @@ const AutomotiveDetailsPage: React.FC = () => {
 
   const allImages = vehicle ? [vehicle.primary_image, ...vehicle.sub_images] : [];
 
-  const nextImage = () => {
+  const nextImage = React.useCallback(() => {
     setCurrentImageIndex((prev) => (prev + 1) % allImages.length);
-  };
+  }, [allImages.length]);
 
-  const prevImage = () => {
+  const prevImage = React.useCallback(() => {
     setCurrentImageIndex((prev) => (prev - 1 + allImages.length) % allImages.length);
-  };
+  }, [allImages.length]);
 
   const handleKeyPress = React.useCallback((e: KeyboardEvent) => {
     if (!isFullscreen) return;
@@ -68,7 +68,7 @@ const AutomotiveDetailsPage: React.FC = () => {
     } else if (e.key === 'Escape') {
       setIsFullscreen(false);
     }
-  }, [isFullscreen, allImages.length, nextImage, prevImage]);
+  }, [isFullscreen, nextImage, prevImage]);
 
   React.useEffect(() => {
     window.addEventListener('keydown', handleKeyPress);
@@ -133,8 +133,55 @@ const AutomotiveDetailsPage: React.FC = () => {
     );
   }
 
+  const productData = vehicle ? {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": `${vehicle.brand} ${vehicle.model} (${vehicle.year})`,
+    "image": [vehicle.primary_image, ...vehicle.sub_images],
+    "description": vehicle.description,
+    "brand": {
+      "@type": "Brand",
+      "name": vehicle.brand
+    },
+    "offers": {
+      "@type": "Offer",
+      "url": window.location.href,
+      "priceCurrency": "USD",
+      "itemCondition": "https://schema.org/UsedCondition",
+      "availability": vehicle.availability === 'In Stock' ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"
+    },
+    "additionalProperty": [
+      {
+        "@type": "PropertyValue",
+        "name": "Engine",
+        "value": vehicle.engine
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Model Year",
+        "value": vehicle.year
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Style",
+        "value": vehicle.style
+      },
+      ...Object.entries(vehicle.specifications || {}).map(([key, value]) => ({
+        "@type": "PropertyValue",
+        "name": key,
+        "value": value
+      }))
+    ]
+  } : null;
+
   return (
     <div className="bg-white text-gray-900 min-h-screen pt-20">
+      {productData && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(productData) }}
+        />
+      )}
       <SEO
         title={`${vehicle.model} (${vehicle.brand})`}
         description={vehicle.description}

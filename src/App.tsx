@@ -97,7 +97,7 @@ const FooterContent: React.FC = () => {
             <h4 className="font-bold mb-6 text-black text-lg">{t('footer.quickLinks')}</h4>
             <ul className="space-y-3 text-gray-600">
               {(['home', 'inventory', 'accessories', 'parts', 'about', 'contact'] as const).map(key => (
-                <li key={key}><Link to={key === 'home' ? '/' : `/${key}`} className="hover:text-brand-orange transition-colors font-medium">{t(`nav.${key}` as any)}</Link></li>
+                <li key={key}><Link to={key === 'home' ? '/' : `/${key}`} className="hover:text-brand-orange transition-colors font-medium">{t(`nav.${key}` as Parameters<typeof t>[0])}</Link></li>
               ))}
             </ul>
           </div>

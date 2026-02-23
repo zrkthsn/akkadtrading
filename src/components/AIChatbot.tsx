@@ -176,7 +176,7 @@ export const AIChatbot: React.FC = () => {
             setMessages([getInitialMessage(language)]);
             isFirstRender.current = false;
         }
-    }, []);
+    }, [language]);
 
     const scrollToBottom = () => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -211,7 +211,7 @@ export const AIChatbot: React.FC = () => {
                     product_name: null,
                     product_type: catKey === 'Bikes' ? 'automotive' : catKey === 'Accessories' ? 'accessory' : 'part',
                 });
-            } catch (_) {
+            } catch {
                 // Lead save failure is non-blocking
             }
 

@@ -1,11 +1,17 @@
 import React from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
+import SEO from '../components/SEO';
 
 const AboutPage: React.FC = () => {
   const { t } = useLanguage();
 
   return (
     <div className="bg-white text-gray-900 min-h-screen pt-20">
+      <SEO
+        title="About Us"
+        description="Learn about MANTASH AUTOMOTIVES, Lebanon's leading importer of premium motorcycles and gear."
+        url="/about"
+      />
       {/* Hero Section */}
       <section className="py-32 px-6 text-center relative overflow-hidden bg-white geometric-bg">
         <div className="relative max-w-6xl mx-auto">

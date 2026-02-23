@@ -23,8 +23,8 @@ export const AdminLeadsPage = () => {
             setLoading(true);
             const data = await leadService.getAll();
             setLeads(data);
-        } catch (error) {
-
+        } catch {
+            // Quiet fail to avoid intrusive errors in dashboard
         } finally {
             setLoading(false);
         }
@@ -34,7 +34,7 @@ export const AdminLeadsPage = () => {
         try {
             await leadService.updateStatus(id, status);
             await loadLeads();
-        } catch (error) {
+        } catch {
             alert('Failed to update lead status');
         }
     };

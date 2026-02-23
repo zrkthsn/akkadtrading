@@ -25,16 +25,16 @@ export type TranslationKey =
     | 'inventory.title' | 'inventory.subtitle' | 'inventory.filterBrand'
     | 'inventory.filterStyle' | 'inventory.allBrands' | 'inventory.allStyles'
     | 'inventory.inStock' | 'inventory.sold' | 'inventory.available'
-    | 'inventory.viewDetails' | 'inventory.noResults'
+    | 'inventory.viewDetails' | 'inventory.noResults' | 'inventory.loading' | 'inventory.noResultsSubtitle' | 'inventory.view'
     // Accessories
     | 'accessories.title' | 'accessories.subtitle' | 'accessories.allCategories'
     | 'accessories.allBrands' | 'accessories.inStock' | 'accessories.outOfStock'
     | 'accessories.inquireNow' | 'accessories.noResults' | 'accessories.filterCategory'
-    | 'accessories.filterBrand'
+    | 'accessories.filterBrand' | 'accessories.customRequestTitle' | 'accessories.customRequestSubtitle' | 'accessories.contactUs'
     // Parts
     | 'parts.title' | 'parts.subtitle' | 'parts.allCategories' | 'parts.allBrands'
     | 'parts.inStock' | 'parts.outOfStock' | 'parts.inquireNow' | 'parts.noResults'
-    | 'parts.filterCategory' | 'parts.filterBrand'
+    | 'parts.filterCategory' | 'parts.filterBrand' | 'parts.customRequestTitle' | 'parts.customRequestSubtitle' | 'parts.loading'
     // About
     | 'about.heroTitle1' | 'about.heroTitle2' | 'about.heroSubtitle'
     | 'about.journeyTitle' | 'about.journey1' | 'about.journey2' | 'about.journey3'
@@ -49,7 +49,7 @@ export type TranslationKey =
     | 'footer.description' | 'footer.quickLinks' | 'footer.contact' | 'footer.hours'
     | 'footer.copyright'
     // Common
-    | 'common.outOfStock';
+    | 'common.outOfStock' | 'common.search' | 'common.searchPlaceholder' | 'common.clearFilters' | 'common.filter';
 
 type Translations = Record<Language, Record<TranslationKey, string>>;
 
@@ -124,7 +124,10 @@ export const translations: Translations = {
         'inventory.sold': 'Sold',
         'inventory.available': 'Available',
         'inventory.viewDetails': 'View Details',
+        'inventory.view': 'VIEW',
         'inventory.noResults': 'No vehicles found matching your criteria.',
+        'inventory.loading': 'Loading our premium collection...',
+        'inventory.noResultsSubtitle': 'Try adjusting your search criteria or browse all automotive',
         // Accessories
         'accessories.title': 'Accessories',
         'accessories.subtitle': 'Premium gear and equipment for the serious rider.',
@@ -136,6 +139,9 @@ export const translations: Translations = {
         'accessories.noResults': 'No accessories found.',
         'accessories.filterCategory': 'Category',
         'accessories.filterBrand': 'Brand',
+        'accessories.customRequestTitle': "Can't Find What You're Looking For?",
+        'accessories.customRequestSubtitle': 'Contact us for custom accessories or special orders',
+        'accessories.contactUs': 'Contact Us',
         // Parts
         'parts.title': 'Parts',
         'parts.subtitle': 'Genuine and performance parts for your machine.',
@@ -147,6 +153,9 @@ export const translations: Translations = {
         'parts.noResults': 'No parts found.',
         'parts.filterCategory': 'Category',
         'parts.filterBrand': 'Brand',
+        'parts.customRequestTitle': "Can't Find the Part You Need?",
+        'parts.customRequestSubtitle': 'Our team can help source any automotive part you need',
+        'parts.loading': 'Loading parts...',
         // About
         'about.heroTitle1': 'Passion Meets',
         'about.heroTitle2': 'Precision',
@@ -185,6 +194,10 @@ export const translations: Translations = {
         'footer.copyright': '© 2026 MANTASH AUTOMOTIVES. All rights reserved. Premium automotive dealer in Lebanon.',
         // Common
         'common.outOfStock': 'OUT OF STOCK',
+        'common.search': 'Search',
+        'common.searchPlaceholder': 'Search...',
+        'common.clearFilters': 'Clear Filters',
+        'common.filter': 'Filters',
     },
 
     ar: {
@@ -257,7 +270,10 @@ export const translations: Translations = {
         'inventory.sold': 'مباع',
         'inventory.available': 'متاح',
         'inventory.viewDetails': 'عرض التفاصيل',
+        'inventory.view': 'عرض',
         'inventory.noResults': 'لا توجد مركبات تطابق معاييرك.',
+        'inventory.loading': 'جاري تحميل مجموعتنا المميزة...',
+        'inventory.noResultsSubtitle': 'حاول تعديل معايير البحث أو تصفح جميع السيارات',
         // Accessories
         'accessories.title': 'الملحقات',
         'accessories.subtitle': 'معدات وتجهيزات مميزة للسائقين الجادين.',
@@ -269,6 +285,9 @@ export const translations: Translations = {
         'accessories.noResults': 'لا توجد ملحقات.',
         'accessories.filterCategory': 'الفئة',
         'accessories.filterBrand': 'الماركة',
+        'accessories.customRequestTitle': 'لم تجد ما تبحث عنه؟',
+        'accessories.customRequestSubtitle': 'تواصل معنا لطلب ملحقات خاصة أو طلبات مميزة',
+        'accessories.contactUs': 'تواصل معنا',
         // Parts
         'parts.title': 'قطع الغيار',
         'parts.subtitle': 'قطع غيار أصلية وعالية الأداء لسيارتك.',
@@ -280,6 +299,9 @@ export const translations: Translations = {
         'parts.noResults': 'لا توجد قطع.',
         'parts.filterCategory': 'الفئة',
         'parts.filterBrand': 'الماركة',
+        'parts.customRequestTitle': 'لا تجد القطعة التي تحتاجها؟',
+        'parts.customRequestSubtitle': 'يمكن لفريقنا مساعدتك في تأمين أي قطعة غيار تحتاجها',
+        'parts.loading': 'جاري تحميل قطع الغيار...',
         // About
         'about.heroTitle1': 'الشغف يلتقي',
         'about.heroTitle2': 'بالإتقان',
@@ -317,6 +339,10 @@ export const translations: Translations = {
         'footer.hours': 'ساعات العمل',
         'footer.copyright': '© 2026 منتش للسيارات. جميع الحقوق محفوظة.',
         'common.outOfStock': 'غير متوفر',
+        'common.search': 'البحث',
+        'common.searchPlaceholder': 'ابحث...',
+        'common.clearFilters': 'مسح الفلاتر',
+        'common.filter': 'الفلاتر',
     },
 
     ja: {
@@ -326,8 +352,8 @@ export const translations: Translations = {
         'nav.accessories': 'アクセサリー',
         'nav.parts': 'パーツ',
         'nav.news': 'ニュース',
-        'nav.about': '私たちについて',
-        'nav.contact': 'お問い合わせ',
+        'nav.about': '私たち',
+        'nav.contact': '連絡先',
         'nav.getInTouch': 'お問い合わせ',
         'nav.callUs': 'お電話ください',
         'nav.whatsappChat': 'WhatsApp',
@@ -389,7 +415,10 @@ export const translations: Translations = {
         'inventory.sold': '売り切れ',
         'inventory.available': '購入可能',
         'inventory.viewDetails': '詳細を見る',
+        'inventory.view': '見る',
         'inventory.noResults': '条件に一致する車両が見つかりません。',
+        'inventory.loading': 'プレミアムコレクションを読み込み中...',
+        'inventory.noResultsSubtitle': '検索条件を調整するか、すべての車両を表示してください',
         // Accessories
         'accessories.title': 'アクセサリー',
         'accessories.subtitle': '本格的なライダーのためのプレミアムギアと装備。',
@@ -401,6 +430,9 @@ export const translations: Translations = {
         'accessories.noResults': 'アクセサリーが見つかりません。',
         'accessories.filterCategory': 'カテゴリー',
         'accessories.filterBrand': 'ブランド',
+        'accessories.customRequestTitle': '探しているものが見つかりませんか？',
+        'accessories.customRequestSubtitle': 'カスタムアクセサリーや特別注文についてはお問い合わせください',
+        'accessories.contactUs': 'お問い合わせ',
         // Parts
         'parts.title': 'パーツ',
         'parts.subtitle': 'あなたの愛車のための純正・パフォーマンスパーツ。',
@@ -412,6 +444,9 @@ export const translations: Translations = {
         'parts.noResults': 'パーツが見つかりません。',
         'parts.filterCategory': 'カテゴリー',
         'parts.filterBrand': 'ブランド',
+        'parts.customRequestTitle': '必要なパーツが見つかりませんか？',
+        'parts.customRequestSubtitle': '私たちのチームがあらゆるパーツの調達をお手伝いします',
+        'parts.loading': 'パーツを読み込み中...',
         // About
         'about.heroTitle1': '情熱が',
         'about.heroTitle2': '精密さと出会う',
@@ -449,6 +484,10 @@ export const translations: Translations = {
         'footer.hours': '営業時間',
         'footer.copyright': '© 2026 MANTASH AUTOMOTIVES. All rights reserved.',
         'common.outOfStock': '在庫なし',
+        'common.search': '検索',
+        'common.searchPlaceholder': '検索...',
+        'common.clearFilters': 'フィルターをクリア',
+        'common.filter': 'フィルター',
     },
 
     de: {
@@ -521,7 +560,10 @@ export const translations: Translations = {
         'inventory.sold': 'Verkauft',
         'inventory.available': 'Verfügbar',
         'inventory.viewDetails': 'Details ansehen',
+        'inventory.view': 'ANSEHEN',
         'inventory.noResults': 'Keine Fahrzeuge gefunden, die Ihren Kriterien entsprechen.',
+        'inventory.loading': 'Unsere Premium-Kollektion wird geladen...',
+        'inventory.noResultsSubtitle': 'Versuchen Sie, Ihre Suchkriterien anzupassen oder alle Fahrzeuge zu durchsuchen',
         // Accessories
         'accessories.title': 'Zubehör',
         'accessories.subtitle': 'Premium-Ausrüstung für den ernsthaften Fahrer.',
@@ -533,6 +575,9 @@ export const translations: Translations = {
         'accessories.noResults': 'Kein Zubehör gefunden.',
         'accessories.filterCategory': 'Kategorie',
         'accessories.filterBrand': 'Marke',
+        'accessories.customRequestTitle': 'Nicht gefunden, was Sie suchen?',
+        'accessories.customRequestSubtitle': 'Kontaktieren Sie uns für spezielles Zubehör oder Sonderbestellungen',
+        'accessories.contactUs': 'Kontaktieren Sie uns',
         // Parts
         'parts.title': 'Teile',
         'parts.subtitle': 'Original- und Leistungsteile für Ihre Maschine.',
@@ -544,6 +589,9 @@ export const translations: Translations = {
         'parts.noResults': 'Keine Teile gefunden.',
         'parts.filterCategory': 'Kategorie',
         'parts.filterBrand': 'Marke',
+        'parts.customRequestTitle': 'Teil nicht gefunden?',
+        'parts.customRequestSubtitle': 'Unser Team hilft Ihnen gerne bei der Beschaffung jedes benötigten Teils',
+        'parts.loading': 'Teile werden geladen...',
         // About
         'about.heroTitle1': 'Leidenschaft trifft',
         'about.heroTitle2': 'Präzision',
@@ -581,5 +629,9 @@ export const translations: Translations = {
         'footer.hours': 'Öffnungszeiten',
         'footer.copyright': '© 2026 MANTASH AUTOMOTIVES. Alle Rechte vorbehalten.',
         'common.outOfStock': 'NICHT VORRÄTIG',
+        'common.search': 'Suche',
+        'common.searchPlaceholder': 'Suchen...',
+        'common.clearFilters': 'Filter löschen',
+        'common.filter': 'Filter',
     },
 };

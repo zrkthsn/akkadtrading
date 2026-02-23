@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
-import { Menu, X, Phone } from 'lucide-react';
+import { Menu, X, Phone, ChevronDown } from 'lucide-react';
 import { useLanguage, type Language } from '../contexts/LanguageContext';
 
 const LANG_FLAGS: Record<Language, string> = { en: '🇬🇧', ar: '🇸🇦', ja: '🇯🇵', de: '🇩🇪' };
@@ -10,12 +10,24 @@ const Navigation: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
   const { t, language, setLanguage, isRtl } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    const handleClickOutside = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      if (!target.closest('.lang-dropdown')) {
+        setIsLangMenuOpen(false);
+      }
+    };
+
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('mousedown', handleClickOutside);
+    };
   }, []);
 
   const toggleMobileMenu = () => {
@@ -37,22 +49,47 @@ const Navigation: React.FC = () => {
     { to: '/contact', label: t('nav.contact') },
   ];
 
-  const LanguagePicker = ({ compact = false }: { compact?: boolean }) => (
-    <div className={`flex items-center gap-1 ${compact ? '' : 'gap-1.5'}`}>
-      {(Object.keys(LANG_FLAGS) as Language[]).map(lang => (
-        <button
-          key={lang}
-          onClick={() => setLanguage(lang)}
-          title={LANG_LABELS[lang]}
-          className={`flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-bold transition-all duration-200 ${language === lang
-              ? 'bg-brand-orange text-white scale-105'
-              : 'text-gray-500 hover:text-brand-orange hover:bg-gray-100'
-            }`}
-        >
-          <span>{LANG_FLAGS[lang]}</span>
-          {!compact && <span className="hidden xl:inline text-[10px]">{LANG_LABELS[lang]}</span>}
-        </button>
-      ))}
+  const LanguagePicker = () => (
+    <div className="relative lang-dropdown">
+      <button
+        onClick={() => setIsLangMenuOpen(!isLangMenuOpen)}
+        className="flex items-center gap-2 px-3 py-2 rounded-lg border-2 border-gray-100 hover:border-brand-orange bg-white transition-all duration-300 group"
+      >
+        <div className="w-6 h-6 flex items-center justify-center bg-gray-50 rounded group-hover:bg-brand-orange/10 transition-colors">
+          <span className="text-base leading-none">{LANG_FLAGS[language]}</span>
+        </div>
+        <span className="font-bold text-xs text-gray-700 tracking-wider font-heading">{LANG_LABELS[language]}</span>
+        <ChevronDown className={`h-3 w-3 text-gray-400 transition-transform duration-300 ${isLangMenuOpen ? 'rotate-180' : ''}`} />
+      </button>
+
+      {/* Dropdown Menu */}
+      {isLangMenuOpen && (
+        <div className={`absolute top-full mt-2 w-40 bg-white border border-gray-100 shadow-xl rounded-xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200 ${isRtl ? 'left-0' : 'right-0'}`}>
+          <div className="p-1.5 grid gap-1">
+            {(Object.keys(LANG_FLAGS) as Language[]).map(lang => (
+              <button
+                key={lang}
+                onClick={() => {
+                  setLanguage(lang);
+                  setIsLangMenuOpen(false);
+                }}
+                className={`flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-sm transition-all duration-200 ${language === lang
+                  ? 'bg-gray-50 text-brand-orange font-black shadow-sm'
+                  : 'text-gray-600 hover:bg-gray-50 hover:text-brand-orange font-medium'
+                  }`}
+              >
+                <div className="flex items-center gap-3">
+                  <span className="text-lg leading-none">{LANG_FLAGS[lang]}</span>
+                  <span className="font-heading tracking-wide">
+                    {lang === 'en' ? 'English' : lang === 'ar' ? 'العربية' : lang === 'ja' ? '日本語' : 'Deutsch'}
+                  </span>
+                </div>
+                {language === lang && <div className="w-1.5 h-1.5 rounded-full bg-brand-orange animate-pulse" />}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 
@@ -61,7 +98,7 @@ const Navigation: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <NavLink to="/" className="flex items-center space-x-3 group">
+          <NavLink to="/" className="flex items-center gap-3 group">
             <div className="relative">
               <img src="/logo.jpg" alt="Logo" className="w-12 h-12 object-contain group-hover:scale-110 transition-transform duration-300 mix-blend-multiply" />
             </div>
@@ -69,20 +106,21 @@ const Navigation: React.FC = () => {
           </NavLink>
 
           {/* Desktop Navigation */}
-          <div className={`hidden lg:flex items-center gap-4 ml-8`}>
+          <div className={`hidden lg:flex items-center gap-4 ms-8`}>
             {navItems.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `relative px-3 py-2 font-bold text-base transition-all duration-300 font-heading tracking-wide ${isActive ? 'text-brand-orange' : 'text-gray-600 hover:text-brand-orange'}`
+                  `relative px-3 py-2 font-bold transition-all duration-300 font-heading tracking-wide ${language === 'ja' ? 'text-sm' : 'text-base'
+                  } ${isActive ? 'text-brand-orange' : 'text-gray-600 hover:text-brand-orange'}`
                 }
               >
                 {item.label}
               </NavLink>
             ))}
             {/* Language Switcher */}
-            <div className="ml-2 border-l border-gray-200 pl-4">
+            <div className="ms-2 border-s border-gray-200 ps-4">
               <LanguagePicker />
             </div>
           </div>
@@ -95,38 +133,65 @@ const Navigation: React.FC = () => {
 
         {/* Mobile Menu */}
         {(isMobileMenuOpen || isAnimating) && (
-          <div className={`lg:hidden bg-white/95 backdrop-blur-xl fixed inset-0 z-40 overflow-y-auto overscroll-contain ${isAnimating ? 'animate-slide-out-right' : 'animate-slide-in-right'}`}>
-            <div className="px-8 py-8 pt-28 pb-20 min-h-full flex flex-col bg-white">
+          <div className={`lg:hidden bg-white/95 backdrop-blur-xl fixed inset-0 z-40 overflow-y-auto overscroll-contain ${isAnimating
+              ? (isRtl ? 'animate-slide-out-left' : 'animate-slide-out-right')
+              : (isRtl ? 'animate-slide-in-left' : 'animate-slide-in-right')
+            }`}>
+            <div className="px-8 py-8 pt-16 pb-20 min-h-full flex flex-col bg-white">
               {/* Language Switcher in Mobile */}
-              <div className="flex items-center justify-between mb-8">
-                <div className="text-black/80 text-sm font-medium uppercase tracking-wider">Language</div>
-                <div className="flex items-center gap-2">
-                  {(Object.keys(LANG_FLAGS) as Language[]).map(lang => (
-                    <button
-                      key={lang}
-                      onClick={() => setLanguage(lang)}
-                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-bold transition-all duration-200 border-2 ${language === lang ? 'bg-brand-orange text-white border-brand-orange' : 'text-gray-600 border-gray-200 hover:border-brand-orange'
-                        }`}
-                    >
-                      <span className="text-base">{LANG_FLAGS[lang]}</span>
-                      <span>{LANG_LABELS[lang]}</span>
-                    </button>
-                  ))}
+              <div className="flex items-center justify-between mb-6 flex-shrink-0">
+                <div className="relative lang-dropdown">
+                  <button
+                    onClick={() => setIsLangMenuOpen(!isLangMenuOpen)}
+                    className="flex items-center gap-2 px-3 py-2 rounded-lg border-2 border-brand-orange/20 bg-gray-50 text-gray-700 transition-all duration-300"
+                  >
+                    <span className="text-lg leading-none">{LANG_FLAGS[language]}</span>
+                    <span className="font-black font-heading text-xs tracking-wider">{LANG_LABELS[language]}</span>
+                    <ChevronDown className={`h-3 w-3 text-brand-orange transition-transform duration-300 ${isLangMenuOpen ? 'rotate-180' : ''}`} />
+                  </button>
+
+                  {/* Inline Mobile Dropdown */}
+                  {isLangMenuOpen && (
+                    <div className={`absolute top-full mt-2 w-48 bg-white border border-gray-100 shadow-2xl rounded-2xl overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200 ${isRtl ? 'right-0' : 'left-0'}`}>
+                      <div className="p-1.5 grid gap-1">
+                        {(Object.keys(LANG_FLAGS) as Language[]).map(lang => (
+                          <button
+                            key={lang}
+                            onClick={() => {
+                              setLanguage(lang);
+                              setIsLangMenuOpen(false);
+                            }}
+                            className={`flex items-center justify-between w-full px-4 py-3 rounded-xl text-sm transition-all duration-200 ${language === lang
+                              ? 'bg-brand-orange/5 text-brand-orange font-black'
+                              : 'text-gray-600 hover:bg-gray-50 hover:text-brand-orange'
+                              }`}
+                          >
+                            <div className="flex items-center gap-3">
+                              <span className="text-xl leading-none">{LANG_FLAGS[lang]}</span>
+                              <span className="font-heading tracking-wide">
+                                {lang === 'en' ? 'English' : lang === 'ar' ? 'العربية' : lang === 'ja' ? '日本語' : 'Deutsch'}
+                              </span>
+                            </div>
+                            {language === lang && <div className="w-1.5 h-1.5 rounded-full bg-brand-orange" />}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
 
               {/* Navigation Items */}
-              <div className="space-y-3 mb-8 flex-shrink-0">
-                <div className="text-black/80 text-sm font-medium uppercase tracking-wider mb-6">Navigation</div>
+              <div className="space-y-1.5 mb-8 flex-shrink-0">
                 {navItems.map((item) => (
                   <NavLink
                     key={item.to}
                     to={item.to}
                     onClick={toggleMobileMenu}
                     className={({ isActive }) =>
-                      `block px-6 py-4 font-black text-2xl transition-all duration-300 border-l-4 font-heading tracking-wide ${isActive
-                        ? 'text-brand-orange bg-gray-50 border-brand-orange shadow-sm'
-                        : 'text-gray-700 hover:text-brand-orange hover:bg-gray-50 border-transparent hover:border-gray-200'
+                      `block px-6 py-3.5 font-bold text-xl transition-all duration-300 border-s-4 font-heading tracking-wide ${isActive
+                        ? 'text-brand-orange bg-brand-orange/5 border-brand-orange'
+                        : 'text-gray-700 hover:text-brand-orange hover:bg-gray-50 border-transparent'
                       }`
                     }
                   >
@@ -139,7 +204,7 @@ const Navigation: React.FC = () => {
               <div className="border-t border-gray-200 pt-8 space-y-8 flex-shrink-0">
                 <div className="text-gray-500 text-sm font-medium uppercase tracking-wider mb-6">{t('nav.getInTouch')}</div>
 
-                <a href="tel:+96170994538" className="flex items-center space-x-5 text-gray-800 hover:text-brand-orange transition-all duration-300 group w-full text-left p-4 hover:bg-gray-50 rounded-lg" onClick={toggleMobileMenu}>
+                <a href="tel:+96170994538" className="flex items-center gap-5 text-gray-800 hover:text-brand-orange transition-all duration-300 group w-full text-left p-4 hover:bg-gray-50 rounded-lg" onClick={toggleMobileMenu}>
                   <div className="w-14 h-14 bg-white border-2 border-brand-orange text-brand-orange flex items-center justify-center group-hover:bg-brand-orange group-hover:text-white transition-all duration-300 rounded-lg">
                     <Phone className="h-7 w-7" />
                   </div>
@@ -149,7 +214,7 @@ const Navigation: React.FC = () => {
                   </div>
                 </a>
 
-                <button onClick={() => { window.open(`https://wa.me/96170994538?text=${encodeURIComponent("Hi! I'm interested in your automotive.")}`, '_blank'); toggleMobileMenu(); }} className="flex items-center space-x-5 text-gray-800 hover:text-green-600 transition-all duration-300 group w-full text-left p-4 hover:bg-gray-50 rounded-lg">
+                <button onClick={() => { window.open(`https://wa.me/96170994538?text=${encodeURIComponent("Hi! I'm interested in your automotive.")}`, '_blank'); toggleMobileMenu(); }} className="flex items-center gap-5 text-gray-800 hover:text-green-600 transition-all duration-300 group w-full text-left p-4 hover:bg-gray-50 rounded-lg">
                   <div className="w-14 h-14 bg-white border-2 border-green-500 text-green-600 flex items-center justify-center group-hover:bg-green-500 group-hover:text-white transition-all duration-300 rounded-lg">
                     <svg className="h-7 w-7 text-current" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.787" /></svg>
                   </div>
@@ -159,7 +224,7 @@ const Navigation: React.FC = () => {
                   </div>
                 </button>
 
-                <a href="https://www.instagram.com/mantash_motorcycles/" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-5 text-gray-800 hover:text-pink-600 transition-all duration-300 group p-4 hover:bg-gray-50 rounded-lg">
+                <a href="https://www.instagram.com/mantash_motorcycles/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-5 text-gray-800 hover:text-pink-600 transition-all duration-300 group p-4 hover:bg-gray-50 rounded-lg">
                   <div className="w-14 h-14 bg-white border-2 border-pink-500 text-pink-600 flex items-center justify-center group-hover:bg-gradient-to-br group-hover:from-purple-500 group-hover:to-pink-500 group-hover:text-white transition-all duration-300 rounded-lg">
                     <svg className="h-7 w-7 text-current" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" /></svg>
                   </div>

@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, Filter } from 'lucide-react';
+import { Search, Filter, LayoutGrid, LayoutList } from 'lucide-react';
 import { partService, type Part } from '../lib/supabase';
 import { getImageUrl } from '../lib/imageUtils';
 import InventorySidebar from '../components/InventorySidebar';
@@ -15,7 +15,8 @@ const PartsPage: React.FC = () => {
   const [brands, setBrands] = useState<string[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
 
   const resultsRef = React.useRef<HTMLElement>(null);
 
@@ -95,13 +96,30 @@ const PartsPage: React.FC = () => {
             <div className="flex items-center justify-between">
               <button
                 onClick={() => setSidebarOpen(!sidebarOpen)}
-                className="md:hidden flex items-center gap-2 px-4 py-3 border-2 border-gray-200 text-gray-900 hover:bg-gray-50 hover:text-brand-orange transition-all duration-300 font-semibold"
+                className="flex items-center gap-2 px-4 py-3 border border-gray-200 text-gray-900 hover:bg-gray-50 hover:text-brand-orange transition-all duration-300 font-semibold rounded-sm"
               >
                 <Filter className="h-5 w-5" />
-                {t('parts.filterCategory')}
+                <span className="hidden md:inline">{sidebarOpen ? 'Hide Filters' : 'Show Filters'}</span>
+                <span className="md:hidden">{t('parts.filterCategory')}</span>
               </button>
-              <div className="text-gray-600 text-sm ml-auto">
-                {t('parts.inStock')} - {filteredParts.length}
+              <div className="flex items-center gap-3 ml-auto">
+                <span className="text-gray-500 text-sm hidden md:inline">
+                  {t('parts.inStock')} - {filteredParts.length}
+                </span>
+                <button
+                  onClick={() => setViewMode('list')}
+                  className={`p-2 rounded-sm transition-all duration-200 ${viewMode === 'list' ? 'bg-brand-orange text-white' : 'text-gray-400 hover:text-gray-600 hover:bg-gray-50'}`}
+                  title="List view"
+                >
+                  <LayoutList className="h-4 w-4" />
+                </button>
+                <button
+                  onClick={() => setViewMode('grid')}
+                  className={`p-2 rounded-sm transition-all duration-200 ${viewMode === 'grid' ? 'bg-brand-orange text-white' : 'text-gray-400 hover:text-gray-600 hover:bg-gray-50'}`}
+                  title="Grid view"
+                >
+                  <LayoutGrid className="h-4 w-4" />
+                </button>
               </div>
             </div>
           </div>
@@ -115,54 +133,90 @@ const PartsPage: React.FC = () => {
                 </div>
               ) : (
                 <>
-                  <div className="grid gap-1.5 md:gap-4 lg:gap-6 grid-cols-4 sm:grid-cols-4 md:grid-cols-4 lg:grid-cols-4">
-                    {filteredParts.map((part, index) => (
-                      <div
-                        key={part.id}
-                        className="group overflow-hidden card-hover bg-white hover:bg-gray-50 transition-all duration-300 flex flex-col border border-gray-200 rounded-sm"
-                        style={{ animationDelay: `${index * 100}ms` }}
-                      >
-                        {/* Grid image: Squared aspect ratio */}
-                        <div className="relative overflow-hidden border-b border-gray-100 bg-white aspect-square flex-shrink-0">
-                          <img
-                            src={getImageUrl(part.primary_image)}
-                            alt={part.name}
-                            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 p-4"
-                          />
-                          {!part.in_stock && (
-                            <div className="absolute top-2 right-2 bg-gray-900 text-white px-2 py-1 text-[10px] md:text-xs font-bold rounded-sm">
-                              {t('parts.outOfStock')}
-                            </div>
-                          )}
-                        </div>
-
-                        <div className="flex-1 p-3 md:p-4 flex flex-col">
-                          <div className="flex-1 mb-2 md:mb-3">
-                            <h3 className="text-xs md:text-base font-bold mb-1 line-clamp-2 md:line-clamp-1 text-gray-900 leading-tight">
-                              {part.name}
-                            </h3>
-                            <div className="flex flex-wrap items-center gap-1 md:gap-2 text-gray-500 mb-2">
-                              <span className="font-semibold text-[10px] md:text-sm">{part.brand}</span>
-                              <span className="text-[10px] md:text-sm hidden md:inline">•</span>
-                              <span className="text-[10px] md:text-xs">{part.category}</span>
-                            </div>
-                            {part.price && (
-                              <div className="text-sm md:text-xl font-bold text-gray-900">
-                                ${part.price.toFixed(2)}
+                  {viewMode === 'grid' ? (
+                    <div className="grid gap-1.5 md:gap-4 lg:gap-6 grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4">
+                      {filteredParts.map((part, index) => (
+                        <div
+                          key={part.id}
+                          className="group overflow-hidden card-hover bg-white hover:bg-gray-50 transition-all duration-300 flex flex-col border border-gray-200 rounded-sm"
+                          style={{ animationDelay: `${index * 100}ms` }}
+                        >
+                          <div className="relative overflow-hidden border-b border-gray-100 bg-white aspect-square flex-shrink-0">
+                            <img
+                              src={getImageUrl(part.primary_image)}
+                              alt={part.name}
+                              className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 p-4"
+                            />
+                            {!part.in_stock && (
+                              <div className="absolute top-2 right-2 bg-gray-900 text-white px-2 py-1 text-[10px] md:text-xs font-bold rounded-sm">
+                                {t('parts.outOfStock')}
                               </div>
                             )}
                           </div>
-
-                          <Link
-                            to={`/part/${part.id}`}
-                            className="btn-primary w-full py-1 md:py-2 text-center block text-[9px] md:text-xs hover:scale-105 transition-all duration-300 mt-auto rounded-sm"
-                          >
-                            {t('parts.inquireNow')}
-                          </Link>
+                          <div className="flex-1 p-3 md:p-4 flex flex-col">
+                            <div className="flex-1 mb-2 md:mb-3">
+                              <h3 className="text-xs md:text-base font-bold mb-1 line-clamp-2 md:line-clamp-1 text-gray-900 leading-tight">
+                                {part.name}
+                              </h3>
+                              <div className="flex flex-wrap items-center gap-1 md:gap-2 text-gray-500 mb-2">
+                                <span className="font-semibold text-[10px] md:text-sm">{part.brand}</span>
+                                <span className="text-[10px] md:text-sm hidden md:inline">•</span>
+                                <span className="text-[10px] md:text-xs">{part.category}</span>
+                              </div>
+                              {part.price && (
+                                <div className="text-sm md:text-xl font-bold text-gray-900">
+                                  ${part.price.toFixed(2)}
+                                </div>
+                              )}
+                            </div>
+                            <Link
+                              to={`/part/${part.id}`}
+                              className="btn-primary w-full py-1 md:py-2 text-center block text-[9px] md:text-xs hover:scale-105 transition-all duration-300 mt-auto rounded-sm"
+                            >
+                              {t('parts.inquireNow')}
+                            </Link>
+                          </div>
                         </div>
-                      </div>
-                    ))}
-                  </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="flex flex-col gap-3">
+                      {filteredParts.map((part, index) => (
+                        <div
+                          key={part.id}
+                          className="group flex gap-4 bg-white border border-gray-200 rounded-sm overflow-hidden card-hover transition-all duration-300"
+                          style={{ animationDelay: `${index * 60}ms` }}
+                        >
+                          <div className="relative w-24 md:w-32 flex-shrink-0 overflow-hidden bg-white border-r border-gray-100 aspect-square">
+                            <img
+                              src={getImageUrl(part.primary_image)}
+                              alt={part.name}
+                              className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 p-2"
+                            />
+                            {!part.in_stock && (
+                              <div className="absolute top-1 right-1 bg-gray-900 text-white px-1.5 py-0.5 text-[9px] font-bold rounded-sm">
+                                {t('parts.outOfStock')}
+                              </div>
+                            )}
+                          </div>
+                          <div className="flex flex-col py-3 pr-4 flex-1 min-w-0 justify-center">
+                            <span className="text-[10px] font-bold uppercase tracking-widest text-brand-orange">{part.brand}</span>
+                            <h3 className="text-sm md:text-base font-bold line-clamp-1 text-gray-900 mb-1">{part.name}</h3>
+                            <p className="text-xs text-gray-500 mb-1">{part.category}</p>
+                            {part.price && (
+                              <p className="text-sm font-bold text-gray-900 mb-3">${part.price.toFixed(2)}</p>
+                            )}
+                            <Link
+                              to={`/part/${part.id}`}
+                              className="btn-primary w-full md:w-auto md:self-start py-2 px-4 text-center block text-xs font-black uppercase tracking-widest transition-all duration-300 rounded-sm"
+                            >
+                              {t('parts.inquireNow')}
+                            </Link>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </>
               )}
 
@@ -182,7 +236,7 @@ const PartsPage: React.FC = () => {
                       }}
                       className="btn-primary"
                     >
-                      Clear Filters
+                      {t('common.clearFilters')}
                     </button>
                   </div>
                 </div>
@@ -212,9 +266,8 @@ const PartsPage: React.FC = () => {
             </div>
           </section>
         </div>
-      </div >
-
-    </div >
+      </div>
+    </div>
   );
 };
 

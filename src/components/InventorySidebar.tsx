@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Search, X, ChevronDown } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface FilterOption {
   label: string;
@@ -26,6 +27,7 @@ const InventorySidebar: React.FC<InventorySidebarProps> = ({
   isOpen = true,
   onClose
 }) => {
+  const { t } = useLanguage();
   const [expandedFilter, setExpandedFilter] = useState<string | null>(null);
 
   return (
@@ -40,7 +42,9 @@ const InventorySidebar: React.FC<InventorySidebarProps> = ({
       )}
 
       <aside
-        className={`fixed md:relative h-screen md:h-auto bg-white border-r border-gray-100 overflow-y-auto transition-all duration-300 z-50 md:z-0 ${isOpen ? 'w-72' : '-translate-x-full md:translate-x-0 w-72'
+        className={`fixed md:relative h-screen md:h-auto bg-white border-r border-gray-100 overflow-y-auto transition-all duration-300 z-50 md:z-0 ${isOpen
+            ? 'w-72 translate-x-0'
+            : 'w-0 overflow-hidden -translate-x-full md:translate-x-0'
           }`}
       >
         <div className="p-6 space-y-6">
@@ -53,13 +57,13 @@ const InventorySidebar: React.FC<InventorySidebarProps> = ({
 
           <div>
             <label className="block text-xs font-bold uppercase tracking-widest text-brand-orange mb-3">
-              Search
+              {t('common.search')}
             </label>
             <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500" />
               <input
                 type="text"
-                placeholder="Search..."
+                placeholder={t('common.searchPlaceholder')}
                 value={searchTerm}
                 onChange={(e) => onSearchChange(e.target.value)}
                 className="w-full bg-gray-50 border border-gray-100 pl-10 pr-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-brand-orange transition-all duration-200 rounded-lg"
@@ -102,7 +106,7 @@ const InventorySidebar: React.FC<InventorySidebarProps> = ({
             onClick={onReset}
             className="w-full py-3 px-3 text-sm font-bold uppercase tracking-widest bg-gray-50 hover:bg-black text-gray-500 hover:text-white border border-gray-100 transition-all duration-200 mt-8 rounded-lg"
           >
-            Clear Filters
+            {t('common.clearFilters')}
           </button>
         </div>
       </aside>

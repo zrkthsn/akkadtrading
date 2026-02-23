@@ -3,8 +3,10 @@ import { LayoutGrid, LayoutList, Search, Filter } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { automotiveService, type AutomotiveItem } from '../lib/supabase';
 import InventorySidebar from '../components/InventorySidebar';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const InventoryPage: React.FC = () => {
+  const { t } = useLanguage();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedBrand, setSelectedBrand] = useState('all');
   const [selectedStyle, setSelectedStyle] = useState('all');
@@ -13,7 +15,7 @@ const InventoryPage: React.FC = () => {
   const [brands, setBrands] = useState<string[]>([]);
   const [styles, setStyles] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
 
   const resultsRef = React.useRef<HTMLElement>(null);
 
@@ -73,15 +75,15 @@ const InventoryPage: React.FC = () => {
           onSearchChange={setSearchTerm}
           filters={[
             {
-              label: 'Brand',
-              placeholder: 'All Brands',
+              label: t('inventory.filterBrand'),
+              placeholder: t('inventory.allBrands'),
               options: brands,
               value: selectedBrand,
               onChange: setSelectedBrand,
             },
             {
-              label: 'Style',
-              placeholder: 'All Styles',
+              label: t('inventory.filterStyle'),
+              placeholder: t('inventory.allStyles'),
               options: styles,
               value: selectedStyle,
               onChange: setSelectedStyle,
@@ -101,33 +103,26 @@ const InventoryPage: React.FC = () => {
             <div className="flex items-center justify-between">
               <button
                 onClick={() => setSidebarOpen(!sidebarOpen)}
-                className="md:hidden flex items-center gap-2 px-4 py-3 border border-gray-200 text-gray-900 hover:bg-gray-50 hover:text-brand-orange transition-all duration-300 font-semibold rounded-sm"
+                className="flex items-center gap-2 px-4 py-3 border border-gray-200 text-gray-900 hover:bg-gray-50 hover:text-brand-orange transition-all duration-300 font-semibold rounded-sm"
               >
                 <Filter className="h-5 w-5" />
-                Filters
+                <span className="hidden md:inline">{sidebarOpen ? 'Hide Filters' : 'Show Filters'}</span>
+                <span className="md:hidden">{t('common.filter')}</span>
               </button>
               <div className="flex items-center gap-2 ml-auto">
                 <button
                   onClick={() => setViewMode('compact')}
-                  className={`p-3 border rounded-sm transition-all duration-300 ${viewMode === 'compact'
-                    ? 'bg-gray-50 text-brand-orange border-gray-200'
-                    : 'text-gray-500 border-gray-200 hover:bg-gray-50 hover:text-brand-orange'
-                    }`}
-                  aria-label="Compact view"
-                  aria-pressed={viewMode === 'compact'}
+                  className={`p-2 rounded-sm transition-all duration-200 ${viewMode === 'compact' ? 'bg-brand-orange text-white' : 'text-gray-400 hover:text-gray-600 hover:bg-gray-50'}`}
+                  title="Compact view"
                 >
-                  <LayoutList className="h-5 w-5" />
+                  <LayoutList className="h-4 w-4" />
                 </button>
                 <button
                   onClick={() => setViewMode('grid')}
-                  className={`p-3 border rounded-sm transition-all duration-300 ${viewMode === 'grid'
-                    ? 'bg-gray-50 text-brand-orange border-gray-200'
-                    : 'text-gray-500 border-gray-200 hover:bg-gray-50 hover:text-brand-orange'
-                    }`}
-                  aria-label="Grid view"
-                  aria-pressed={viewMode === 'grid'}
+                  className={`p-2 rounded-sm transition-all duration-200 ${viewMode === 'grid' ? 'bg-brand-orange text-white' : 'text-gray-400 hover:text-gray-600 hover:bg-gray-50'}`}
+                  title="Grid view"
                 >
-                  <LayoutGrid className="h-5 w-5" />
+                  <LayoutGrid className="h-4 w-4" />
                 </button>
               </div>
             </div>
@@ -138,41 +133,41 @@ const InventoryPage: React.FC = () => {
               {loading ? (
                 <div className="text-center py-20">
                   <div className="animate-spin border-4 border-gray-300 border-t-brand-orange h-12 w-12 mx-auto mb-4"></div>
-                  <p className="text-xl text-gray-600">Loading our premium collection...</p>
+                  <p className="text-xl text-gray-600">{t('inventory.loading')}</p>
                 </div>
               ) : (
                 <>
                   {viewMode === 'compact' ? (
                     <>
-                      {/* MOBILE: Premium horizontal rows (1 per row) */}
-                      <div className="space-y-4 md:hidden">
+                      {/* MOBILE: Compact single-column list */}
+                      <div className="flex flex-col gap-4 md:hidden">
                         {filteredVehicles.map((vehicle, index) => (
                           <div
                             key={vehicle.id}
-                            className="group bg-white border border-gray-200 rounded-sm overflow-hidden flex items-stretch hover:shadow-md transition-all duration-300 hover:border-brand-orange"
-                            style={{ animationDelay: `${index * 50}ms` }}
+                            className="group flex gap-4 bg-white border border-gray-200 rounded-sm overflow-hidden card-hover transition-all duration-300"
+                            style={{ animationDelay: `${index * 100}ms` }}
                           >
-                            {/* Horizontal Row Image */}
-                            <div className="relative bg-white w-[120px] aspect-[4/5] flex-shrink-0 border-r border-gray-100">
+                            <div className="relative w-32 flex-shrink-0 overflow-hidden bg-white border-r border-gray-100">
                               <img
                                 src={vehicle.primary_image}
                                 alt={vehicle.model}
                                 className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 p-2"
                               />
                             </div>
-
-                            <div className="flex-1 p-4 flex flex-col">
-                              <div className="flex-1">
-                                <span className="text-[10px] font-black uppercase tracking-widest text-gray-500 mb-1 block">
-                                  {vehicle.brand}
-                                </span>
-                                <h3 className="text-base font-black mb-1 line-clamp-1 text-gray-900 uppercase tracking-tight">
-                                  {vehicle.model}
-                                </h3>
-                                <div className="flex items-center gap-2 text-gray-600 font-bold text-[10px] tracking-wider">
-                                  <span>{vehicle.year}</span>
-                                  <span>•</span>
-                                  <span>{vehicle.engine}</span>
+                            <div className="flex flex-col py-3 pr-3 flex-1 min-w-0">
+                              <div className="flex items-start justify-between gap-2 mb-1">
+                                <div className="min-w-0">
+                                  <span className="text-[10px] font-bold uppercase tracking-widest text-brand-orange">
+                                    {vehicle.brand}
+                                  </span>
+                                  <h3 className="text-base font-black mb-1 line-clamp-1 text-gray-900 uppercase tracking-tight">
+                                    {vehicle.model}
+                                  </h3>
+                                  <div className="flex items-center gap-2 text-gray-600 font-bold text-[10px] tracking-wider">
+                                    <span>{vehicle.year}</span>
+                                    <span>•</span>
+                                    <span>{vehicle.engine}</span>
+                                  </div>
                                 </div>
                               </div>
                               <div className="mt-4">
@@ -180,7 +175,7 @@ const InventoryPage: React.FC = () => {
                                   to={`/vehicle/${vehicle.id}`}
                                   className="w-full btn-primary py-2 px-4 text-center block text-[10px] font-black uppercase tracking-widest transition-all duration-300 rounded-sm"
                                 >
-                                  View Details
+                                  {t('inventory.viewDetails')}
                                 </Link>
                               </div>
                             </div>
@@ -219,7 +214,7 @@ const InventoryPage: React.FC = () => {
                                 to={`/vehicle/${vehicle.id}`}
                                 className="btn-primary w-full text-center block text-sm hover:scale-105 transition-all duration-300 mt-auto"
                               >
-                                View Details
+                                {t('inventory.viewDetails')}
                               </Link>
                             </div>
                           </div>
@@ -259,7 +254,7 @@ const InventoryPage: React.FC = () => {
                                   to={`/vehicle/${vehicle.id}`}
                                   className="btn-primary-sm inline-flex items-center justify-center gap-1 text-[11px] tracking-[0.18em]"
                                 >
-                                  <span>VIEW</span>
+                                  <span>{t('inventory.view')}</span>
                                 </Link>
                               </div>
                             </div>
@@ -297,7 +292,7 @@ const InventoryPage: React.FC = () => {
                                 to={`/vehicle/${vehicle.id}`}
                                 className="btn-primary w-full text-center block text-sm hover:scale-105 transition-all duration-300 mt-auto"
                               >
-                                View Details
+                                {t('inventory.viewDetails')}
                               </Link>
                             </div>
                           </div>
@@ -312,8 +307,8 @@ const InventoryPage: React.FC = () => {
                         <div className="w-16 h-16 mx-auto mb-6 bg-gray-50 text-gray-400 flex items-center justify-center rounded-full">
                           <Search className="h-8 w-8" />
                         </div>
-                        <h3 className="text-2xl font-bold mb-4 text-gray-900">No Automotive Found</h3>
-                        <p className="text-gray-500 mb-6">Try adjusting your search criteria or browse all automotive</p>
+                        <h3 className="text-2xl font-bold mb-4 text-gray-900">{t('inventory.noResults')}</h3>
+                        <p className="text-gray-500 mb-6">{t('inventory.noResultsSubtitle')}</p>
                         <button
                           onClick={() => {
                             setSearchTerm('');
@@ -322,7 +317,7 @@ const InventoryPage: React.FC = () => {
                           }}
                           className="btn-primary"
                         >
-                          Clear Filters
+                          {t('common.clearFilters')}
                         </button>
                       </div>
                     </div>

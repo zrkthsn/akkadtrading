@@ -21,6 +21,7 @@ import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { AdminLeadsPage } from './pages/AdminLeadsPage';
 
 import { AIChatbot } from './components/AIChatbot';
+import { ErrorBoundary } from './components/ErrorBoundary';
 
 // Component to handle scroll to top on route change
 const ScrollToTop: React.FC = () => {
@@ -35,42 +36,43 @@ const ScrollToTop: React.FC = () => {
 
 function App() {
   return (
-    <HelmetProvider>
-      <Router>
-        <AuthProvider>
-          <LanguageProvider>
-            <Analytics />
-            <div className="min-h-screen bg-black text-white">
-              <ScrollToTop />
-              <Navigation />
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/inventory" element={<InventoryPage />} />
-                <Route path="/inventory/brand/:brand" element={<BrandPage />} />
-                <Route path="/inventory/:id" element={<AutomotiveDetailsPage />} />
-                <Route path="/vehicle/:id" element={<AutomotiveDetailsPage />} />
-                <Route path="/accessories" element={<AccessoriesPage />} />
-                <Route path="/accessory/:id" element={<AccessoryDetailsPage />} />
-                <Route path="/parts" element={<PartsPage />} />
-                <Route path="/part/:id" element={<PartDetailsPage />} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="/contact" element={<ContactPage />} />
-                <Route path="/admin/login" element={<AdminLoginPage />} />
-                <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
-                <Route path="/admin/leads" element={<AdminLeadsPage />} />
+    <ErrorBoundary>
+      <HelmetProvider>
+        <Router>
+          <AuthProvider>
+            <LanguageProvider>
+              <Analytics />
+              <div className="min-h-screen bg-black text-white">
+                <ScrollToTop />
+                <Navigation />
+                <Routes>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/inventory" element={<InventoryPage />} />
+                  <Route path="/inventory/brand/:brand" element={<BrandPage />} />
+                  <Route path="/inventory/:id" element={<AutomotiveDetailsPage />} />
+                  <Route path="/vehicle/:id" element={<AutomotiveDetailsPage />} />
+                  <Route path="/accessories" element={<AccessoriesPage />} />
+                  <Route path="/accessory/:id" element={<AccessoryDetailsPage />} />
+                  <Route path="/parts" element={<PartsPage />} />
+                  <Route path="/part/:id" element={<PartDetailsPage />} />
+                  <Route path="/about" element={<AboutPage />} />
+                  <Route path="/contact" element={<ContactPage />} />
+                  <Route path="/admin/login" element={<AdminLoginPage />} />
+                  <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
+                  <Route path="/admin/leads" element={<AdminLeadsPage />} />
+                </Routes>
 
-              </Routes>
+                {/* Footer */}
+                <FooterContent />
 
-              {/* Footer */}
-              <FooterContent />
-
-              {/* AI Chatbot Concierge */}
-              <AIChatbot />
-            </div>
-          </LanguageProvider>
-        </AuthProvider>
-      </Router>
-    </HelmetProvider>
+                {/* AI Chatbot Concierge */}
+                <AIChatbot />
+              </div>
+            </LanguageProvider>
+          </AuthProvider>
+        </Router>
+      </HelmetProvider>
+    </ErrorBoundary>
   );
 }
 

@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js';
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import * as mockData from './mockData';
 export * from './types';
 import type { AutomotiveItem, Accessory, Part, Lead } from './types';
@@ -24,9 +24,9 @@ const mockSupabase = {
   }
 };
 
-export const supabase = isMockMode
-  ? (mockSupabase as any)
-  : createClient(supabaseUrl, supabaseAnonKey);
+export const supabase = (isMockMode
+  ? (mockSupabase as unknown)
+  : createClient(supabaseUrl, supabaseAnonKey)) as SupabaseClient;
 
 
 // Automotive service functions
@@ -160,7 +160,7 @@ export const automotiveService = {
       throw new Error(`Failed to fetch brands: ${error.message}`);
     }
 
-    const brands = [...new Set(data?.map((item: any) => item.brand) || [])].sort() as string[];
+    const brands = [...new Set((data || []).map((item: { brand: string }) => item.brand))].sort();
 
     return brands;
   },
@@ -179,7 +179,7 @@ export const automotiveService = {
       throw new Error(`Failed to fetch styles: ${error.message}`);
     }
 
-    const styles = [...new Set(data?.map((item: any) => item.style) || [])].sort() as string[];
+    const styles = [...new Set((data || []).map((item: { style: string }) => item.style))].sort();
 
     return styles;
   },
@@ -280,7 +280,7 @@ export const accessoryService = {
       .order('brand');
 
     if (error) throw new Error(`Failed to fetch brands: ${error.message}`);
-    return [...new Set(data?.map((item: any) => item.brand) || [])].sort() as string[];
+    return [...new Set((data || []).map((item: { brand: string }) => item.brand))].sort();
   },
 
   async getCategories(): Promise<string[]> {
@@ -291,7 +291,7 @@ export const accessoryService = {
       .order('category');
 
     if (error) throw new Error(`Failed to fetch categories: ${error.message}`);
-    return [...new Set(data?.map((item: any) => item.category) || [])].sort() as string[];
+    return [...new Set((data || []).map((item: { category: string }) => item.category))].sort();
   }
 };
 

@@ -45,7 +45,9 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
         askParts: "Perfect! What kind of parts?",
         partsOptions: ['Exhaust', 'Brakes', 'Tires'],
         scanning: "Scanning Real-Time Inventory",
-        notFound: "I couldn't find an exact match today, but our team can help! Would you like to connect with them on WhatsApp?",
+        notFound: (brand?: string) => brand && brand !== 'No Preference'
+            ? `I'm sorry, we don't have any ${brand} bikes in our live inventory at the moment. However, our team can help you source one or suggest similar alternatives! Would you like to connect with them on WhatsApp?`
+            : "I couldn't find an exact match in our inventory today, but our team can help! Would you like to connect with them on WhatsApp?",
         connectBtn: "CONNECT WITH TEAM",
         headerTitle: "MANTASH CONCIERGE",
         headerStatus: "Inventory Connected",
@@ -68,7 +70,9 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
         askParts: "ممتاز! ما نوع القطع التي تحتاجها؟",
         partsOptions: ['عادم', 'فرامل', 'إطارات'],
         scanning: "فحص المخزون الفوري",
-        notFound: "لم أجد تطابقاً دقيقاً اليوم، لكن فريقنا يمكنه المساعدة! هل تود التواصل معهم عبر واتساب؟",
+        notFound: (brand?: string) => brand && brand !== 'لا تفضيل'
+            ? `عذراً، لا يوجد لدينا دراجات من نوع ${brand} في مخزوننا الحالي. ومع ذلك، يمكن لفريقنا مساعدتك في تأمين واحدة أو اقتراح بدائل مشابهة! هل تود التواصل معهم عبر واتساب؟`
+            : "لم أجد تطابقاً دقيقاً في مخزوننا اليوم، لكن فريقنا يمكنه المساعدة! هل تود التواصل معهم عبر واتساب؟",
         connectBtn: "تواصل مع الفريق",
         headerTitle: "كونسيرج منتش",
         headerStatus: "متصل بالمخزون",
@@ -91,7 +95,9 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
         askParts: "完璧です！どんなパーツをお探しですか？",
         partsOptions: ['エキゾースト', 'ブレーキ', 'タイヤ'],
         scanning: "リアルタイム在庫をスキャン中",
-        notFound: "本日は完全一致が見つかりませんでしたが、チームがお手伝いできます！WhatsAppで連絡しますか？",
+        notFound: (brand?: string) => brand && brand !== 'こだわらない'
+            ? `申し訳ありません。現在、在庫に${brand}のバイクはございません。しかし、チームが調達をお手伝いしたり、同様の代替案を提案したりすることができます！WhatsAppでチームに連絡しますか？`
+            : "本日は完全一致が見つかりませんでしたが、チームがお手伝いできます！WhatsAppで連絡しますか？",
         connectBtn: "チームに連絡する",
         headerTitle: "MANTASHコンシェルジュ",
         headerStatus: "在庫に接続済み",
@@ -114,7 +120,9 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
         askParts: "Perfekt! Welche Art von Teilen?",
         partsOptions: ['Auspuff', 'Bremsen', 'Reifen'],
         scanning: "Echtzeit-Lagerbestand wird gescannt",
-        notFound: "Ich konnte heute keine genaue Übereinstimmung finden, aber unser Team kann helfen! Möchten Sie über WhatsApp Kontakt aufnehmen?",
+        notFound: (brand?: string) => brand && brand !== 'Keine Präferenz'
+            ? `Es tut mir leid, wir haben momentan keine ${brand}-Motorräder in unserem Live-Inventar. Unser Team kann Ihnen jedoch helfen, eines zu finden oder ähnliche Alternativen vorschlagen! Möchten Sie über WhatsApp Kontakt aufnehmen?`
+            : "Ich konnte heute keine genaue Übereinstimmung in unserem Inventar finden, aber unser Team kann helfen! Möchten Sie über WhatsApp Kontakt aufnehmen?",
         connectBtn: "MIT TEAM VERBINDEN",
         headerTitle: "MANTASH CONCIERGE",
         headerStatus: "Lager verbunden",
@@ -233,10 +241,18 @@ export const AIChatbot: React.FC = () => {
                 const items = await automotiveService.getAll();
                 const available = items.filter(i => i.availability === 'In Stock');
                 const brandOptions = TRANSLATIONS[language].brandOptions as string[];
-                const brandMatch = prefs.brand && prefs.brand !== 'No Preference' && prefs.brand !== brandOptions?.[5]
-                    ? available.filter(i => i.brand.toLowerCase().includes(prefs.brand.toLowerCase()))
-                    : available;
-                const item = brandMatch[0] || available[0] || items[0];
+                const hasBrandPref = prefs.brand && prefs.brand !== 'No Preference' && prefs.brand !== brandOptions?.[5];
+
+                if (hasBrandPref) {
+                    const brandMatch = available.filter(i => i.brand.toLowerCase().includes(prefs.brand.toLowerCase()));
+                    if (brandMatch.length > 0) {
+                        const item = brandMatch[0];
+                        return { name: `${item.brand} ${item.model}`, tag: item.availability || 'In Stock' };
+                    }
+                    return null; // Strict match failed
+                }
+
+                const item = available[0] || items[0];
                 if (!item) return null;
                 return { name: `${item.brand} ${item.model}`, tag: item.availability || 'In Stock' };
             } else if (catKey === 'Accessories') {
@@ -369,10 +385,14 @@ export const AIChatbot: React.FC = () => {
                             text: t('scanComplete', item.name, item.tag) as string,
                         };
                     } else {
+                        const brandPref = finalPrefs.category === (TRANSLATIONS[language].categories as string[])[0]
+                            ? finalPrefs.brand : (finalPrefs.category === (TRANSLATIONS[language].categories as string[])[1]
+                                ? finalPrefs.accessoryType : finalPrefs.partType);
+
                         resultMsg = {
                             id: Date.now().toString(),
                             role: 'bot',
-                            text: t('notFound') as string,
+                            text: t('notFound', brandPref) as string,
                         };
                     }
 

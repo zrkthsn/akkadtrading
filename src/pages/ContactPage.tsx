@@ -32,7 +32,7 @@ const ContactPage: React.FC = () => {
       icon: MapPin,
       title: t('contact.location'),
       details: 'Haret Hreik, Beirut',
-      action: () => window.open('https://share.google/4U5icGeW8sgWrxo62', '_blank')
+      action: () => window.open('https://maps.app.goo.gl/zSPvupVPmiZwTgZSA', '_blank')
     }
   ];
 
@@ -85,7 +85,7 @@ const ContactPage: React.FC = () => {
               <div className="overflow-hidden">
                 <div className="h-80 relative">
                   <iframe
-                    src="https://share.google/4U5icGeW8sgWrxo62"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3313.4030938000906!2d35.5204869!3d33.8535011!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151f17785fe679b1%3A0xa0d04221ced0db5!2sMantash%20Motorcycles!5e0!3m2!1sar!2slb!4v1771974836399!5m2!1sar!2slb"
                     width="100%"
                     height="100%"
                     style={{ border: 0 }}

@@ -6,20 +6,23 @@ import { Analytics } from '@vercel/analytics/react';
 import { HelmetProvider } from 'react-helmet-async';
 import { AuthProvider } from './contexts/AuthContext';
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
+import { Toaster } from 'react-hot-toast';
 import Navigation from './components/Navigation';
-import HomePage from './pages/HomePage';
-import InventoryPage from './pages/InventoryPage';
-import BrandPage from './pages/BrandPage';
-import AboutPage from './pages/AboutPage';
-import ContactPage from './pages/ContactPage';
-import AutomotiveDetailsPage from './pages/AutomotiveDetailsPage';
-import AccessoriesPage from './pages/AccessoriesPage';
-import AccessoryDetailsPage from './pages/AccessoryDetailsPage';
-import PartsPage from './pages/PartsPage';
-import PartDetailsPage from './pages/PartDetailsPage';
-import { AdminLoginPage } from './pages/AdminLoginPage';
-import { AdminDashboardPage } from './pages/AdminDashboardPage';
-import { AdminLeadsPage } from './pages/AdminLeadsPage';
+
+// Lazy load pages for performance
+const HomePage = React.lazy(() => import('./pages/HomePage'));
+const InventoryPage = React.lazy(() => import('./pages/InventoryPage'));
+const BrandPage = React.lazy(() => import('./pages/BrandPage'));
+const AboutPage = React.lazy(() => import('./pages/AboutPage'));
+const ContactPage = React.lazy(() => import('./pages/ContactPage'));
+const AutomotiveDetailsPage = React.lazy(() => import('./pages/AutomotiveDetailsPage'));
+const AccessoriesPage = React.lazy(() => import('./pages/AccessoriesPage'));
+const AccessoryDetailsPage = React.lazy(() => import('./pages/AccessoryDetailsPage'));
+const PartsPage = React.lazy(() => import('./pages/PartsPage'));
+const PartDetailsPage = React.lazy(() => import('./pages/PartDetailsPage'));
+const AdminLoginPage = React.lazy(() => import('./pages/AdminLoginPage').then(m => ({ default: m.AdminLoginPage })));
+const AdminDashboardPage = React.lazy(() => import('./pages/AdminDashboardPage').then(m => ({ default: m.AdminDashboardPage })));
+const AdminLeadsPage = React.lazy(() => import('./pages/AdminLeadsPage').then(m => ({ default: m.AdminLeadsPage })));
 
 import { AIChatbot } from './components/AIChatbot';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -43,25 +46,32 @@ function App() {
           <AuthProvider>
             <LanguageProvider>
               <Analytics />
+              <Toaster position="top-right" />
               <div className="min-h-screen bg-black text-white">
                 <ScrollToTop />
                 <Navigation />
-                <Routes>
-                  <Route path="/" element={<HomePage />} />
-                  <Route path="/inventory" element={<InventoryPage />} />
-                  <Route path="/inventory/brand/:brand" element={<BrandPage />} />
-                  <Route path="/inventory/:id" element={<AutomotiveDetailsPage />} />
-                  <Route path="/vehicle/:id" element={<AutomotiveDetailsPage />} />
-                  <Route path="/accessories" element={<AccessoriesPage />} />
-                  <Route path="/accessory/:id" element={<AccessoryDetailsPage />} />
-                  <Route path="/parts" element={<PartsPage />} />
-                  <Route path="/part/:id" element={<PartDetailsPage />} />
-                  <Route path="/about" element={<AboutPage />} />
-                  <Route path="/contact" element={<ContactPage />} />
-                  <Route path="/admin/login" element={<AdminLoginPage />} />
-                  <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
-                  <Route path="/admin/leads" element={<AdminLeadsPage />} />
-                </Routes>
+                <React.Suspense fallback={
+                  <div className="min-h-screen flex items-center justify-center bg-black">
+                    <div className="w-12 h-12 border-4 border-brand-orange border-t-transparent rounded-full animate-spin"></div>
+                  </div>
+                }>
+                  <Routes>
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/inventory" element={<InventoryPage />} />
+                    <Route path="/inventory/brand/:brand" element={<BrandPage />} />
+                    <Route path="/inventory/:id" element={<AutomotiveDetailsPage />} />
+                    <Route path="/vehicle/:id" element={<AutomotiveDetailsPage />} />
+                    <Route path="/accessories" element={<AccessoriesPage />} />
+                    <Route path="/accessory/:id" element={<AccessoryDetailsPage />} />
+                    <Route path="/parts" element={<PartsPage />} />
+                    <Route path="/part/:id" element={<PartDetailsPage />} />
+                    <Route path="/about" element={<AboutPage />} />
+                    <Route path="/contact" element={<ContactPage />} />
+                    <Route path="/admin/login" element={<AdminLoginPage />} />
+                    <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
+                    <Route path="/admin/leads" element={<AdminLeadsPage />} />
+                  </Routes>
+                </React.Suspense>
 
                 {/* Footer */}
                 <FooterContent />

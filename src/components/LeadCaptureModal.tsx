@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Send, User, Phone, Mail, MapPin, Loader2 } from 'lucide-react';
 import { leadService } from '../lib/supabase';
+import toast from 'react-hot-toast';
 
 interface LeadCaptureModalProps {
     isOpen: boolean;
@@ -46,6 +47,7 @@ const LeadCaptureModal: React.FC<LeadCaptureModalProps> = ({
                 notes: formData.location ? `Location: ${formData.location}` : null
             });
 
+            toast.success('Your inquiry has been received!');
             setSuccess(true);
 
             // Short delay before redirecting to WhatsApp
@@ -64,7 +66,7 @@ const LeadCaptureModal: React.FC<LeadCaptureModalProps> = ({
         } catch (err: unknown) {
             const error = err as Error;
             console.error('Error submitting lead:', error);
-            alert(`Failed to register request: ${error.message || 'Unknown error'}. Please try again.`);
+            toast.error(`Failed to register request: ${error.message || 'Unknown error'}. Please try again.`);
         } finally {
             setLoading(false);
         }

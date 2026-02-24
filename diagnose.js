@@ -17,7 +17,7 @@ async function diagnose() {
     console.log('--- Supabase Diagnostic ---');
     console.log(`URL: ${supabaseUrl}`);
 
-    const tables = ['automotive', 'motorcycles', 'accessories', 'parts', 'leads'];
+    const tables = ['automotive', 'accessories', 'parts', 'leads'];
 
     for (const table of tables) {
         console.log(`\nTesting table: ${table}`);

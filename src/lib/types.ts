@@ -7,7 +7,7 @@ export interface AutomotiveItem {
     description: string;
     primary_image: string;
     sub_images: string[];
-    specifications: Record<string, any>;
+    specifications: Record<string, string | number | boolean>;
     features: string[];
     warranty: string;
     availability: string;

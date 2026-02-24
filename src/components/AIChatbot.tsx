@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { X, Bot, User, RefreshCw, Send } from 'lucide-react';
 import { automotiveService, accessoryService, partService, leadService } from '../lib/supabase';
+import toast from 'react-hot-toast';
 
 // --- Types ---
 type Language = 'en' | 'ar' | 'ja' | 'de';
@@ -304,27 +305,26 @@ export const AIChatbot: React.FC = () => {
                 setStep(1);
             } else if (step === 1) {
                 currentLead.name = text;
-                // Create lead immediately
-                const catKey = CATEGORY_MAP[language][currentPrefs.category] || currentPrefs.category;
-                leadService.submitLead({
-                    full_name: text,
-                    email: null,
-                    phone: null,
-                    product_id: null,
-                    product_name: null,
-                    product_type: catKey === 'Bikes' ? 'vehicle' : catKey === 'Accessories' ? 'accessory' : 'part',
-                    notes: `Chat started. Interested in ${catKey}`,
-                }).then(id => setCurrentLeadId(id)).catch(err => console.error('Initial lead creation failed:', err));
-
                 nextMsg = { id: Date.now().toString(), role: 'bot', text: (t('askPhone', text) as string), requiresInput: true };
                 setStep(2);
             } else if (step === 2) {
                 currentLead.phone = text;
-                // Update lead with phone
-                if (currentLeadId) {
-                    leadService.updateLead(currentLeadId, { phone: text })
-                        .catch(err => console.error('Lead phone update failed:', err));
-                }
+                // Create lead now that we have both name and phone (required by DB)
+                const catKey = CATEGORY_MAP[language][currentPrefs.category] || currentPrefs.category;
+                leadService.submitLead({
+                    full_name: currentLead.name,
+                    email: null,
+                    phone: text,
+                    product_id: null,
+                    product_name: null,
+                    product_type: catKey === 'Bikes' ? 'vehicle' : catKey === 'Accessories' ? 'accessory' : 'part',
+                    notes: `Chat started. Interested in ${catKey}`,
+                }).then(id => {
+                    setCurrentLeadId(id);
+                }).catch(err => {
+                    console.error('Initial lead creation failed:', err);
+                });
+
                 nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askEmail') as string, requiresInput: true };
                 setStep(3);
             } else if (step === 3) {
@@ -429,6 +429,7 @@ export const AIChatbot: React.FC = () => {
         message += `Interested in: ${itemName} (${CATEGORY_MAP[language][preferences.category] || preferences.category})\n`;
         if (lead.email) message += `Email: ${lead.email}`;
 
+        toast.success("Connecting you to WhatsApp...");
         const encodedMessage = encodeURIComponent(message);
         window.open(`https://wa.me/96170994538?text=${encodedMessage}`, '_blank');
     };

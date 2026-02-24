@@ -54,10 +54,10 @@ export const automotiveService = {
   },
 
   // Admin methods
-  async create(automotive: Omit<AutomotiveItem, 'id' | 'created_at' | 'updated_at'>): Promise<AutomotiveItem> {
+  async create(item: Omit<AutomotiveItem, 'id' | 'created_at' | 'updated_at'>): Promise<AutomotiveItem> {
     const { data, error } = await supabase
       .from('automotive')
-      .insert([automotive])
+      .insert([item])
       .select()
       .single();
 
@@ -173,8 +173,6 @@ export const partService = {
   },
 
   async getCategories(): Promise<string[]> {
-    // Note: 'parts' table doesn't have a category column in the user's list, 
-    // but the UI currently uses it. We'll return empty or compatibility tags.
     const { data, error } = await supabase.from('parts').select('compatibility');
     if (error) return [];
     return [...new Set(data.filter(i => i.compatibility).map(item => item.compatibility!))].sort();
@@ -218,10 +216,12 @@ export const leadService = {
   },
 
   async getAll(): Promise<Lead[]> {
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('leads')
       .select('*')
       .order('created_at', { ascending: false });
+
+    if (error) throw new Error(`Failed to fetch leads: ${error.message}`);
     return data || [];
   },
 };

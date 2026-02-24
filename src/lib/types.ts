@@ -7,52 +7,57 @@ export interface AutomotiveItem {
     description: string;
     primary_image: string;
     sub_images: string[];
+    specifications: Record<string, any>;
+    features: string[];
+    warranty: string;
     availability: string;
-    price: number;
+    is_featured: boolean;
     mileage: number;
-    // Optional fields present in UI but not in key columns list
-    style?: string;
-    is_featured?: boolean;
-    specifications?: Record<string, string>;
-    features?: string[];
-    warranty?: string;
-    transmission?: string;
-    color?: string;
-    created_at?: string;
-    updated_at?: string;
+    price: number;
+    cost_price: number;
+    sold_price: number | null;
+    sold_at: string | null;
+    buyer_name: string | null;
+    buyer_phone: string | null;
+    transmission: string | null;
+    color: string | null;
+    created_at: string;
+    updated_at: string;
 }
 
 export interface Accessory {
     id: string;
     name: string;
     brand: string;
-    category: string | null;
+    description: string | null;
     price: number;
+    cost_price: number;
+    category: string | null;
     primary_image: string | null;
+    sub_images: string[];
     stock_quantity: number;
-    // Optional fields
-    description?: string;
-    sub_images?: string[];
-    is_featured?: boolean;
-    created_at?: string;
-    updated_at?: string;
+    units_sold: number;
+    is_featured: boolean;
+    created_at: string;
+    updated_at: string;
 }
 
 export interface Part {
     id: string;
     name: string;
     brand: string;
+    description: string | null;
+    price: number;
+    cost_price: number;
     part_number: string | null;
     compatibility: string | null;
-    price: number;
     primary_image: string | null;
-    // Optional fields
-    description?: string;
-    sub_images?: string[];
-    stock_quantity?: number;
-    is_featured?: boolean;
-    created_at?: string;
-    updated_at?: string;
+    sub_images: string[];
+    stock_quantity: number;
+    units_sold: number;
+    is_featured: boolean;
+    created_at: string;
+    updated_at: string;
 }
 
 export interface Lead {

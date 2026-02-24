@@ -224,51 +224,65 @@ export const AIChatbot: React.FC = () => {
 
     const fetchRecommendation = async (prefs: Preferences, leadId: string | null): Promise<{ name: string; tag: string } | null> => {
         const catKey = CATEGORY_MAP[language][prefs.category] || prefs.category;
+        let recommended: { name: string; tag: string } | null = null;
 
         try {
-            // Update lead with final preferences
-            if (leadId) {
-                try {
-                    await leadService.updateLead(leadId, {
-                        product_type: catKey === 'Bikes' ? 'vehicle' : catKey === 'Accessories' ? 'accessory' : 'part',
-                        notes: `Inquiry completed. Preferences: ${JSON.stringify(prefs)}`,
-                    });
-                } catch (error) {
-                    console.error('Failed to update lead at end:', error);
-                }
-            }
-
             if (catKey === 'Bikes') {
                 const items = await automotiveService.getAll();
-                const available = items.filter(i => i.availability === 'In Stock');
-                const brandOptions = TRANSLATIONS[language].brandOptions as string[];
-                const hasBrandPref = prefs.brand && prefs.brand !== 'No Preference' && prefs.brand !== brandOptions?.[5];
+                const isAvailable = (item: any) => {
+                    const status = (item.availability || '').toLowerCase();
+                    return status.includes('in stock') || status.includes('available') || status.includes('ready');
+                };
 
+                const available = items.filter(isAvailable);
+                const hasBrandPref = prefs.brand && prefs.brand !== (TRANSLATIONS[language].brandOptions as string[]).slice(-1)[0];
+
+                let item = null;
                 if (hasBrandPref) {
-                    const brandMatch = available.filter(i => i.brand.toLowerCase().includes(prefs.brand.toLowerCase()));
-                    if (brandMatch.length > 0) {
-                        const item = brandMatch[0];
-                        return { name: `${item.brand} ${item.model}`, tag: item.availability || 'In Stock' };
-                    }
-                    return null; // Strict match failed
+                    const brandLower = prefs.brand.toLowerCase();
+                    const brandMatch = available.filter(i =>
+                        i.brand.toLowerCase().includes(brandLower) ||
+                        brandLower.includes(i.brand.toLowerCase())
+                    );
+                    if (brandMatch.length > 0) item = brandMatch[0];
                 }
 
-                const item = available[0] || items[0];
-                if (!item) return null;
-                return { name: `${item.brand} ${item.model}`, tag: item.availability || 'In Stock' };
+                if (!item) item = available[0] || items[0];
+
+                if (item) {
+                    recommended = { name: `${item.brand} ${item.model}`, tag: item.availability || 'In Stock' };
+                }
             } else if (catKey === 'Accessories') {
                 const items = await accessoryService.getAll();
-                const inStock = items.filter(i => i.stock_quantity > 0);
-                const item = inStock[0] || items[0];
-                if (!item) return null;
-                return { name: item.name, tag: item.stock_quantity > 0 ? 'In Stock' : 'Available Soon' };
+                const available = items.filter(i => i.stock_quantity > 0);
+                const item = available[0] || items[0];
+                if (item) {
+                    recommended = { name: item.name, tag: item.stock_quantity > 0 ? 'In Stock' : 'Available Soon' };
+                }
             } else {
                 const items = await partService.getAll();
                 const item = items[0];
-                if (!item) return null;
-                return { name: item.name, tag: 'In Stock' };
+                if (item) {
+                    recommended = { name: item.name, tag: 'In Stock' };
+                }
             }
-        } catch {
+
+            // Update lead with final result
+            if (leadId && recommended) {
+                try {
+                    await leadService.updateLead(leadId, {
+                        product_name: recommended.name,
+                        product_type: catKey === 'Bikes' ? 'vehicle' : catKey === 'Accessories' ? 'accessory' : 'part',
+                        notes: `Recommendations provided: ${recommended.name}. Preferences: ${JSON.stringify(prefs)}`,
+                    });
+                } catch (error) {
+                    console.error('Failed to update lead with result:', error);
+                }
+            }
+
+            return recommended;
+        } catch (error) {
+            console.error('Recommendation fetch failed:', error);
             return null;
         }
     };

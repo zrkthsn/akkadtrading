@@ -193,17 +193,28 @@ export const leadService = {
       .select('id')
       .single();
 
-    if (error) throw new Error(`Failed to submit lead: ${error.message}`);
+    if (error) {
+      console.error('Lead submission detailed error:', error);
+      throw new Error(`Failed to submit lead: ${error.message}`);
+    }
+
+    if (!data?.id) {
+      throw new Error('Lead submitted but no ID returned. Please check RLS permissions.');
+    }
+
     return data.id;
   },
 
-  async updateLead(id: string, updates: Partial<LeadInsert>): Promise<void> {
+  async updateLead(id: string, updates: Partial<Lead>): Promise<void> {
     const { error } = await supabase
       .from('leads')
-      .update({ ...updates, updated_at: new Date().toISOString() })
+      .update(updates)
       .eq('id', id);
 
-    if (error) throw new Error(`Failed to update lead: ${error.message}`);
+    if (error) {
+      console.error('Lead update detailed error:', error);
+      throw new Error(`Failed to update lead: ${error.message}`);
+    }
   },
 
   async updateStatus(id: string, status: Lead['status']): Promise<void> {

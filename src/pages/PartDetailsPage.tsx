@@ -105,20 +105,9 @@ const PartDetailsPage: React.FC = () => {
             "priceCurrency": "USD",
             "price": part.price || undefined,
             "itemCondition": "https://schema.org/NewCondition",
-            "availability": part.in_stock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"
+            "availability": (part.stock_quantity ?? 0) > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"
         },
-        "additionalProperty": [
-            ...(part.part_number ? [{
-                "@type": "PropertyValue",
-                "name": "Part Number",
-                "value": part.part_number
-            }] : []),
-            ...Object.entries(part.specifications || {}).map(([key, value]) => ({
-                "@type": "PropertyValue",
-                "name": key,
-                "value": value
-            }))
-        ]
+        "additionalProperty": []
     } : null;
 
     return (
@@ -131,8 +120,8 @@ const PartDetailsPage: React.FC = () => {
             )}
             <SEO
                 title={`${part.name} (${part.brand})`}
-                description={part.description}
-                image={getImageUrl(part.primary_image)}
+                description={part.description ?? undefined}
+                image={getImageUrl(part.primary_image ?? '')}
                 url={`/part/${part.id}`}
                 type="article"
             />
@@ -193,17 +182,7 @@ const PartDetailsPage: React.FC = () => {
                                     <span className="font-semibold">{part.category}</span>
                                 </div>
 
-                                {part.part_number && (
-                                    <div className="mb-4 text-gray-500 font-mono text-sm bg-gray-50 p-2 rounded-sm inline-block border border-gray-200">Part Number: {part.part_number}</div>
-                                )}
-
-                                <p className="text-gray-600 text-lg leading-relaxed">{part.description}</p>
-
-                                {part.price && (
-                                    <div className="mt-8 text-3xl font-bold text-gray-900">${part.price.toFixed(2)}</div>
-                                )}
-
-                                {!part.in_stock && (
+                                {(part.stock_quantity ?? 0) === 0 && (
                                     <div className="mt-4 text-red-600 font-bold border border-red-200 bg-red-50 inline-block px-4 py-1 uppercase rounded-sm text-sm">Out of Stock</div>
                                 )}
                             </div>
@@ -214,32 +193,6 @@ const PartDetailsPage: React.FC = () => {
                                 </button>
                             </div>
 
-                            <div className="grid gap-8 mt-8">
-                                {part.compatible_models && part.compatible_models.length > 0 && (
-                                    <div className="border border-gray-200 bg-gray-50 p-6 md:p-8 rounded-sm">
-                                        <h2 className="text-xl font-bold mb-6 text-gray-900">Compatible Models</h2>
-                                        <div className="flex flex-wrap gap-2">
-                                            {part.compatible_models.map((model, i) => (
-                                                <span key={i} className="bg-white px-3 py-1 text-sm border border-gray-200 text-gray-700 rounded-sm shadow-sm">{model}</span>
-                                            ))}
-                                        </div>
-                                    </div>
-                                )}
-
-                                {part.specifications && Object.keys(part.specifications).length > 0 && (
-                                    <div className="border border-gray-200 bg-gray-50 p-6 md:p-8 rounded-sm">
-                                        <h2 className="text-xl font-bold mb-6 text-gray-900">Specifications</h2>
-                                        <div className="space-y-3">
-                                            {Object.entries(part.specifications).map(([key, value]) => (
-                                                <div key={key} className="flex justify-between border-b border-gray-200 py-3 last:border-b-0">
-                                                    <span className="text-gray-600 font-medium">{key}</span>
-                                                    <span className="font-semibold text-gray-900">{value}</span>
-                                                </div>
-                                            ))}
-                                        </div>
-                                    </div>
-                                )}
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -261,10 +214,9 @@ const PartDetailsPage: React.FC = () => {
                 productName={part.name}
                 productId={part.id}
                 productType="part"
-                whatsappMessage={`Hi! I'm interested in the ${part.name} by ${part.brand}${part.part_number ? ` (Part #: ${part.part_number})` : ''}. Could you please provide me with more details, including pricing and availability?\n\nYou can view it here: ${window.location.href}`}
+                whatsappMessage={`Hi! I'm interested in the ${part.name} by ${part.brand}. Could you please provide me with more details, including pricing and availability?\n\nYou can view it here: ${window.location.href}`}
             />
         </div>
-
     );
 };
 

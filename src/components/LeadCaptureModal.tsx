@@ -7,7 +7,7 @@ interface LeadCaptureModalProps {
     onClose: () => void;
     productName: string;
     productId?: string;
-    productType?: 'automotive' | 'accessory' | 'part';
+    productType?: 'vehicle' | 'accessory' | 'part';
     whatsappMessage?: string;
 }
 
@@ -36,14 +36,14 @@ const LeadCaptureModal: React.FC<LeadCaptureModalProps> = ({
 
         try {
             // Save lead to database
-            await leadService.create({
+            await leadService.submitLead({
                 full_name: formData.fullName,
                 phone: formData.phone,
                 email: formData.email || null,
-                location: formData.location || null,
                 product_id: productId || null,
                 product_name: productName,
-                product_type: productType || null
+                product_type: productType || null,
+                notes: formData.location ? `Location: ${formData.location}` : null
             });
 
             setSuccess(true);

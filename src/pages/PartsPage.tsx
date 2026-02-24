@@ -11,10 +11,10 @@ const PartsPage: React.FC = () => {
   const { t } = useLanguage();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedBrand, setSelectedBrand] = useState('all');
-  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedCompatibility, setSelectedCompatibility] = useState('all');
   const [parts, setParts] = useState<Part[]>([]);
   const [brands, setBrands] = useState<string[]>([]);
-  const [categories, setCategories] = useState<string[]>([]);
+  const [compatibilities, setCompatibilities] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
@@ -27,16 +27,16 @@ const PartsPage: React.FC = () => {
       try {
         const partsData = await partService.getAll();
         const brandsData = await partService.getBrands();
-        const categoriesData = await partService.getCategories();
+        const compatibilitiesData = await partService.getCategories(); // This returns compatibility set in service
 
         setParts(partsData);
         setBrands(['all', ...brandsData]);
-        setCategories(['all', ...categoriesData]);
+        setCompatibilities(['all', ...compatibilitiesData]);
       } catch (error) {
         console.error('Error loading parts:', error);
         setParts([]);
         setBrands(['all']);
-        setCategories(['all']);
+        setCompatibilities(['all']);
       } finally {
         setLoading(false);
       }
@@ -49,16 +49,16 @@ const PartsPage: React.FC = () => {
     return parts.filter(part => {
       const matchesSearch = part.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
         part.brand.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        part.category.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        part.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        (part.compatibility || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+        (part.description || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
         (part.part_number && part.part_number.toLowerCase().includes(searchTerm.toLowerCase()));
 
       const matchesBrand = selectedBrand === 'all' || part.brand === selectedBrand;
-      const matchesCategory = selectedCategory === 'all' || part.category === selectedCategory;
+      const matchesCompatibility = selectedCompatibility === 'all' || (part.compatibility || '') === selectedCompatibility;
 
-      return matchesSearch && matchesBrand && matchesCategory;
+      return matchesSearch && matchesBrand && matchesCompatibility;
     });
-  }, [searchTerm, selectedBrand, selectedCategory, parts]);
+  }, [searchTerm, selectedBrand, selectedCompatibility, parts]);
 
 
   return (
@@ -74,24 +74,24 @@ const PartsPage: React.FC = () => {
           onSearchChange={setSearchTerm}
           filters={[
             {
-              label: t('parts.filterBrand'),
-              placeholder: t('parts.allBrands'),
+              label: 'Filter Brand',
+              placeholder: 'All Brands',
               options: brands,
               value: selectedBrand,
               onChange: setSelectedBrand,
             },
             {
-              label: t('parts.filterCategory'),
-              placeholder: t('parts.allCategories'),
-              options: categories,
-              value: selectedCategory,
-              onChange: setSelectedCategory,
+              label: 'Filter Compatibility',
+              placeholder: 'All Compatibilities',
+              options: compatibilities,
+              value: selectedCompatibility,
+              onChange: setSelectedCompatibility,
             },
           ]}
           onReset={() => {
             setSearchTerm('');
             setSelectedBrand('all');
-            setSelectedCategory('all');
+            setSelectedCompatibility('all');
           }}
           isOpen={sidebarOpen}
           onClose={() => setSidebarOpen(false)}
@@ -153,7 +153,7 @@ const PartsPage: React.FC = () => {
                               alt={part.name}
                               className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 p-4"
                             />
-                            {!part.in_stock && (
+                            {part.stock_quantity === 0 && (
                               <div className="absolute top-2 right-2 bg-gray-900 text-white px-2 py-1 text-[10px] md:text-xs font-bold rounded-sm">
                                 {t('parts.outOfStock')}
                               </div>
@@ -167,7 +167,7 @@ const PartsPage: React.FC = () => {
                               <div className="flex flex-wrap items-center gap-1 md:gap-2 text-gray-500 mb-2">
                                 <span className="font-semibold text-[10px] md:text-sm">{part.brand}</span>
                                 <span className="text-[10px] md:text-sm hidden md:inline">•</span>
-                                <span className="text-[10px] md:text-xs">{part.category}</span>
+                                <span className="text-[10px] md:text-xs">{part.compatibility}</span>
                               </div>
                               {part.price && (
                                 <div className="text-sm md:text-xl font-bold text-gray-900">
@@ -199,7 +199,7 @@ const PartsPage: React.FC = () => {
                               alt={part.name}
                               className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 p-2"
                             />
-                            {!part.in_stock && (
+                            {part.stock_quantity === 0 && (
                               <div className="absolute top-1 right-1 bg-gray-900 text-white px-1.5 py-0.5 text-[9px] font-bold rounded-sm">
                                 {t('parts.outOfStock')}
                               </div>
@@ -208,7 +208,7 @@ const PartsPage: React.FC = () => {
                           <div className="flex flex-col py-3 pr-4 flex-1 min-w-0 justify-center">
                             <span className="text-[10px] font-bold uppercase tracking-widest text-brand-orange">{part.brand}</span>
                             <h3 className="text-sm md:text-base font-bold line-clamp-1 text-gray-900 mb-1">{part.name}</h3>
-                            <p className="text-xs text-gray-500 mb-1">{part.category}</p>
+                            <p className="text-xs text-gray-500 mb-1">{part.compatibility}</p>
                             {part.price && (
                               <p className="text-sm font-bold text-gray-900 mb-3">${part.price.toFixed(2)}</p>
                             )}
@@ -238,7 +238,7 @@ const PartsPage: React.FC = () => {
                       onClick={() => {
                         setSearchTerm('');
                         setSelectedBrand('all');
-                        setSelectedCategory('all');
+                        setSelectedCompatibility('all');
                       }}
                       className="btn-primary"
                     >

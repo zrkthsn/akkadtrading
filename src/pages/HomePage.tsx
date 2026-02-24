@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight, Bot } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { automotiveService, accessoryService, type AutomotiveItem, type Accessory } from '../lib/supabase';
+import { automotiveService, accessoryService, newsService, type AutomotiveItem, type Accessory, type NewsItem } from '../lib/supabase';
 import { getImageUrl } from '../lib/imageUtils';
 import SEO from '../components/SEO';
 import LeadCaptureModal from '../components/LeadCaptureModal';
@@ -61,13 +61,14 @@ const HomePage: React.FC = () => {
 
   const [featuredVehicles, setFeaturedVehicles] = useState<AutomotiveItem[]>([]);
   const [featuredAccessories, setFeaturedAccessories] = useState<Accessory[]>([]);
+  const [news, setNews] = useState<NewsItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<{
     id: string;
     name: string;
-    type: 'accessory' | 'automotive' | 'part';
+    type: 'accessory' | 'vehicle' | 'part';
     brand: string;
   } | null>(null);
   const newsRef = useRef<HTMLElement>(null);
@@ -81,37 +82,43 @@ const HomePage: React.FC = () => {
   useEffect(() => {
     let isMounted = true;
 
-    const loadFeaturedData = async () => {
+    const loadData = async () => {
       try {
-        let vehicles = await automotiveService.getFeatured();
+        setLoading(true);
 
-        if (vehicles.length === 0) {
-          const allVehicles = await automotiveService.getAll();
-          vehicles = allVehicles.slice(0, 3);
-        } else {
-          vehicles = vehicles.slice(0, 3);
-        }
-
-        if (isMounted) {
-          setFeaturedVehicles(vehicles);
-        }
-
-        let accessories = await accessoryService.getFeatured();
-
-        if (accessories.length === 0) {
-          const allAccessories = await accessoryService.getAll();
-          accessories = allAccessories.slice(0, 6);
-        } else {
-          accessories = accessories.slice(0, 6);
-        }
+        const [vehiclesData, accessoriesData, newsData] = await Promise.all([
+          automotiveService.getFeatured(),
+          accessoryService.getFeatured(),
+          newsService.getAll()
+        ]);
 
         if (isMounted) {
-          setFeaturedAccessories(accessories);
+          // Fallback if no featured vehicles
+          let finalVehicles = vehiclesData;
+          if (finalVehicles.length === 0) {
+            const allVehicles = await automotiveService.getAll();
+            finalVehicles = allVehicles.slice(0, 3);
+          } else {
+            finalVehicles = finalVehicles.slice(0, 3);
+          }
+          setFeaturedVehicles(finalVehicles);
+
+          // Fallback if no featured accessories
+          let finalAccessories = accessoriesData;
+          if (finalAccessories.length === 0) {
+            const allAccessories = await accessoryService.getAll();
+            finalAccessories = allAccessories.slice(0, 6);
+          } else {
+            finalAccessories = finalAccessories.slice(0, 6);
+          }
+          setFeaturedAccessories(finalAccessories);
+
+          setNews(newsData.slice(0, 3));
           setHasError(false);
           setLoading(false);
         }
       } catch (error) {
-        console.error('Error loading featured data:', error);
+        console.error('Error loading data:', error);
         if (isMounted) {
           setHasError(true);
           setLoading(false);
@@ -119,7 +126,7 @@ const HomePage: React.FC = () => {
       }
     };
 
-    loadFeaturedData();
+    loadData();
 
     return () => {
       isMounted = false;
@@ -135,7 +142,6 @@ const HomePage: React.FC = () => {
       />
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center bg-black">
-        {/* Background Video - single full-bleed for desktop and mobile */}
         <div className="absolute inset-0">
           <video
             autoPlay
@@ -147,10 +153,8 @@ const HomePage: React.FC = () => {
           />
         </div>
 
-        {/* Overlay restored for text readability and as fallback */}
         <div className="absolute inset-0 bg-black/50"></div>
 
-        {/* Hero Content */}
         <div className="relative z-20 text-left px-6 w-full max-w-6xl mx-auto md:ml-0 md:mr-auto mt-20 md:mt-48">
           <div className="animate-slide-up mb-6">
             <button
@@ -211,64 +215,49 @@ const HomePage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* News Item 1 */}
-            <div className="group flex flex-col bg-gray-50 border border-gray-100 p-8 hover:bg-white hover:border-brand-orange hover:shadow-2xl transition-all duration-500 rounded-sm relative overflow-hidden text-black">
-              <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                <Bot className="w-24 h-24 text-brand-orange" />
+            {news.length > 0 ? (
+              news.map((item) => (
+                <div key={item.id} className="group flex flex-col bg-gray-50 border border-gray-100 p-8 hover:bg-white hover:border-brand-orange hover:shadow-2xl transition-all duration-500 rounded-sm relative overflow-hidden text-black">
+                  {item.image_url && (
+                    <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                      <Bot className="w-24 h-24 text-brand-orange" />
+                    </div>
+                  )}
+                  <div className="text-brand-orange font-bold text-xs tracking-widest mb-4">{item.date}</div>
+                  <h3 className="text-xl font-black text-gray-900 mb-4 group-hover:text-brand-orange transition-colors">{item.title}</h3>
+                  <p className="text-gray-600 mb-8 flex-1 leading-relaxed">{item.description}</p>
+
+                  {(item.cta_text || item.cta_link) && (
+                    <button
+                      onClick={() => {
+                        if (item.cta_link?.startsWith('http')) {
+                          window.open(item.cta_link, '_blank');
+                        } else {
+                          const message = `Hi! I'm interested in the news: ${item.title}`;
+                          window.open(`https://wa.me/96170994538?text=${encodeURIComponent(message)}`, '_blank');
+                        }
+                      }}
+                      className="inline-flex items-center gap-2 text-black font-black uppercase tracking-widest text-xs group/link hover:text-brand-orange transition-colors"
+                    >
+                      {item.cta_text || "Learn More"}
+                      <ArrowRight className="h-4 w-4 group-hover/link:translate-x-2 transition-transform" />
+                    </button>
+                  )}
+                </div>
+              ))
+            ) : (
+              <div className="col-span-full text-center py-12 bg-gray-50 border border-dashed border-gray-200 rounded-sm">
+                <p className="text-gray-500">{t('home.newsSubtitle')}</p>
               </div>
-              <div className="text-brand-orange font-bold text-xs tracking-widest mb-4">{t('home.news1.date')}</div>
-              <h3 className="text-xl font-black text-gray-900 mb-4 group-hover:text-brand-orange transition-colors">{t('home.news1.title')}</h3>
-              <p className="text-gray-600 mb-8 flex-1 leading-relaxed">{t('home.news1.desc')}</p>
-
-
-              <button
-                onClick={() => {
-                  const message = "Hi! I'm interested in the new 2024 collection I saw on your news section.";
-                  window.open(`https://wa.me/96170994538?text=${encodeURIComponent(message)}`, '_blank');
-                }}
-                className="inline-flex items-center gap-2 text-black font-black uppercase tracking-widest text-xs group/link hover:text-brand-orange transition-colors"
-              >
-                {t('home.news1.cta')}
-                <ArrowRight className="h-4 w-4 group-hover/link:translate-x-2 transition-transform" />
-              </button>
-            </div>
-
-            {/* News Item 2 */}
-            <div className="group flex flex-col bg-gray-50 border border-gray-100 p-8 hover:bg-white hover:border-brand-orange hover:shadow-2xl transition-all duration-500 rounded-sm relative overflow-hidden text-black">
-              <div className="text-brand-orange font-bold text-xs tracking-widest mb-4">{t('home.news2.date')}</div>
-              <h3 className="text-xl font-black text-gray-900 mb-4 group-hover:text-brand-orange transition-colors">{t('home.news2.title')}</h3>
-              <p className="text-gray-600 mb-8 flex-1 leading-relaxed">{t('home.news2.desc')}</p>
-              <button
-                onClick={() => {
-                  const message = "Hi! I'd like to pre-order parts from the upcoming shipment.";
-                  window.open(`https://wa.me/96170994538?text=${encodeURIComponent(message)}`, '_blank');
-                }}
-                className="inline-flex items-center gap-2 text-black font-black uppercase tracking-widest text-xs group/link hover:text-brand-orange transition-colors"
-              >
-                {t('home.news2.cta')}
-                <ArrowRight className="h-4 w-4 group-hover/link:translate-x-2 transition-transform" />
-              </button>
-            </div>
-
-            {/* News Item 3 */}
-            <div className="group flex flex-col bg-gray-50 border border-gray-100 p-8 hover:bg-white hover:border-brand-orange hover:shadow-2xl transition-all duration-500 rounded-sm relative overflow-hidden text-black">
-              <div className="text-brand-orange font-bold text-xs tracking-widest mb-4">{t('home.news3.date')}</div>
-              <h3 className="text-xl font-black text-gray-900 mb-4 group-hover:text-brand-orange transition-colors">{t('home.news3.title')}</h3>
-              <p className="text-gray-600 mb-8 flex-1 leading-relaxed">{t('home.news3.desc')}</p>
-              <Link to="/contact" className="inline-flex items-center gap-2 text-black font-black uppercase tracking-widest text-xs group/link hover:text-brand-orange transition-colors">
-                {t('home.news3.cta')}
-                <ArrowRight className="h-4 w-4 group-hover/link:translate-x-2 transition-transform" />
-              </Link>
-            </div>
+            )}
           </div>
         </div>
       </section>
 
       {/* Section Separator */}
       <div className="py-8 bg-white">
-        <div className="w-full h-px bg-white relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-50 animate-pulse"></div>
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent w-1/3 animate-slide-line"></div>
+        <div className="w-full h-px bg-gray-100 relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-gray-200 to-transparent opacity-50 animate-pulse"></div>
         </div>
       </div>
 
@@ -292,23 +281,14 @@ const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Section Separator */}
-      <div className="py-8 bg-white">
-        <div className="w-full h-px bg-white relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-50 animate-pulse"></div>
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent w-1/3 animate-slide-line"></div>
-        </div>
-      </div>
-
       {/* Featured Automotive */}
-      < section className="py-32 px-6 text-gray-900 bg-gray-50 geometric-bg border-y border-gray-100" >
+      <section className="py-32 px-6 text-gray-900 bg-gray-50 geometric-bg border-y border-gray-100">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12 md:mb-20">
             <div className="w-24 md:w-48 h-1 bg-brand-orange mx-auto mb-6 md:mb-8"></div>
-            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-4 md:6 tracking-wider leading-tight text-gray-900">
+            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-4 md:mb-6 tracking-wider leading-tight text-gray-900">
               {t('home.featuredCollection')}
             </h2>
-            <div className="w-24 md:w-48 h-1 bg-brand-orange mx-auto mt-6 md:mt-8"></div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -343,7 +323,7 @@ const HomePage: React.FC = () => {
                     />
                     <div className="absolute top-4 right-4">
                       <div className="bg-brand-orange text-white px-4 py-2 text-sm font-black group-hover:bg-white group-hover:text-black transition-all duration-300 font-heading tracking-wider diagonal-cut">
-                        {vehicle.style}
+                        {vehicle.style || 'Automotive'}
                       </div>
                     </div>
                   </div>
@@ -389,15 +369,7 @@ const HomePage: React.FC = () => {
             </Link>
           </div>
         </div>
-      </section >
-
-      {/* Section Separator */}
-      < div className="py-8 bg-white" >
-        <div className="w-full h-px bg-white relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-50 animate-pulse"></div>
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent w-1/3 animate-slide-line"></div>
-        </div>
-      </div>
+      </section>
 
       {/* Featured Accessories */}
       <section className="py-32 px-6 text-gray-900 bg-white geometric-bg">
@@ -407,7 +379,6 @@ const HomePage: React.FC = () => {
             <h2 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-4 md:mb-6 tracking-wider leading-tight text-gray-900">
               {t('home.premiumAccessories')}
             </h2>
-            <div className="w-24 md:w-48 h-1 bg-brand-orange mx-auto mt-6 md:mt-8"></div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -445,11 +416,6 @@ const HomePage: React.FC = () => {
                         {accessory.category}
                       </div>
                     </div>
-                    {!accessory.in_stock && (
-                      <div className="absolute top-4 left-4 bg-white text-black px-3 py-1 text-sm font-bold border-2 border-brand-orange">
-                        OUT OF STOCK
-                      </div>
-                    )}
                   </div>
 
                   <div className="flex flex-col flex-1 space-y-4">
@@ -467,7 +433,7 @@ const HomePage: React.FC = () => {
                         )}
                       </div>
                       <p className="text-gray-600 group-hover:text-gray-600 text-base leading-relaxed line-clamp-2 font-medium">
-                        {accessory.description}
+                        {accessory.description || ''}
                       </p>
                     </div>
 
@@ -507,14 +473,6 @@ const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Section Separator */}
-      <div className="py-8 bg-white">
-        <div className="w-full h-px bg-white relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-50 animate-pulse"></div>
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent w-1/3 animate-slide-line"></div>
-        </div>
-      </div>
-
       {/* Call to Action */}
       <section className="py-32 px-6 text-gray-900 relative overflow-hidden bg-gray-50 geometric-bg border-y border-gray-100">
         <div className="relative max-w-4xl mx-auto text-center">
@@ -543,20 +501,17 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* Lead Capture Modal */}
-      {
-        selectedProduct && (
-          <LeadCaptureModal
-            isOpen={isModalOpen}
-            onClose={() => setIsModalOpen(false)}
-            productName={selectedProduct.name}
-            productId={selectedProduct.id}
-            productType={selectedProduct.type}
-            whatsappMessage={`Hi! I'm interested in ${selectedProduct.name} by ${selectedProduct.brand}. Can you provide more information?`}
-          />
-        )
-      }
+      {selectedProduct && (
+        <LeadCaptureModal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          productName={selectedProduct.name}
+          productId={selectedProduct.id}
+          productType={selectedProduct.type}
+          whatsappMessage={`Hi! I'm interested in ${selectedProduct.name} by ${selectedProduct.brand}. Can you provide more information?`}
+        />
+      )}
     </div>
-
   );
 };
 

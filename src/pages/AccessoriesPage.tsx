@@ -49,11 +49,11 @@ const AccessoriesPage: React.FC = () => {
     return accessories.filter(accessory => {
       const matchesSearch = accessory.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
         accessory.brand.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        accessory.category.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        accessory.description.toLowerCase().includes(searchTerm.toLowerCase());
+        (accessory.category || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+        (accessory.description || '').toLowerCase().includes(searchTerm.toLowerCase());
 
       const matchesBrand = selectedBrand === 'all' || accessory.brand === selectedBrand;
-      const matchesCategory = selectedCategory === 'all' || accessory.category === selectedCategory;
+      const matchesCategory = selectedCategory === 'all' || (accessory.category || '') === selectedCategory;
 
       return matchesSearch && matchesBrand && matchesCategory;
     }).sort((a, b) => {
@@ -156,6 +156,11 @@ const AccessoriesPage: React.FC = () => {
                               alt={accessory.name}
                               className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 p-4"
                             />
+                            {accessory.stock_quantity === 0 && (
+                              <div className="absolute top-2 right-2 bg-gray-900 text-white px-2 py-1 text-[10px] md:text-xs font-bold rounded-sm">
+                                {t('common.outOfStock') || 'Out of Stock'}
+                              </div>
+                            )}
                           </div>
                           <div className="flex-1 p-3 md:p-4 flex flex-col">
                             <div className="flex-1 mb-2 md:mb-3">
@@ -165,7 +170,7 @@ const AccessoriesPage: React.FC = () => {
                               <div className="flex flex-wrap items-center gap-1 md:gap-2 text-gray-500">
                                 <span className="font-semibold text-[10px] md:text-sm">{accessory.brand}</span>
                                 <span className="text-[10px] md:text-sm hidden md:inline">•</span>
-                                <span className="text-[10px] md:text-xs">{accessory.category}</span>
+                                <span className="text-[10px] md:text-xs">{accessory.category || ''}</span>
                               </div>
                             </div>
                             <Link

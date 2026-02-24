@@ -162,7 +162,7 @@ export const AdminDashboardPage = () => {
                 <div className="p-4">
                   <h3 className="text-xl font-bold text-gray-900">{automotive.model}</h3>
                   <p className="text-gray-600">{automotive.brand} - {automotive.year}</p>
-                  <p className="text-sm text-gray-500 mt-1">{automotive.style}</p>
+                  <p className="text-sm text-gray-500 mt-1">{automotive.style || ''}</p>
                   <p className="text-sm text-gray-500">{automotive.engine}</p>
                   <div className="mt-2">
                     <span className={`inline-block px-2 py-1 text-xs rounded ${automotive.availability === 'In Stock'

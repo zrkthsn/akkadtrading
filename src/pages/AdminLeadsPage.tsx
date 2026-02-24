@@ -87,7 +87,7 @@ export const AdminLeadsPage = () => {
                                             <h3 className="text-xl font-bold text-gray-900">{lead.full_name}</h3>
                                             <div className="flex items-center gap-2 text-xs text-white/80">
                                                 <Calendar className="h-3 w-3" />
-                                                {new Date(lead.created_at).toLocaleDateString()} at {new Date(lead.created_at).toLocaleTimeString()}
+                                                {lead.created_at ? new Date(lead.created_at).toLocaleDateString() : 'N/A'} at {lead.created_at ? new Date(lead.created_at).toLocaleTimeString() : 'N/A'}
                                             </div>
                                         </div>
 
@@ -112,12 +112,12 @@ export const AdminLeadsPage = () => {
                                                 </div>
                                             )}
 
-                                            {lead.location && (
-                                                <div className="flex items-center gap-3 text-gray-600">
+                                            {lead.notes && (
+                                                <div className="flex items-center gap-3 text-gray-600 sm:col-span-2">
                                                     <div className="w-8 h-8 bg-gray-100 rounded flex items-center justify-center">
                                                         <MapPin className="h-4 w-4" />
                                                     </div>
-                                                    <span className="font-medium">{lead.location}</span>
+                                                    <span className="font-medium text-xs">{lead.notes}</span>
                                                 </div>
                                             )}
 
@@ -155,7 +155,7 @@ export const AdminLeadsPage = () => {
 
                                         <div className="flex gap-2">
                                             <a
-                                                href={`https://wa.me/${lead.phone.replace(/[^0-9]/g, '')}`}
+                                                href={`https://wa.me/${(lead.phone || '').replace(/[^0-9]/g, '')}`}
                                                 target="_blank"
                                                 className="p-3 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors shadow-sm"
                                                 title="Chat on WhatsApp"

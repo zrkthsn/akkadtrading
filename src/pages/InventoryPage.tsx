@@ -25,7 +25,7 @@ const InventoryPage: React.FC = () => {
       try {
         const vehiclesData = await automotiveService.getAll();
         const brandsData = [...new Set(vehiclesData.map(vehicle => vehicle.brand))].sort();
-        const stylesData = [...new Set(vehiclesData.map(vehicle => vehicle.style))].sort();
+        const stylesData = [...new Set(vehiclesData.filter(v => v.style).map(vehicle => vehicle.style!))].sort();
 
         setVehicles(vehiclesData);
         setBrands(['all', ...brandsData]);
@@ -57,11 +57,11 @@ const InventoryPage: React.FC = () => {
     return vehicles.filter(vehicle => {
       const matchesSearch = vehicle.model.toLowerCase().includes(searchTerm.toLowerCase()) ||
         vehicle.brand.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        vehicle.style.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        (vehicle.style || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
         vehicle.engine.toLowerCase().includes(searchTerm.toLowerCase());
 
       const matchesBrand = selectedBrand === 'all' || vehicle.brand === selectedBrand;
-      const matchesStyle = selectedStyle === 'all' || vehicle.style === selectedStyle;
+      const matchesStyle = selectedStyle === 'all' || (vehicle.style || '') === selectedStyle;
 
       return matchesSearch && matchesBrand && matchesStyle;
     });

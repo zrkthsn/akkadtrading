@@ -28,7 +28,7 @@ interface Preferences {
 }
 
 // --- Translations ---
-type TranslationValue = string | string[] | ((...args: unknown[]) => string);
+type TranslationValue = string | string[] | ((...args: string[]) => string);
 const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
     en: {
         welcome: "Hello! Welcome to Mantash Automotive. How can I help you today?",
@@ -147,6 +147,7 @@ export const AIChatbot: React.FC = () => {
     const [isScanning, setIsScanning] = useState(false);
 
     const [lead, setLead] = useState<LeadData>({ name: '', phone: '', email: '' });
+    const [currentLeadId, setCurrentLeadId] = useState<string | null>(null);
     const [preferences, setPreferences] = useState<Preferences>({
         category: '', experience: '', brand: '', accessoryType: '', partType: ''
     });
@@ -154,7 +155,9 @@ export const AIChatbot: React.FC = () => {
     const [step, setStep] = useState(0);
     const [inputText, setInputText] = useState('');
     const [recommendedItem, setRecommendedItem] = useState<{ name: string; tag: string } | null>(null);
+    const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
     const messagesEndRef = useRef<HTMLDivElement>(null);
+    const langMenuRef = useRef<HTMLDivElement>(null);
 
     const t = (key: string, ...args: string[]) => {
         const val = TRANSLATIONS[language][key];
@@ -187,8 +190,20 @@ export const AIChatbot: React.FC = () => {
         scrollToBottom();
     }, [messages, isTyping, isScanning]);
 
+    // Close language menu on click away
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (langMenuRef.current && !langMenuRef.current.contains(event.target as Node)) {
+                setIsLangMenuOpen(false);
+            }
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => document.removeEventListener('mousedown', handleClickOutside);
+    }, []);
+
     const handleLanguageChange = (lang: Language) => {
         setLanguage(lang);
+        setIsLangMenuOpen(false);
         // Reset conversation in new language
         setMessages([getInitialMessage(lang)]);
         setStep(0);
@@ -197,35 +212,26 @@ export const AIChatbot: React.FC = () => {
         setRecommendedItem(null);
     };
 
-    const toggleLanguage = () => {
-        const langs: Language[] = ['en', 'ar', 'ja', 'de'];
-        const currentIndex = langs.indexOf(language);
-        const nextIndex = (currentIndex + 1) % langs.length;
-        handleLanguageChange(langs[nextIndex]);
-    };
 
-    const fetchRecommendation = async (prefs: Preferences, leadData: LeadData): Promise<{ name: string; tag: string } | null> => {
+    const fetchRecommendation = async (prefs: Preferences, leadId: string | null): Promise<{ name: string; tag: string } | null> => {
         const catKey = CATEGORY_MAP[language][prefs.category] || prefs.category;
 
         try {
-            // Save lead to Supabase
-            try {
-                await leadService.create({
-                    full_name: leadData.name,
-                    phone: leadData.phone,
-                    email: leadData.email || null,
-                    location: null,
-                    product_id: null,
-                    product_name: null,
-                    product_type: catKey === 'Bikes' ? 'automotive' : catKey === 'Accessories' ? 'accessory' : 'part',
-                });
-            } catch {
-                // Lead save failure is non-blocking
+            // Update lead with final preferences
+            if (leadId) {
+                try {
+                    await leadService.updateLead(leadId, {
+                        product_type: catKey === 'Bikes' ? 'vehicle' : catKey === 'Accessories' ? 'accessory' : 'part',
+                        notes: `Inquiry completed. Preferences: ${JSON.stringify(prefs)}`,
+                    });
+                } catch (error) {
+                    console.error('Failed to update lead at end:', error);
+                }
             }
 
             if (catKey === 'Bikes') {
                 const items = await automotiveService.getAll();
-                const available = items.filter(i => i.availability === 'In Stock' || !i.sold_at);
+                const available = items.filter(i => i.availability === 'In Stock');
                 const brandOptions = TRANSLATIONS[language].brandOptions as string[];
                 const brandMatch = prefs.brand && prefs.brand !== 'No Preference' && prefs.brand !== brandOptions?.[5]
                     ? available.filter(i => i.brand.toLowerCase().includes(prefs.brand.toLowerCase()))
@@ -235,16 +241,15 @@ export const AIChatbot: React.FC = () => {
                 return { name: `${item.brand} ${item.model}`, tag: item.availability || 'In Stock' };
             } else if (catKey === 'Accessories') {
                 const items = await accessoryService.getAll();
-                const inStock = items.filter(i => i.in_stock);
+                const inStock = items.filter(i => i.stock_quantity > 0);
                 const item = inStock[0] || items[0];
                 if (!item) return null;
-                return { name: item.name, tag: item.in_stock ? 'In Stock' : 'Available Soon' };
+                return { name: item.name, tag: item.stock_quantity > 0 ? 'In Stock' : 'Available Soon' };
             } else {
                 const items = await partService.getAll();
-                const inStock = items.filter(i => i.in_stock);
-                const item = inStock[0] || items[0];
+                const item = items[0];
                 if (!item) return null;
-                return { name: item.name, tag: item.in_stock ? 'In Stock' : 'Available Soon' };
+                return { name: item.name, tag: 'In Stock' };
             }
         } catch {
             return null;
@@ -264,20 +269,55 @@ export const AIChatbot: React.FC = () => {
             const currentLead = { ...lead };
             const currentPrefs = { ...preferences };
 
+            // "Smart" extraction: Try to pick up phone/email if not already present
+            const phoneMatch = text.match(/(\+?\d{7,15})/);
+            const emailMatch = text.match(/([a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\.[a-zA-Z0-9_-]+)/);
+
+            if (phoneMatch && !currentLead.phone) {
+                currentLead.phone = phoneMatch[0];
+                if (currentLeadId) leadService.updateLead(currentLeadId, { phone: phoneMatch[0] }).catch(() => { });
+            }
+            if (emailMatch && !currentLead.email) {
+                currentLead.email = emailMatch[0];
+                if (currentLeadId) leadService.updateLead(currentLeadId, { email: emailMatch[0] }).catch(() => { });
+            }
+
             if (step === 0) {
                 currentPrefs.category = text;
                 nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askName') as string, requiresInput: true };
                 setStep(1);
             } else if (step === 1) {
                 currentLead.name = text;
+                // Create lead immediately
+                const catKey = CATEGORY_MAP[language][currentPrefs.category] || currentPrefs.category;
+                leadService.submitLead({
+                    full_name: text,
+                    email: null,
+                    phone: null,
+                    product_id: null,
+                    product_name: null,
+                    product_type: catKey === 'Bikes' ? 'vehicle' : catKey === 'Accessories' ? 'accessory' : 'part',
+                    notes: `Chat started. Interested in ${catKey}`,
+                }).then(id => setCurrentLeadId(id)).catch(err => console.error('Initial lead creation failed:', err));
+
                 nextMsg = { id: Date.now().toString(), role: 'bot', text: (t('askPhone', text) as string), requiresInput: true };
                 setStep(2);
             } else if (step === 2) {
                 currentLead.phone = text;
+                // Update lead with phone
+                if (currentLeadId) {
+                    leadService.updateLead(currentLeadId, { phone: text })
+                        .catch(err => console.error('Lead phone update failed:', err));
+                }
                 nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askEmail') as string, requiresInput: true };
                 setStep(3);
             } else if (step === 3) {
                 currentLead.email = text;
+                // Update lead with email
+                if (currentLeadId) {
+                    leadService.updateLead(currentLeadId, { email: text })
+                        .catch(err => console.error('Lead email update failed:', err));
+                }
                 const catKey = CATEGORY_MAP[language][currentPrefs.category] || currentPrefs.category;
                 if (catKey === 'Bikes') {
                     nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askExperience') as string, options: t('experienceOptions') as string[] };
@@ -311,12 +351,12 @@ export const AIChatbot: React.FC = () => {
             // If we hit the scan step
             if (step === 5 || step === 10 || step === 20) {
                 const finalPrefs = { ...currentPrefs };
-                const finalLead = { ...currentLead };
+                const finalLeadId = currentLeadId;
 
                 setIsTyping(false);
                 setIsScanning(true);
 
-                fetchRecommendation(finalPrefs, finalLead).then(item => {
+                fetchRecommendation(finalPrefs, finalLeadId).then(item => {
                     setIsScanning(false);
                     setIsTyping(true);
 
@@ -358,6 +398,7 @@ export const AIChatbot: React.FC = () => {
         setMessages([getInitialMessage(language)]);
         setStep(0);
         setLead({ name: '', phone: '', email: '' });
+        setCurrentLeadId(null);
         setPreferences({ category: '', experience: '', brand: '', accessoryType: '', partType: '' });
         setRecommendedItem(null);
     };
@@ -399,16 +440,31 @@ export const AIChatbot: React.FC = () => {
                             </div>
                         </div>
                         <div className={`flex items-center gap-1 relative z-10 ${isRtl ? 'flex-row-reverse' : ''}`}>
-                            {/* Toggleable Language Switcher */}
-                            <button
-                                onClick={toggleLanguage}
-                                title={`${language.toUpperCase()} - Click to change`}
-                                className="flex items-center justify-center w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 transition-all border border-white/10 text-lg mr-1 group shadow-inner"
-                            >
-                                <span className="group-hover:scale-125 transition-transform duration-300">
-                                    {LANG_FLAGS[language]}
-                                </span>
-                            </button>
+                            {/* Dropdown Language Switcher */}
+                            <div className="relative" ref={langMenuRef}>
+                                <button
+                                    onClick={() => setIsLangMenuOpen(!isLangMenuOpen)}
+                                    title={language.toUpperCase()}
+                                    className="flex items-center justify-center w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 transition-all border border-white/10 text-lg mr-1 shadow-inner relative z-20"
+                                >
+                                    <span>{LANG_FLAGS[language]}</span>
+                                </button>
+
+                                {isLangMenuOpen && (
+                                    <div className={`absolute top-full mt-2 w-32 bg-white rounded-xl shadow-2xl border border-gray-100 overflow-hidden z-30 animate-scale-in origin-top-right ${isRtl ? 'left-0' : 'right-0'}`}>
+                                        {(Object.keys(LANG_FLAGS) as Language[]).map((lang) => (
+                                            <button
+                                                key={lang}
+                                                onClick={() => handleLanguageChange(lang)}
+                                                className={`w-full flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 transition-colors text-sm font-bold ${language === lang ? 'text-brand-orange bg-orange-50/50' : 'text-gray-700'}`}
+                                            >
+                                                <span className="text-base">{LANG_FLAGS[lang]}</span>
+                                                <span className="uppercase">{lang}</span>
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
                             <button onClick={handleReset} className="p-1.5 hover:bg-white/10 rounded-full transition-colors"><RefreshCw className="w-3.5 h-3.5" /></button>
                             <button onClick={() => setIsOpen(false)} className="p-1.5 hover:bg-white/10 rounded-full transition-colors"><X className="w-4 h-4" /></button>
                         </div>

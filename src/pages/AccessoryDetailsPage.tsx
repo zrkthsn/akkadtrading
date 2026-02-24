@@ -105,13 +105,9 @@ const AccessoryDetailsPage: React.FC = () => {
             "priceCurrency": "USD",
             "price": accessory.price || undefined,
             "itemCondition": "https://schema.org/NewCondition",
-            "availability": accessory.in_stock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"
+            "availability": (accessory.stock_quantity ?? 0) > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"
         },
-        "additionalProperty": Object.entries(accessory.specifications || {}).map(([key, value]) => ({
-            "@type": "PropertyValue",
-            "name": key,
-            "value": value
-        }))
+        "additionalProperty": []
     } : null;
 
     return (
@@ -124,8 +120,8 @@ const AccessoryDetailsPage: React.FC = () => {
             )}
             <SEO
                 title={`${accessory.name} (${accessory.brand})`}
-                description={accessory.description}
-                image={getImageUrl(accessory.primary_image)}
+                description={accessory.description ?? undefined}
+                image={getImageUrl(accessory.primary_image ?? '')}
                 url={`/accessory/${accessory.id}`}
                 type="article"
             />
@@ -198,19 +194,6 @@ const AccessoryDetailsPage: React.FC = () => {
                                 </button>
                             </div>
 
-                            {accessory.specifications && Object.keys(accessory.specifications).length > 0 && (
-                                <div className="border border-gray-200 bg-gray-50 p-6 md:p-8 rounded-sm mt-8">
-                                    <h2 className="text-xl font-bold mb-6 text-gray-900">Specifications</h2>
-                                    <div className="space-y-3">
-                                        {Object.entries(accessory.specifications).map(([key, value]) => (
-                                            <div key={key} className="flex justify-between border-b border-gray-200 py-3 last:border-b-0">
-                                                <span className="text-gray-600 font-medium">{key}</span>
-                                                <span className="font-semibold text-gray-900">{value}</span>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
                         </div>
                     </div>
                 </div>

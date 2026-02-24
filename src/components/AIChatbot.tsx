@@ -28,7 +28,8 @@ interface Preferences {
 }
 
 // --- Translations ---
-const TRANSLATIONS: Record<Language, Record<string, string | string[]>> = {
+type TranslationValue = string | string[] | ((...args: unknown[]) => string);
+const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
     en: {
         welcome: "Hello! Welcome to Mantash Automotive. How can I help you today?",
         categories: ['Bikes', 'Accessories', 'Parts'],
@@ -196,6 +197,13 @@ export const AIChatbot: React.FC = () => {
         setRecommendedItem(null);
     };
 
+    const toggleLanguage = () => {
+        const langs: Language[] = ['en', 'ar', 'ja', 'de'];
+        const currentIndex = langs.indexOf(language);
+        const nextIndex = (currentIndex + 1) % langs.length;
+        handleLanguageChange(langs[nextIndex]);
+    };
+
     const fetchRecommendation = async (prefs: Preferences, leadData: LeadData): Promise<{ name: string; tag: string } | null> => {
         const catKey = CATEGORY_MAP[language][prefs.category] || prefs.category;
 
@@ -218,7 +226,8 @@ export const AIChatbot: React.FC = () => {
             if (catKey === 'Bikes') {
                 const items = await automotiveService.getAll();
                 const available = items.filter(i => i.availability === 'In Stock' || !i.sold_at);
-                const brandMatch = prefs.brand && prefs.brand !== 'No Preference' && prefs.brand !== TRANSLATIONS[language].brandOptions?.[5]
+                const brandOptions = TRANSLATIONS[language].brandOptions as string[];
+                const brandMatch = prefs.brand && prefs.brand !== 'No Preference' && prefs.brand !== brandOptions?.[5]
                     ? available.filter(i => i.brand.toLowerCase().includes(prefs.brand.toLowerCase()))
                     : available;
                 const item = brandMatch[0] || available[0] || items[0];
@@ -390,19 +399,16 @@ export const AIChatbot: React.FC = () => {
                             </div>
                         </div>
                         <div className={`flex items-center gap-1 relative z-10 ${isRtl ? 'flex-row-reverse' : ''}`}>
-                            {/* Language Selector */}
-                            <div className="flex items-center gap-0.5 mr-1">
-                                {(Object.keys(LANG_FLAGS) as Language[]).map(lang => (
-                                    <button
-                                        key={lang}
-                                        onClick={() => handleLanguageChange(lang)}
-                                        title={lang.toUpperCase()}
-                                        className={`text-sm rounded px-0.5 transition-all ${language === lang ? 'bg-brand-orange scale-110' : 'opacity-60 hover:opacity-100'}`}
-                                    >
-                                        {LANG_FLAGS[lang]}
-                                    </button>
-                                ))}
-                            </div>
+                            {/* Toggleable Language Switcher */}
+                            <button
+                                onClick={toggleLanguage}
+                                title={`${language.toUpperCase()} - Click to change`}
+                                className="flex items-center justify-center w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 transition-all border border-white/10 text-lg mr-1 group shadow-inner"
+                            >
+                                <span className="group-hover:scale-125 transition-transform duration-300">
+                                    {LANG_FLAGS[language]}
+                                </span>
+                            </button>
                             <button onClick={handleReset} className="p-1.5 hover:bg-white/10 rounded-full transition-colors"><RefreshCw className="w-3.5 h-3.5" /></button>
                             <button onClick={() => setIsOpen(false)} className="p-1.5 hover:bg-white/10 rounded-full transition-colors"><X className="w-4 h-4" /></button>
                         </div>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowRight, Bot } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { automotiveService, accessoryService, newsService, type AutomotiveItem, type Accessory, type NewsItem } from '../lib/supabase';
 import { getImageUrl } from '../lib/imageUtils';
@@ -217,32 +217,48 @@ const HomePage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {news.length > 0 ? (
               news.map((item) => (
-                <div key={item.id} className="group flex flex-col bg-gray-50 border border-gray-100 p-8 hover:bg-white hover:border-brand-orange hover:shadow-2xl transition-all duration-500 rounded-sm relative overflow-hidden text-black">
+                <div key={item.id} className="group flex flex-col bg-white border border-gray-100 hover:border-brand-orange hover:shadow-2xl transition-all duration-500 rounded-sm overflow-hidden text-black h-full">
+                  {/* Image Container - Only show if image exists */}
                   {item.image_url && (
-                    <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                      <Bot className="w-24 h-24 text-brand-orange" />
+                    <div className="relative h-56 overflow-hidden bg-gray-900 border-b border-gray-100">
+                      <img
+                        src={getImageUrl(item.image_url)}
+                        alt={item.title}
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      />
+                      <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                      <div className="absolute bottom-4 left-6 text-white font-bold text-[10px] tracking-[0.2em] uppercase opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">
+                        {item.date}
+                      </div>
                     </div>
                   )}
-                  <div className="text-brand-orange font-bold text-xs tracking-widest mb-4">{item.date}</div>
-                  <h3 className="text-xl font-black text-gray-900 mb-4 group-hover:text-brand-orange transition-colors">{item.title}</h3>
-                  <p className="text-gray-600 mb-8 flex-1 leading-relaxed">{item.description}</p>
 
-                  {(item.cta_text || item.cta_link) && (
-                    <button
-                      onClick={() => {
-                        if (item.cta_link?.startsWith('http')) {
-                          window.open(item.cta_link, '_blank');
-                        } else {
-                          const message = `Hi! I'm interested in the news: ${item.title}`;
-                          window.open(`https://wa.me/96170994538?text=${encodeURIComponent(message)}`, '_blank');
-                        }
-                      }}
-                      className="inline-flex items-center gap-2 text-black font-black uppercase tracking-widest text-xs group/link hover:text-brand-orange transition-colors"
-                    >
-                      {item.cta_text || "Learn More"}
-                      <ArrowRight className="h-4 w-4 group-hover/link:translate-x-2 transition-transform" />
-                    </button>
-                  )}
+                  <div className="p-8 flex flex-col flex-1 border-t-4 border-brand-orange/0 group-hover:border-brand-orange transition-all duration-500">
+                    <div className="text-brand-orange font-bold text-[10px] tracking-[0.3em] uppercase mb-4">{item.date}</div>
+                    <h3 className="text-xl font-black text-gray-900 mb-4 group-hover:text-brand-orange transition-colors line-clamp-2">
+                      {item.title}
+                    </h3>
+                    <p className="text-gray-600 mb-8 flex-1 leading-relaxed line-clamp-3 font-medium">
+                      {item.description}
+                    </p>
+
+                    {(item.cta_text || item.cta_link) && (
+                      <button
+                        onClick={() => {
+                          if (item.cta_link?.startsWith('http')) {
+                            window.open(item.cta_link, '_blank');
+                          } else {
+                            const message = `Hi! I'm interested in the news: ${item.title}`;
+                            window.open(`https://wa.me/96170994538?text=${encodeURIComponent(message)}`, '_blank');
+                          }
+                        }}
+                        className="inline-flex items-center gap-2 text-black font-black uppercase tracking-widest text-[10px] group/link hover:text-brand-orange transition-colors"
+                      >
+                        {item.cta_text || "Learn More"}
+                        <ArrowRight className="h-3 w-3 group-hover/link:translate-x-2 transition-transform" />
+                      </button>
+                    )}
+                  </div>
                 </div>
               ))
             ) : (
@@ -322,8 +338,8 @@ const HomePage: React.FC = () => {
                       className="w-full h-48 md:h-64 object-contain group-hover:scale-110 transition-transform duration-500"
                     />
                     <div className="absolute top-4 right-4">
-                      <div className="bg-brand-orange text-white px-4 py-2 text-sm font-black group-hover:bg-white group-hover:text-black transition-all duration-300 font-heading tracking-wider diagonal-cut">
-                        {vehicle.style || 'Automotive'}
+                      <div className="bg-brand-orange text-white px-4 py-2 text-sm font-black group-hover:bg-white group-hover:text-black transition-all duration-300 font-heading tracking-wider diagonal-cut uppercase">
+                        {vehicle.brand}
                       </div>
                     </div>
                   </div>

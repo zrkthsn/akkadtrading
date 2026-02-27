@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { X, Bot, User, RefreshCw, Send } from 'lucide-react';
-import { automotiveService, accessoryService, partService, leadService } from '../lib/supabase';
+import { automotiveService, accessoryService, partService, leadService, appointmentService } from '../lib/supabase';
 import toast from 'react-hot-toast';
 
 // --- Types ---
@@ -60,6 +60,7 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
         inputPlaceholder: "Type your answer...",
         scanComplete: (name: string, tag: string) =>
             `SEARCH COMPLETE: I found the perfect match in our live inventory!\n\nI recommend the **${name}**. It's ${tag} and matches your profile perfectly. Would you like to connect with our team on WhatsApp to see it?`,
+        checkingAvailability: "Checking Appointment Availability",
     },
     ar: {
         welcome: "مرحباً! أهلاً بك في منتش للسيارات. كيف يمكنني مساعدتك اليوم؟",
@@ -90,6 +91,7 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
         inputPlaceholder: "اكتب إجابتك...",
         scanComplete: (name: string, tag: string) =>
             `اكتمل البحث: وجدت التطابق المثالي في مخزوننا الفوري!\n\nأوصي بـ **${name}**. إنه ${tag} ويتطابق مع ملفك تماماً. هل تود التواصل مع فريقنا عبر واتساب لرؤيته؟`,
+        checkingAvailability: "التحقق من توفر المواعيد",
     },
     ja: {
         welcome: "こんにちは！Mantash Automotiveへようこそ。本日はどのようにお手伝いできますか？",
@@ -120,6 +122,7 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
         inputPlaceholder: "回答を入力...",
         scanComplete: (name: string, tag: string) =>
             `検索完了：当社のリアルタイム在庫で最適な一致を見つけました！\n\n**${name}**をお勧めします。${tag}で、あなたのプロフィールに完璧に合います。WhatsAppでチームに連絡してご覧になりませんか？`,
+        checkingAvailability: "予約状況を確認中",
     },
     de: {
         welcome: "Hallo! Willkommen bei Mantash Automotive. Wie kann ich Ihnen heute helfen?",
@@ -150,6 +153,7 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
         inputPlaceholder: "Antwort eingeben...",
         scanComplete: (name: string, tag: string) =>
             `SUCHE ABGESCHLOSSEN: Ich habe die perfekte Übereinstimmung in unserem Live-Inventar gefunden!\n\nIch empfehle den **${name}**. Er ist ${tag} und passt perfekt zu Ihrem Profil. Möchten Sie unser Team über WhatsApp kontaktieren?`,
+        checkingAvailability: "Verfügbarkeit von Terminen prüfen",
     },
 };
 
@@ -313,8 +317,14 @@ export const AIChatbot: React.FC = () => {
 
         const userMsg: Message = { id: Date.now().toString(), role: 'user', text };
         setMessages(prev => [...prev, userMsg]);
-        setIsTyping(true);
         setInputText('');
+
+        const isScanStep = step === 4 && (CATEGORY_MAP[language][preferences.category] || preferences.category) === 'Bikes' || step === 9 || step === 19 || step === 54 || step === 5 || step === 10 || step === 20 || step === 55;
+        const delay = isScanStep ? 0 : 800;
+
+        if (delay > 0) {
+            setIsTyping(true);
+        }
 
         setTimeout(() => {
             let nextMsg: Message | null = null;
@@ -388,56 +398,53 @@ export const AIChatbot: React.FC = () => {
                 setIsTyping(false);
                 setIsScanning(true);
 
-                // Need to import appointmentService and use it here. I'll pass handling down to fetchRecommendation or inline
-                import('../lib/supabase').then(({ appointmentService }) => {
-                    const startTimeISO = new Date(`${date}T${time}:00`).toISOString();
-                    if (isNaN(new Date(startTimeISO).getTime())) {
-                        setMessages(prev => [...prev, { id: Date.now().toString(), role: 'bot', text: "Invalid date or time format. Please try again or connect via WhatsApp." }]);
-                        setIsScanning(false);
-                        setStep(100);
-                        return;
-                    }
+                const startTimeISO = new Date(`${date}T${time}:00`).toISOString();
+                if (isNaN(new Date(startTimeISO).getTime())) {
+                    setMessages(prev => [...prev, { id: Date.now().toString(), role: 'bot', text: "Invalid date or time format. Please try again or connect via WhatsApp." }]);
+                    setIsScanning(false);
+                    setStep(100);
+                    return;
+                }
 
-                    appointmentService.checkConflict(startTimeISO).then(hasConflict => {
-                        if (hasConflict) {
-                            setMessages(prev => [...prev, { id: Date.now().toString(), role: 'bot', text: t('bookingConflict') as string, requiresInput: true }]);
-                            setIsScanning(false);
-                            setStep(55); // Ask time again
-                        } else {
-                            // Create lead & appointment
-                            leadService.submitLead({
-                                full_name: currentLead.name,
-                                email: currentLead.email,
-                                phone: currentLead.phone,
-                                product_id: null,
-                                product_name: 'Service Appointment',
-                                product_type: null,
-                                notes: `Service requested: ${desc}`,
-                            }).then(leadId => {
-                                setCurrentLeadId(leadId);
-                                return appointmentService.create({
-                                    lead_id: leadId,
-                                    customer_id: null,
-                                    title: `Service Appointment: ${currentLead.name}`,
-                                    description: desc,
-                                    start_time: startTimeISO,
-                                    end_time: new Date(new Date(startTimeISO).getTime() + 60 * 60 * 1000).toISOString(),
-                                    location: 'Mantash Automotive Showroom',
-                                    status: 'scheduled'
-                                });
-                            }).then(() => {
-                                setMessages(prev => [...prev, { id: Date.now().toString(), role: 'bot', text: t('bookingSuccess', date, time) as string }]);
-                                setRecommendedItem({ name: `Service on ${date} at ${time}`, tag: desc }); // Temporary hack to store data for WhatsApp btn
-                                setIsScanning(false);
-                                setStep(100);
-                            }).catch(err => {
-                                console.error(err);
-                                setMessages(prev => [...prev, { id: Date.now().toString(), role: 'bot', text: "Something went wrong. Let's just connect on WhatsApp!" }]);
-                                setIsScanning(false);
-                                setStep(100);
+                appointmentService.checkConflict(startTimeISO).then(hasConflict => {
+                    if (hasConflict) {
+                        setMessages(prev => [...prev, { id: Date.now().toString(), role: 'bot', text: t('bookingConflict') as string, requiresInput: true }]);
+                        setIsScanning(false);
+                        setStep(55); // Ask time again
+                    } else {
+                        // Create lead & appointment
+                        leadService.submitLead({
+                            full_name: currentLead.name,
+                            email: currentLead.email,
+                            phone: currentLead.phone,
+                            product_id: null,
+                            product_name: 'Service Appointment',
+                            product_type: null,
+                            notes: `Service requested: ${desc}`,
+                        }).then(leadId => {
+                            setCurrentLeadId(leadId);
+                            return appointmentService.create({
+                                lead_id: leadId,
+                                customer_id: null,
+                                title: `Service Appointment: ${currentLead.name}`,
+                                description: desc,
+                                start_time: startTimeISO,
+                                end_time: new Date(new Date(startTimeISO).getTime() + 60 * 60 * 1000).toISOString(),
+                                location: 'Mantash Automotive Showroom',
+                                status: 'scheduled'
                             });
-                        }
-                    });
+                        }).then(() => {
+                            setMessages(prev => [...prev, { id: Date.now().toString(), role: 'bot', text: t('bookingSuccess', date, time) as string }]);
+                            setRecommendedItem({ name: `Service on ${date} at ${time}`, tag: desc }); // Temporary hack to store data for WhatsApp btn
+                            setIsScanning(false);
+                            setStep(100);
+                        }).catch(err => {
+                            console.error(err);
+                            setMessages(prev => [...prev, { id: Date.now().toString(), role: 'bot', text: "Something went wrong. Let's just connect on WhatsApp!" }]);
+                            setIsScanning(false);
+                            setStep(100);
+                        });
+                    }
                 });
                 return;
             } else if (step === 3) {
@@ -633,7 +640,7 @@ export const AIChatbot: React.FC = () => {
                                     <div className="absolute inset-0 border-4 border-brand-orange rounded-full border-t-transparent animate-spin"></div>
                                 </div>
                                 <div className="text-xs font-bold text-gray-500 tracking-widest uppercase flex items-center gap-2">
-                                    <span className="animate-bounce">{t('scanning') as string}</span>
+                                    <span className="animate-bounce">{step === 55 ? t('checkingAvailability') as string : t('scanning') as string}</span>
                                 </div>
                                 <div className="w-40 h-1 bg-gray-200 rounded-full overflow-hidden">
                                     <div className="h-full bg-brand-orange animate-progress-fast"></div>

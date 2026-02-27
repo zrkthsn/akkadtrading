@@ -91,7 +91,8 @@ const BookingPage: React.FC = () => {
 
             window.open(`https://wa.me/96170994538?text=${encodedMessage}`, '_blank');
 
-        } catch (err: any) {
+        } catch (error) {
+            const err = error as Error;
             console.error(err);
             setError(err.message || "Failed to schedule appointment. Please try again.");
             toast.error(err.message || "Booking failed.");
@@ -108,19 +109,19 @@ const BookingPage: React.FC = () => {
             />
 
             {/* Hero Section */}
-            <section className="py-24 px-6 text-center relative overflow-hidden bg-white geometric-bg">
+            <section className="py-8 md:py-16 px-6 text-center relative overflow-hidden bg-white geometric-bg">
                 <div className="relative max-w-4xl mx-auto">
-                    <h1 className="font-display text-5xl md:text-6xl font-bold mb-6 animate-slide-up text-gray-900">
+                    <h1 className="font-display text-3xl md:text-5xl font-bold mb-3 md:mb-6 animate-slide-up text-gray-900">
                         {t('nav.bookService')}
                     </h1>
-                    <p className="text-xl text-gray-600 animate-slide-up delay-300">
+                    <p className="text-base md:text-xl text-gray-600 animate-slide-up delay-300">
                         Schedule an appointment with our expert technicians
                     </p>
                 </div>
             </section>
 
             {/* Main Content */}
-            <section className="py-16 px-6 bg-gray-50 border-y border-gray-100 geometric-bg">
+            <section className="py-8 md:py-16 px-6 bg-gray-50 border-y border-gray-100 geometric-bg">
                 <div className="max-w-4xl mx-auto grid md:grid-cols-5 gap-12">
 
                     {/* Form Side */}

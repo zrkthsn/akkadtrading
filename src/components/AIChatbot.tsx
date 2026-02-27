@@ -249,6 +249,7 @@ export const AIChatbot: React.FC = () => {
         try {
             if (catKey === 'Bikes') {
                 const items = await automotiveService.getAll();
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 const isAvailable = (item: any) => {
                     const status = (item.availability || '').toLowerCase();
                     return status.includes('in stock') || status.includes('available') || status.includes('ready');
@@ -536,9 +537,16 @@ export const AIChatbot: React.FC = () => {
     };
 
     const connectWhatsApp = () => {
-        const itemName = recommendedItem?.name ?? 'your selected item';
+        const itemName = recommendedItem?.name ?? 'your recommended products';
         let message = `Hi team! I'm ${lead.name} (${lead.phone}). Used the Concierge.\n`;
-        message += `Interested in: ${itemName} (${CATEGORY_MAP[language][preferences.category] || preferences.category})\n`;
+        const catKey = CATEGORY_MAP[language][preferences.category] || preferences.category;
+
+        if (catKey === 'Booking') {
+            message += `Interested in: ${itemName} (${preferences.accessoryType})\n`;
+        } else {
+            message += `Interested in: ${itemName} (${catKey})\n`;
+        }
+
         if (lead.email) message += `Email: ${lead.email}`;
 
         toast.success("Connecting you to WhatsApp...");

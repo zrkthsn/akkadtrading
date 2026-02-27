@@ -269,10 +269,6 @@ export const appointmentService = {
   },
 
   async checkConflict(startTime: string): Promise<boolean> {
-    // Check if there is an appointment within the same block
-    // Assuming appointments take an hour block for now, or check exact start time
-    const start = new Date(startTime);
-
     // Or we can just check if any appointment overlaps or starts at exactly that time
     // For simplicity, let's check exact start time
     const { data, error } = await supabase

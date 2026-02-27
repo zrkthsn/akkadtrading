@@ -2,7 +2,7 @@ import type { Language } from '../contexts/LanguageContext';
 
 export type TranslationKey =
     // Navigation
-    | 'nav.home' | 'nav.inventory' | 'nav.accessories' | 'nav.parts'
+    | 'nav.home' | 'nav.inventory' | 'nav.accessories' | 'nav.parts' | 'nav.bookService'
     | 'nav.news' | 'nav.about' | 'nav.contact' | 'nav.getInTouch'
     | 'nav.callUs' | 'nav.whatsappChat' | 'nav.messageInstantly'
     | 'nav.followUs' | 'nav.emailUs' | 'nav.visitShowroom'
@@ -60,6 +60,7 @@ export const translations: Translations = {
         'nav.inventory': 'Inventory',
         'nav.accessories': 'Accessories',
         'nav.parts': 'Parts',
+        'nav.bookService': 'Book Service',
         'nav.news': 'News',
         'nav.about': 'About',
         'nav.contact': 'Contact',
@@ -206,6 +207,7 @@ export const translations: Translations = {
         'nav.inventory': 'المخزون',
         'nav.accessories': 'الملحقات',
         'nav.parts': 'قطع الغيار',
+        'nav.bookService': 'حجز صيانة',
         'nav.news': 'الأخبار',
         'nav.about': 'من نحن',
         'nav.contact': 'تواصل معنا',
@@ -351,6 +353,7 @@ export const translations: Translations = {
         'nav.inventory': '在庫',
         'nav.accessories': 'アクセサリー',
         'nav.parts': 'パーツ',
+        'nav.bookService': 'サービス予約',
         'nav.news': 'ニュース',
         'nav.about': '私たち',
         'nav.contact': '連絡先',
@@ -496,6 +499,7 @@ export const translations: Translations = {
         'nav.inventory': 'Inventar',
         'nav.accessories': 'Zubehör',
         'nav.parts': 'Teile',
+        'nav.bookService': 'Service Buchen',
         'nav.news': 'News',
         'nav.about': 'Über uns',
         'nav.contact': 'Kontakt',

@@ -20,6 +20,7 @@ const AccessoriesPage = React.lazy(() => import('./pages/AccessoriesPage'));
 const AccessoryDetailsPage = React.lazy(() => import('./pages/AccessoryDetailsPage'));
 const PartsPage = React.lazy(() => import('./pages/PartsPage'));
 const PartDetailsPage = React.lazy(() => import('./pages/PartDetailsPage'));
+const BookingPage = React.lazy(() => import('./pages/BookingPage'));
 const AdminLoginPage = React.lazy(() => import('./pages/AdminLoginPage').then(m => ({ default: m.AdminLoginPage })));
 const AdminDashboardPage = React.lazy(() => import('./pages/AdminDashboardPage').then(m => ({ default: m.AdminDashboardPage })));
 const AdminLeadsPage = React.lazy(() => import('./pages/AdminLeadsPage').then(m => ({ default: m.AdminLeadsPage })));
@@ -65,6 +66,7 @@ function App() {
                     <Route path="/accessory/:id" element={<AccessoryDetailsPage />} />
                     <Route path="/parts" element={<PartsPage />} />
                     <Route path="/part/:id" element={<PartDetailsPage />} />
+                    <Route path="/booking" element={<BookingPage />} />
                     <Route path="/about" element={<AboutPage />} />
                     <Route path="/contact" element={<ContactPage />} />
                     <Route path="/admin/login" element={<AdminLoginPage />} />

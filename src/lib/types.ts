@@ -87,3 +87,21 @@ export interface NewsItem {
     is_active: boolean;
     created_at: string;
 }
+
+export interface Appointment {
+    id: string;
+    lead_id: string | null;
+    customer_id: string | null;
+    title: string;
+    description: string | null;
+    start_time: string;
+    end_time: string;
+    status: 'scheduled' | 'completed' | 'cancelled' | 'no-show';
+    location: string | null;
+    created_at: string;
+    updated_at: string;
+}
+
+export type AppointmentInsert = Omit<Appointment, 'id' | 'status' | 'created_at' | 'updated_at'> & {
+    status?: 'scheduled' | 'completed' | 'cancelled' | 'no-show';
+};

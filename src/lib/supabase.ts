@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 export * from './types';
-import type { AutomotiveItem, Accessory, Part, Lead, LeadInsert, NewsItem } from './types';
+import type { AutomotiveItem, Accessory, Part, Lead, LeadInsert, NewsItem, Appointment, AppointmentInsert } from './types';
 
 // Supabase configuration
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
@@ -251,4 +251,42 @@ export const newsService = {
     if (error) throw new Error(`Failed to fetch news: ${error.message}`);
     return data || [];
   },
+};
+
+// ---------------------------------------------------------------------------
+// Appointment service
+// ---------------------------------------------------------------------------
+export const appointmentService = {
+  async create(appointment: AppointmentInsert): Promise<Appointment> {
+    const { data, error } = await supabase
+      .from('appointments')
+      .insert([appointment])
+      .select()
+      .single();
+
+    if (error) throw new Error(`Failed to create appointment: ${error.message}`);
+    return data;
+  },
+
+  async checkConflict(startTime: string): Promise<boolean> {
+    // Check if there is an appointment within the same block
+    // Assuming appointments take an hour block for now, or check exact start time
+    const start = new Date(startTime);
+
+    // Or we can just check if any appointment overlaps or starts at exactly that time
+    // For simplicity, let's check exact start time
+    const { data, error } = await supabase
+      .from('appointments')
+      .select('id')
+      .eq('start_time', startTime)
+      .not('status', 'eq', 'cancelled')
+      .limit(1);
+
+    if (error) {
+      console.error('Error checking conflict:', error);
+      return false; // Fail open or closed? Let's fail open for now, or just let DB handle.
+    }
+
+    return data && data.length > 0;
+  }
 };

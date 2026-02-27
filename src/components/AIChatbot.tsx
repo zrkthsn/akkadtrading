@@ -33,10 +33,15 @@ type TranslationValue = string | string[] | ((...args: string[]) => string);
 const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
     en: {
         welcome: "Hello! Welcome to Mantash Automotive. How can I help you today?",
-        categories: ['Bikes', 'Accessories', 'Parts'],
+        categories: ['Bikes', 'Accessories', 'Parts', 'Book Service'],
         askName: "Nice choice! To get started, what is your name?",
         askPhone: (name: string) => `Nice to meet you, ${name}! Could we get your phone number?`,
         askEmail: "Thanks! And your email address?",
+        askService: "Great! Please describe the service you need.",
+        askDate: "What date would you prefer? (Please use YYYY-MM-DD format)",
+        askTime: "What time would you prefer? (Please enter an hour, e.g., 10:00 or 14:00)",
+        bookingConflict: "I'm sorry, that time is already booked. Please choose another time.",
+        bookingSuccess: (date: string, time: string) => `Awesome! I've scheduled your service request for ${date} at ${time}. Would you like to confirm and connect with our team on WhatsApp?`,
         askExperience: "Perfect! Now, are you a beginner or experienced?",
         experienceOptions: ['Beginner', 'Experienced'],
         askBrand: "Brand preference?",
@@ -58,10 +63,15 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
     },
     ar: {
         welcome: "مرحباً! أهلاً بك في منتش للسيارات. كيف يمكنني مساعدتك اليوم؟",
-        categories: ['دراجات', 'ملحقات', 'قطع غيار'],
+        categories: ['دراجات', 'ملحقات', 'قطع غيار', 'حجز صيانة'],
         askName: "اختيار رائع! للبدء، ما اسمك؟",
         askPhone: (name: string) => `تشرفنا بمعرفتك يا ${name}! هل يمكنك إعطاؤنا رقم هاتفك؟`,
         askEmail: "شكراً! وما هو بريدك الإلكتروني؟",
+        askService: "ممتاز! يرجى وصف الخدمة التي تحتاجها.",
+        askDate: "ما هو التاريخ المفضل؟ (الرجاء استخدام صيغة YYYY-MM-DD)",
+        askTime: "ما هو الوقت المفضل؟ (الرجاء إدخال ساعة، مثلاً 10:00 أو 14:00)",
+        bookingConflict: "عذراً، هذا الوقت محجوز مسبقاً. الرجاء اختيار وقت آخر.",
+        bookingSuccess: (date: string, time: string) => `رائع! لقد قمت بجدولة طلب الصيانة الخاص بك في ${date} الساعة ${time}. هل تود التأكيد والتواصل مع فريقنا عبر واتساب؟`,
         askExperience: "ممتاز! هل أنت مبتدئ أم محترف؟",
         experienceOptions: ['مبتدئ', 'محترف'],
         askBrand: "ما تفضيلك للعلامة التجارية؟",
@@ -83,10 +93,15 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
     },
     ja: {
         welcome: "こんにちは！Mantash Automotiveへようこそ。本日はどのようにお手伝いできますか？",
-        categories: ['バイク', 'アクセサリー', 'パーツ'],
+        categories: ['バイク', 'アクセサリー', 'パーツ', 'サービス予約'],
         askName: "素晴らしい選択です！まず、お名前を教えてください。",
         askPhone: (name: string) => `${name}様、はじめまして！お電話番号を教えていただけますか？`,
         askEmail: "ありがとうございます！メールアドレスは？",
+        askService: "素晴らしい！必要なサービスの内容を教えてください。",
+        askDate: "ご希望の日付はいつですか？ (YYYY-MM-DD 形式で入力してください)",
+        askTime: "ご希望の時間はいつですか？ (例: 10:00 または 14:00)",
+        bookingConflict: "申し訳ありませんが、その時間はすでに予約されています。他の時間をお選びください。",
+        bookingSuccess: (date: string, time: string) => `承知いたしました！サービス予約を ${date} の ${time} にスケジュールしました。確認のためにWhatsAppでチームに連絡しますか？`,
         askExperience: "完璧です！初心者ですか、それとも経験者ですか？",
         experienceOptions: ['初心者', '経験者'],
         askBrand: "ブランドの好みは？",
@@ -108,10 +123,15 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
     },
     de: {
         welcome: "Hallo! Willkommen bei Mantash Automotive. Wie kann ich Ihnen heute helfen?",
-        categories: ['Motorräder', 'Zubehör', 'Teile'],
+        categories: ['Motorräder', 'Zubehör', 'Teile', 'Service Buchen'],
         askName: "Tolle Wahl! Zum Einstieg – wie heißen Sie?",
         askPhone: (name: string) => `Freut mich, ${name}! Dürfen wir Ihre Telefonnummer?`,
         askEmail: "Danke! Und Ihre E-Mail-Adresse?",
+        askService: "Großartig! Bitte beschreiben Sie den Service, den Sie benötigen.",
+        askDate: "Welches Datum bevorzugen Sie? (Bitte YYYY-MM-DD Format verwenden)",
+        askTime: "Welche Uhrzeit bevorzugen Sie? (Bitte eine Stunde eingeben, z.B. 10:00 oder 14:00)",
+        bookingConflict: "Es tut mir leid, diese Zeit ist bereits reserviert. Bitte wählen Sie eine andere Zeit.",
+        bookingSuccess: (date: string, time: string) => `Fantastisch! Ich habe Ihre Serviceanfrage für den ${date} um ${time} geplant. Möchten Sie bestätigen und sich über WhatsApp mit unserem Team verbinden?`,
         askExperience: "Perfekt! Sind Sie Anfänger oder erfahrener Fahrer?",
         experienceOptions: ['Anfänger', 'Erfahren'],
         askBrand: "Markenvorliebe?",
@@ -142,10 +162,10 @@ const LANG_FLAGS: Record<Language, string> = {
 
 // --- Category mapping for DB queries ---
 const CATEGORY_MAP: Record<Language, Record<string, string>> = {
-    en: { Bikes: 'Bikes', Accessories: 'Accessories', Parts: 'Parts' },
-    ar: { 'دراجات': 'Bikes', 'ملحقات': 'Accessories', 'قطع غيار': 'Parts' },
-    ja: { 'バイク': 'Bikes', 'アクセサリー': 'Accessories', 'パーツ': 'Parts' },
-    de: { 'Motorräder': 'Bikes', 'Zubehör': 'Accessories', 'Teile': 'Parts' },
+    en: { Bikes: 'Bikes', Accessories: 'Accessories', Parts: 'Parts', 'Book Service': 'Booking' },
+    ar: { 'دراجات': 'Bikes', 'ملحقات': 'Accessories', 'قطع غيار': 'Parts', 'حجز صيانة': 'Booking' },
+    ja: { 'バイク': 'Bikes', 'アクセサリー': 'Accessories', 'パーツ': 'Parts', 'サービス予約': 'Booking' },
+    de: { 'Motorräder': 'Bikes', 'Zubehör': 'Accessories', 'Teile': 'Parts', 'Service Buchen': 'Booking' },
 };
 
 export const AIChatbot: React.FC = () => {
@@ -316,31 +336,109 @@ export const AIChatbot: React.FC = () => {
             if (step === 0) {
                 currentPrefs.category = text;
                 nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askName') as string, requiresInput: true };
-                setStep(1);
-            } else if (step === 1) {
+
+                const catKey = CATEGORY_MAP[language][text] || text;
+                if (catKey === 'Booking') {
+                    setStep(51); // Name for booking
+                } else {
+                    setStep(1); // Standard flow
+                }
+            } else if (step === 1 || step === 51) {
                 currentLead.name = text;
                 nextMsg = { id: Date.now().toString(), role: 'bot', text: (t('askPhone', text) as string), requiresInput: true };
-                setStep(2);
-            } else if (step === 2) {
+                setStep(step === 51 ? 52 : 2);
+            } else if (step === 2 || step === 52) {
                 currentLead.phone = text;
-                // Create lead now that we have both name and phone (required by DB)
+                // Create lead now that we have both name and phone
                 const catKey = CATEGORY_MAP[language][currentPrefs.category] || currentPrefs.category;
-                leadService.submitLead({
-                    full_name: currentLead.name,
-                    email: null,
-                    phone: text,
-                    product_id: null,
-                    product_name: null,
-                    product_type: catKey === 'Bikes' ? 'vehicle' : catKey === 'Accessories' ? 'accessory' : 'part',
-                    notes: `Chat started. Interested in ${catKey}`,
-                }).then(id => {
-                    setCurrentLeadId(id);
-                }).catch(err => {
-                    console.error('Initial lead creation failed:', err);
-                });
 
-                nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askEmail') as string, requiresInput: true };
-                setStep(3);
+                if (step === 2) {
+                    leadService.submitLead({
+                        full_name: currentLead.name,
+                        email: null,
+                        phone: text,
+                        product_id: null,
+                        product_name: null,
+                        product_type: catKey === 'Bikes' ? 'vehicle' : catKey === 'Accessories' ? 'accessory' : 'part',
+                        notes: `Chat started. Interested in ${catKey}`,
+                    }).then(id => setCurrentLeadId(id)).catch(console.error);
+
+                    nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askEmail') as string, requiresInput: true };
+                    setStep(3);
+                } else {
+                    // For booking, skip email for brevity or ask email then service. Let's ask service directly to avoid long forms
+                    nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askService') as string, requiresInput: true };
+                    setStep(53);
+                }
+            } else if (step === 53) {
+                currentPrefs.accessoryType = text; // Using accessoryType field temporarily for service description
+                nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askDate') as string, requiresInput: true };
+                setStep(54);
+            } else if (step === 54) {
+                currentPrefs.brand = text; // Using brand field temporarily for date
+                nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askTime') as string, requiresInput: true };
+                setStep(55);
+            } else if (step === 55) {
+                const time = text;
+                const date = currentPrefs.brand;
+                const desc = currentPrefs.accessoryType;
+
+                // Assuming it's checking conflict asynchronously, so we handle it similarly to recommendation
+                setIsTyping(false);
+                setIsScanning(true);
+
+                // Need to import appointmentService and use it here. I'll pass handling down to fetchRecommendation or inline
+                import('../lib/supabase').then(({ appointmentService }) => {
+                    const startTimeISO = new Date(`${date}T${time}:00`).toISOString();
+                    if (isNaN(new Date(startTimeISO).getTime())) {
+                        setMessages(prev => [...prev, { id: Date.now().toString(), role: 'bot', text: "Invalid date or time format. Please try again or connect via WhatsApp." }]);
+                        setIsScanning(false);
+                        setStep(100);
+                        return;
+                    }
+
+                    appointmentService.checkConflict(startTimeISO).then(hasConflict => {
+                        if (hasConflict) {
+                            setMessages(prev => [...prev, { id: Date.now().toString(), role: 'bot', text: t('bookingConflict') as string, requiresInput: true }]);
+                            setIsScanning(false);
+                            setStep(55); // Ask time again
+                        } else {
+                            // Create lead & appointment
+                            leadService.submitLead({
+                                full_name: currentLead.name,
+                                email: currentLead.email,
+                                phone: currentLead.phone,
+                                product_id: null,
+                                product_name: 'Service Appointment',
+                                product_type: null,
+                                notes: `Service requested: ${desc}`,
+                            }).then(leadId => {
+                                setCurrentLeadId(leadId);
+                                return appointmentService.create({
+                                    lead_id: leadId,
+                                    customer_id: null,
+                                    title: `Service Appointment: ${currentLead.name}`,
+                                    description: desc,
+                                    start_time: startTimeISO,
+                                    end_time: new Date(new Date(startTimeISO).getTime() + 60 * 60 * 1000).toISOString(),
+                                    location: 'Mantash Automotive Showroom',
+                                    status: 'scheduled'
+                                });
+                            }).then(() => {
+                                setMessages(prev => [...prev, { id: Date.now().toString(), role: 'bot', text: t('bookingSuccess', date, time) as string }]);
+                                setRecommendedItem({ name: `Service on ${date} at ${time}`, tag: desc }); // Temporary hack to store data for WhatsApp btn
+                                setIsScanning(false);
+                                setStep(100);
+                            }).catch(err => {
+                                console.error(err);
+                                setMessages(prev => [...prev, { id: Date.now().toString(), role: 'bot', text: "Something went wrong. Let's just connect on WhatsApp!" }]);
+                                setIsScanning(false);
+                                setStep(100);
+                            });
+                        }
+                    });
+                });
+                return;
             } else if (step === 3) {
                 currentLead.email = text;
                 // Update lead with email
@@ -355,7 +453,7 @@ export const AIChatbot: React.FC = () => {
                 } else if (catKey === 'Accessories') {
                     nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askGear') as string, options: t('gearOptions') as string[] };
                     setStep(10);
-                } else {
+                } else if (catKey === 'Parts') {
                     nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askParts') as string, options: t('partsOptions') as string[] };
                     setStep(20);
                 }

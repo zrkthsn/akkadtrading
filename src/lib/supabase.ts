@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 export * from './types';
-import type { AutomotiveItem, Accessory, Part, Lead, LeadInsert, NewsItem, Appointment, AppointmentInsert } from './types';
+import type { AutomotiveItem, Accessory, Part, Oil, Lead, LeadInsert, NewsItem, Appointment, AppointmentInsert } from './types';
 
 // Supabase configuration
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
@@ -165,6 +165,44 @@ export const partService = {
     const { data, error } = await supabase.from('parts').select('compatibility');
     if (error) return [];
     return [...new Set(data.filter(i => i.compatibility).map(item => item.compatibility!))].sort();
+  }
+};
+
+// ---------------------------------------------------------------------------
+// Oils service
+// ---------------------------------------------------------------------------
+export const oilService = {
+  async getAll(): Promise<Oil[]> {
+    const { data, error } = await supabase
+      .from('oils_lubricants')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) throw new Error(`Failed to fetch oils & lubricants: ${error.message}`);
+    return data || [];
+  },
+
+  async getById(id: string): Promise<Oil | null> {
+    const { data, error } = await supabase
+      .from('oils_lubricants')
+      .select('*')
+      .eq('id', id)
+      .maybeSingle();
+
+    if (error) throw new Error(`Failed to fetch oil/lubricant: ${error.message}`);
+    return data;
+  },
+
+  async getBrands(): Promise<string[]> {
+    const { data, error } = await supabase.from('oils_lubricants').select('brand');
+    if (error) return [];
+    return [...new Set(data.map(item => item.brand))].sort();
+  },
+
+  async getCategories(): Promise<string[]> {
+    const { data, error } = await supabase.from('oils_lubricants').select('category');
+    if (error) return [];
+    return [...new Set(data.filter(i => i.category).map(item => item.category!))].sort();
   }
 };
 

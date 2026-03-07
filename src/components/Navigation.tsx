@@ -44,6 +44,7 @@ const Navigation: React.FC = () => {
     { to: '/inventory', label: t('nav.inventory') },
     { to: '/accessories', label: t('nav.accessories') },
     { to: '/parts', label: t('nav.parts') },
+    { to: '/oils', label: t('nav.oils') },
     { to: '/booking', label: t('nav.bookService') },
     { to: '/#news', label: t('nav.news') },
     { to: '/about', label: t('nav.about') },

@@ -49,7 +49,11 @@ export type TranslationKey =
     | 'footer.description' | 'footer.quickLinks' | 'footer.contact' | 'footer.hours'
     | 'footer.copyright'
     // Common
-    | 'common.outOfStock' | 'common.search' | 'common.searchPlaceholder' | 'common.clearFilters' | 'common.filter';
+    | 'common.outOfStock' | 'common.search' | 'common.searchPlaceholder' | 'common.clearFilters' | 'common.filter'
+    // Oils
+    | 'nav.oils' | 'oils.title' | 'oils.subtitle' | 'oils.allCategories' | 'oils.allBrands'
+    | 'oils.inStock' | 'oils.outOfStock' | 'oils.inquireNow' | 'oils.noResults'
+    | 'oils.filterCategory' | 'oils.filterBrand' | 'oils.customRequestTitle' | 'oils.customRequestSubtitle' | 'oils.loading';
 
 type Translations = Record<Language, Record<TranslationKey, string>>;
 
@@ -199,6 +203,21 @@ export const translations: Translations = {
         'common.searchPlaceholder': 'Search...',
         'common.clearFilters': 'Clear Filters',
         'common.filter': 'Filters',
+        // Oils
+        'nav.oils': 'Oils & Lubricants',
+        'oils.title': 'Oils & Lubricants',
+        'oils.subtitle': 'Premium oils and lubricants for peak performance.',
+        'oils.allCategories': 'All Categories',
+        'oils.allBrands': 'All Brands',
+        'oils.inStock': 'In Stock',
+        'oils.outOfStock': 'Out of Stock',
+        'oils.inquireNow': 'Inquire Now',
+        'oils.noResults': 'No oils found.',
+        'oils.filterCategory': 'Category',
+        'oils.filterBrand': 'Brand',
+        'oils.customRequestTitle': "Can't Find What You're Looking For?",
+        'oils.customRequestSubtitle': 'Contact us for specific oils or special orders',
+        'oils.loading': 'Loading oils & lubricants...',
     },
 
     ar: {
@@ -345,6 +364,21 @@ export const translations: Translations = {
         'common.searchPlaceholder': 'ابحث...',
         'common.clearFilters': 'مسح الفلاتر',
         'common.filter': 'الفلاتر',
+        // Oils
+        'nav.oils': 'زيوت وتشحيم',
+        'oils.title': 'زيوت وتشحيم',
+        'oils.subtitle': 'زيوت وتشحيم مميزة لأعلى أداء.',
+        'oils.allCategories': 'جميع الفئات',
+        'oils.allBrands': 'جميع الماركات',
+        'oils.inStock': 'متوفر',
+        'oils.outOfStock': 'غير متوفر',
+        'oils.inquireNow': 'استفسر الآن',
+        'oils.noResults': 'لا توجد زيوت.',
+        'oils.filterCategory': 'الفئة',
+        'oils.filterBrand': 'الماركة',
+        'oils.customRequestTitle': 'لا تجد الزيت الذي تحتاجه؟',
+        'oils.customRequestSubtitle': 'تواصل معنا لطلبات خاصة',
+        'oils.loading': 'جاري تحميل الزيوت...',
     },
 
     ja: {
@@ -491,6 +525,21 @@ export const translations: Translations = {
         'common.searchPlaceholder': '検索...',
         'common.clearFilters': 'フィルターをクリア',
         'common.filter': 'フィルター',
+        // Oils
+        'nav.oils': 'オイル＆潤滑油',
+        'oils.title': 'オイル＆潤滑油',
+        'oils.subtitle': '最高のパフォーマンスを引き出すプレミアムオイル。',
+        'oils.allCategories': 'すべてのカテゴリー',
+        'oils.allBrands': 'すべてのブランド',
+        'oils.inStock': '在庫あり',
+        'oils.outOfStock': '在庫なし',
+        'oils.inquireNow': '今すぐ問い合わせ',
+        'oils.noResults': 'オイルが見つかりません。',
+        'oils.filterCategory': 'カテゴリー',
+        'oils.filterBrand': 'ブランド',
+        'oils.customRequestTitle': '必要なオイルが見つかりませんか？',
+        'oils.customRequestSubtitle': '特別注文についてはお問い合わせください',
+        'oils.loading': 'オイル＆潤滑油を読み込み中...',
     },
 
     de: {
@@ -637,5 +686,20 @@ export const translations: Translations = {
         'common.searchPlaceholder': 'Suchen...',
         'common.clearFilters': 'Filter löschen',
         'common.filter': 'Filter',
+        // Oils
+        'nav.oils': 'Öle & Schmierstoffe',
+        'oils.title': 'Öle & Schmierstoffe',
+        'oils.subtitle': 'Premium Öle und Schmierstoffe für Spitzenleistung.',
+        'oils.allCategories': 'Alle Kategorien',
+        'oils.allBrands': 'Alle Marken',
+        'oils.inStock': 'Auf Lager',
+        'oils.outOfStock': 'Nicht auf Lager',
+        'oils.inquireNow': 'Jetzt anfragen',
+        'oils.noResults': 'Keine Öle gefunden.',
+        'oils.filterCategory': 'Kategorie',
+        'oils.filterBrand': 'Marke',
+        'oils.customRequestTitle': 'Öl nicht gefunden?',
+        'oils.customRequestSubtitle': 'Kontaktieren Sie uns für spezielle Öle',
+        'oils.loading': 'Öle und Schmierstoffe werden geladen...',
     },
 };

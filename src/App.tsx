@@ -20,6 +20,7 @@ const AccessoriesPage = React.lazy(() => import('./pages/AccessoriesPage'));
 const AccessoryDetailsPage = React.lazy(() => import('./pages/AccessoryDetailsPage'));
 const PartsPage = React.lazy(() => import('./pages/PartsPage'));
 const PartDetailsPage = React.lazy(() => import('./pages/PartDetailsPage'));
+const OilsPage = React.lazy(() => import('./pages/OilsPage'));
 const BookingPage = React.lazy(() => import('./pages/BookingPage'));
 const AdminLoginPage = React.lazy(() => import('./pages/AdminLoginPage').then(m => ({ default: m.AdminLoginPage })));
 const AdminDashboardPage = React.lazy(() => import('./pages/AdminDashboardPage').then(m => ({ default: m.AdminDashboardPage })));
@@ -66,6 +67,7 @@ function App() {
                     <Route path="/accessory/:id" element={<AccessoryDetailsPage />} />
                     <Route path="/parts" element={<PartsPage />} />
                     <Route path="/part/:id" element={<PartDetailsPage />} />
+                    <Route path="/oils" element={<OilsPage />} />
                     <Route path="/booking" element={<BookingPage />} />
                     <Route path="/about" element={<AboutPage />} />
                     <Route path="/contact" element={<ContactPage />} />
@@ -108,7 +110,7 @@ const FooterContent: React.FC = () => {
           <div>
             <h4 className="font-bold mb-6 text-black text-lg">{t('footer.quickLinks')}</h4>
             <ul className="space-y-3 text-gray-600">
-              {(['home', 'inventory', 'accessories', 'parts', 'about', 'contact'] as const).map(key => (
+              {(['home', 'inventory', 'accessories', 'parts', 'oils', 'about', 'contact'] as const).map(key => (
                 <li key={key}><Link to={key === 'home' ? '/' : `/${key}`} className="hover:text-brand-orange transition-colors font-medium">{t(`nav.${key}` as Parameters<typeof t>[0])}</Link></li>
               ))}
             </ul>

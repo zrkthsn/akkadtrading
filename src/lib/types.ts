@@ -60,6 +60,23 @@ export interface Part {
     updated_at: string;
 }
 
+export interface Oil {
+    id: string;
+    name: string;
+    brand: string;
+    description: string | null;
+    price: number;
+    cost_price: number;
+    category: string | null;
+    primary_image: string | null;
+    sub_images: string[];
+    stock_quantity: number;
+    units_sold: number;
+    is_featured: boolean;
+    created_at: string;
+    updated_at: string;
+}
+
 export interface Lead {
     id: string;
     full_name: string;
@@ -68,7 +85,7 @@ export interface Lead {
     status: 'new' | 'contacted' | 'qualified' | 'closed' | 'lost';
     product_id: string | null;
     product_name: string | null;
-    product_type: 'vehicle' | 'accessory' | 'part' | null;
+    product_type: 'vehicle' | 'accessory' | 'part' | 'oil' | null;
     notes: string | null;
     created_at?: string;
     updated_at?: string;

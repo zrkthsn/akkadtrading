@@ -23,20 +23,14 @@ export const automotiveService = {
   },
 
   async getFeatured(): Promise<AutomotiveItem[]> {
-    try {
-      const { data, error } = await supabase
-        .from('automotive')
-        .select('*')
-        .eq('is_featured', true)
-        .order('created_at', { ascending: false });
+    const { data, error } = await supabase
+      .from('automotive')
+      .select('*')
+      .eq('is_featured', true)
+      .order('created_at', { ascending: false });
 
-      if (!error && data && data.length > 0) return data;
-    } catch {
-      // Fallback
-    }
-
-    const all = await this.getAll();
-    return all.slice(0, 3);
+    if (error) throw new Error(`Failed to fetch featured automotive items: ${error.message}`);
+    return data || [];
   },
 
   async getById(id: string): Promise<AutomotiveItem | null> {
@@ -102,19 +96,14 @@ export const accessoryService = {
   },
 
   async getFeatured(): Promise<Accessory[]> {
-    try {
-      const { data, error } = await supabase
-        .from('accessories')
-        .select('*')
-        .eq('is_featured', true)
-        .order('created_at', { ascending: false });
+    const { data, error } = await supabase
+      .from('accessories')
+      .select('*')
+      .eq('is_featured', true)
+      .order('created_at', { ascending: false });
 
-      if (!error && data && data.length > 0) return data;
-    } catch {
-      // Fallback
-    }
-    const all = await this.getAll();
-    return all.slice(0, 6);
+    if (error) throw new Error(`Failed to fetch featured accessories: ${error.message}`);
+    return data || [];
   },
 
   async getById(id: string): Promise<Accessory | null> {

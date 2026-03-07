@@ -33,13 +33,17 @@ type TranslationValue = string | string[] | ((...args: string[]) => string);
 const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
     en: {
         welcome: "Hello! Welcome to Mantash Automotive. How can I help you today?",
-        categories: ['Bikes', 'Accessories', 'Parts', 'Book Service'],
+        categories: ['Bikes', 'Accessories', 'Parts', 'Book Service', 'Request Vehicle'],
         askName: "Nice choice! To get started, what is your name?",
         askPhone: (name: string) => `Nice to meet you, ${name}! Could we get your phone number?`,
         askEmail: "Thanks! And your email address?",
         askService: "Great! Please describe the service you need.",
         askDate: "What date would you prefer? (Please use YYYY-MM-DD format)",
         askTime: "What time would you prefer? (Please enter an hour, e.g., 10:00 or 14:00)",
+        askReqBrand: "What brand are you looking for in particular?",
+        askReqModel: "And which model?",
+        askReqYear: "Any specific year, color, or condition you'd like us to keep in mind? (Enter 'No' if none)",
+        reqSuccess: (brand: string, model: string) => `Awesome! I've noted down your request for a ${brand} ${model}. Would you like to connect with our team on WhatsApp to go over the details?`,
         bookingConflict: "I'm sorry, that time is already booked. Please choose another time.",
         bookingSuccess: (date: string, time: string) => `Awesome! I've scheduled your service request for ${date} at ${time}. Would you like to confirm and connect with our team on WhatsApp?`,
         askExperience: "Perfect! Now, are you a beginner or experienced?",
@@ -64,13 +68,17 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
     },
     ar: {
         welcome: "مرحباً! أهلاً بك في منتش للسيارات. كيف يمكنني مساعدتك اليوم؟",
-        categories: ['دراجات', 'ملحقات', 'قطع غيار', 'حجز صيانة'],
+        categories: ['دراجات', 'ملحقات', 'قطع غيار', 'حجز صيانة', 'اطلب مركبة'],
         askName: "اختيار رائع! للبدء، ما اسمك؟",
         askPhone: (name: string) => `تشرفنا بمعرفتك يا ${name}! هل يمكنك إعطاؤنا رقم هاتفك؟`,
         askEmail: "شكراً! وما هو بريدك الإلكتروني؟",
         askService: "ممتاز! يرجى وصف الخدمة التي تحتاجها.",
         askDate: "ما هو التاريخ المفضل؟ (الرجاء استخدام صيغة YYYY-MM-DD)",
         askTime: "ما هو الوقت المفضل؟ (الرجاء إدخال ساعة، مثلاً 10:00 أو 14:00)",
+        askReqBrand: "ما هي العلامة التجارية التي تبحث عنها بالتحديد؟",
+        askReqModel: "وأي موديل؟",
+        askReqYear: "هل هناك سنة معينة، أو لون، أو حالة معينة تود أن نضعها في اعتبارنا؟ (أدخل 'لا' إذا لم يوجد)",
+        reqSuccess: (brand: string, model: string) => `رائع! لقد سجلت طلبك لـ ${brand} ${model}. هل تود التواصل مع فريقنا عبر واتساب لمراجعة التفاصيل؟`,
         bookingConflict: "عذراً، هذا الوقت محجوز مسبقاً. الرجاء اختيار وقت آخر.",
         bookingSuccess: (date: string, time: string) => `رائع! لقد قمت بجدولة طلب الصيانة الخاص بك في ${date} الساعة ${time}. هل تود التأكيد والتواصل مع فريقنا عبر واتساب؟`,
         askExperience: "ممتاز! هل أنت مبتدئ أم محترف؟",
@@ -95,13 +103,17 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
     },
     ja: {
         welcome: "こんにちは！Mantash Automotiveへようこそ。本日はどのようにお手伝いできますか？",
-        categories: ['バイク', 'アクセサリー', 'パーツ', 'サービス予約'],
+        categories: ['バイク', 'アクセサリー', 'パーツ', 'サービス予約', '車両をリクエスト'],
         askName: "素晴らしい選択です！まず、お名前を教えてください。",
         askPhone: (name: string) => `${name}様、はじめまして！お電話番号を教えていただけますか？`,
         askEmail: "ありがとうございます！メールアドレスは？",
         askService: "素晴らしい！必要なサービスの内容を教えてください。",
         askDate: "ご希望の日付はいつですか？ (YYYY-MM-DD 形式で入力してください)",
         askTime: "ご希望の時間はいつですか？ (例: 10:00 または 14:00)",
+        askReqBrand: "特にどのブランドをお探しですか？",
+        askReqModel: "どのモデルですか？",
+        askReqYear: "特定の年式、色、条件など希望はありますか？（ない場合は「なし」と入力してください）",
+        reqSuccess: (brand: string, model: string) => `素晴らしい！${brand} ${model} のリクエストを記録しました。詳細についてWhatsAppでチームに連絡しますか？`,
         bookingConflict: "申し訳ありませんが、その時間はすでに予約されています。他の時間をお選びください。",
         bookingSuccess: (date: string, time: string) => `承知いたしました！サービス予約を ${date} の ${time} にスケジュールしました。確認のためにWhatsAppでチームに連絡しますか？`,
         askExperience: "完璧です！初心者ですか、それとも経験者ですか？",
@@ -126,13 +138,17 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
     },
     de: {
         welcome: "Hallo! Willkommen bei Mantash Automotive. Wie kann ich Ihnen heute helfen?",
-        categories: ['Motorräder', 'Zubehör', 'Teile', 'Service Buchen'],
+        categories: ['Motorräder', 'Zubehör', 'Teile', 'Service Buchen', 'Fahrzeug Anfragen'],
         askName: "Tolle Wahl! Zum Einstieg – wie heißen Sie?",
         askPhone: (name: string) => `Freut mich, ${name}! Dürfen wir Ihre Telefonnummer?`,
         askEmail: "Danke! Und Ihre E-Mail-Adresse?",
         askService: "Großartig! Bitte beschreiben Sie den Service, den Sie benötigen.",
         askDate: "Welches Datum bevorzugen Sie? (Bitte YYYY-MM-DD Format verwenden)",
         askTime: "Welche Uhrzeit bevorzugen Sie? (Bitte eine Stunde eingeben, z.B. 10:00 oder 14:00)",
+        askReqBrand: "Welche Marke suchen Sie genau?",
+        askReqModel: "Und welches Modell?",
+        askReqYear: "Haben Sie Wünsche bezüglich Baujahr, Farbe oder Zustand? (Bitte 'Nein' eingeben, falls nicht)",
+        reqSuccess: (brand: string, model: string) => `Fantastisch! Ich habe Ihre Anfrage für ein ${brand} ${model} festgehalten. Möchten Sie sich über WhatsApp mit uns in Verbindung setzen, um Details zu besprechen?`,
         bookingConflict: "Es tut mir leid, diese Zeit ist bereits reserviert. Bitte wählen Sie eine andere Zeit.",
         bookingSuccess: (date: string, time: string) => `Fantastisch! Ich habe Ihre Serviceanfrage für den ${date} um ${time} geplant. Möchten Sie bestätigen und sich über WhatsApp mit unserem Team verbinden?`,
         askExperience: "Perfekt! Sind Sie Anfänger oder erfahrener Fahrer?",
@@ -166,10 +182,10 @@ const LANG_FLAGS: Record<Language, string> = {
 
 // --- Category mapping for DB queries ---
 const CATEGORY_MAP: Record<Language, Record<string, string>> = {
-    en: { Bikes: 'Bikes', Accessories: 'Accessories', Parts: 'Parts', 'Book Service': 'Booking' },
-    ar: { 'دراجات': 'Bikes', 'ملحقات': 'Accessories', 'قطع غيار': 'Parts', 'حجز صيانة': 'Booking' },
-    ja: { 'バイク': 'Bikes', 'アクセサリー': 'Accessories', 'パーツ': 'Parts', 'サービス予約': 'Booking' },
-    de: { 'Motorräder': 'Bikes', 'Zubehör': 'Accessories', 'Teile': 'Parts', 'Service Buchen': 'Booking' },
+    en: { Bikes: 'Bikes', Accessories: 'Accessories', Parts: 'Parts', 'Book Service': 'Booking', 'Request Vehicle': 'Request Vehicle' },
+    ar: { 'دراجات': 'Bikes', 'ملحقات': 'Accessories', 'قطع غيار': 'Parts', 'حجز صيانة': 'Booking', 'اطلب مركبة': 'Request Vehicle' },
+    ja: { 'バイク': 'Bikes', 'アクセサリー': 'Accessories', 'パーツ': 'Parts', 'サービス予約': 'Booking', '車両をリクエスト': 'Request Vehicle' },
+    de: { 'Motorräder': 'Bikes', 'Zubehör': 'Accessories', 'Teile': 'Parts', 'Service Buchen': 'Booking', 'Fahrzeug Anfragen': 'Request Vehicle' },
 };
 
 export const AIChatbot: React.FC = () => {
@@ -351,14 +367,16 @@ export const AIChatbot: React.FC = () => {
                 const catKey = CATEGORY_MAP[language][text] || text;
                 if (catKey === 'Booking') {
                     setStep(51); // Name for booking
+                } else if (catKey === 'Request Vehicle') {
+                    setStep(81); // Name for requesting
                 } else {
                     setStep(1); // Standard flow
                 }
-            } else if (step === 1 || step === 51) {
+            } else if (step === 1 || step === 51 || step === 81) {
                 currentLead.name = text;
                 nextMsg = { id: Date.now().toString(), role: 'bot', text: (t('askPhone', text) as string), requiresInput: true };
-                setStep(step === 51 ? 52 : 2);
-            } else if (step === 2 || step === 52) {
+                setStep(step === 81 ? 82 : (step === 51 ? 52 : 2));
+            } else if (step === 2 || step === 52 || step === 82) {
                 currentLead.phone = text;
                 // Create lead now that we have both name and phone
                 const catKey = CATEGORY_MAP[language][currentPrefs.category] || currentPrefs.category;
@@ -376,6 +394,19 @@ export const AIChatbot: React.FC = () => {
 
                     nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askEmail') as string, requiresInput: true };
                     setStep(3);
+                } else if (step === 82) {
+                    leadService.submitLead({
+                        full_name: currentLead.name,
+                        email: null,
+                        phone: text,
+                        product_id: null,
+                        product_name: 'Requested: Specific Vehicle',
+                        product_type: 'vehicle',
+                        notes: `Chat started. Interested in Requesting a Vehicle`,
+                    }).then(id => setCurrentLeadId(id)).catch(console.error);
+
+                    nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askReqBrand') as string, requiresInput: true };
+                    setStep(83);
                 } else {
                     // For booking, skip email for brevity or ask email then service. Let's ask service directly to avoid long forms
                     nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askService') as string, requiresInput: true };
@@ -447,6 +478,29 @@ export const AIChatbot: React.FC = () => {
                     }
                 });
                 return;
+            } else if (step === 83) {
+                currentPrefs.brand = text;
+                nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askReqModel') as string, requiresInput: true };
+                setStep(84);
+            } else if (step === 84) {
+                currentPrefs.partType = text; // using partType for model in state temporarily
+                nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askReqYear') as string, requiresInput: true };
+                setStep(85);
+            } else if (step === 85) {
+                const yearNotes = text;
+                const brand = currentPrefs.brand;
+                const model = currentPrefs.partType;
+
+                if (currentLeadId) {
+                    leadService.updateLead(currentLeadId, {
+                        product_name: `Requested: ${brand} ${model}`,
+                        notes: `Specific Vehicle Request. Brand: ${brand}. Model: ${model}. Notes: ${yearNotes}`
+                    }).catch(err => console.error('Lead update failed:', err));
+                }
+
+                setRecommendedItem({ name: `${brand} ${model}`, tag: yearNotes });
+                nextMsg = { id: Date.now().toString(), role: 'bot', text: t('reqSuccess', brand, model) as string };
+                setStep(100);
             } else if (step === 3) {
                 currentLead.email = text;
                 // Update lead with email
@@ -550,6 +604,8 @@ export const AIChatbot: React.FC = () => {
 
         if (catKey === 'Booking') {
             message += `Interested in: ${itemName} (${preferences.accessoryType})\n`;
+        } else if (catKey === 'Request Vehicle') {
+            message += `Interested in Requesting: ${itemName}. Notes: ${recommendedItem?.tag || ''}\n`;
         } else {
             message += `Interested in: ${itemName} (${catKey})\n`;
         }

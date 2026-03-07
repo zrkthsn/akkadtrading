@@ -93,26 +93,8 @@ const HomePage: React.FC = () => {
         ]);
 
         if (isMounted) {
-          // Fallback if no featured vehicles
-          let finalVehicles = vehiclesData;
-          if (finalVehicles.length === 0) {
-            const allVehicles = await automotiveService.getAll();
-            finalVehicles = allVehicles.slice(0, 3);
-          } else {
-            finalVehicles = finalVehicles.slice(0, 3);
-          }
-          setFeaturedVehicles(finalVehicles);
-
-          // Fallback if no featured accessories
-          let finalAccessories = accessoriesData;
-          if (finalAccessories.length === 0) {
-            const allAccessories = await accessoryService.getAll();
-            finalAccessories = allAccessories.slice(0, 6);
-          } else {
-            finalAccessories = finalAccessories.slice(0, 6);
-          }
-          setFeaturedAccessories(finalAccessories);
-
+          setFeaturedVehicles(vehiclesData.slice(0, 3));
+          setFeaturedAccessories(accessoriesData.slice(0, 6));
           setNews(newsData.slice(0, 3));
           setHasError(false);
           setLoading(false);

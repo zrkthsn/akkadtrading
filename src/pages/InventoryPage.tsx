@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { automotiveService, type AutomotiveItem } from '../lib/supabase';
 import InventorySidebar from '../components/InventorySidebar';
 import { useLanguage } from '../contexts/LanguageContext';
+import RequestVehicleModal from '../components/RequestVehicleModal';
 
 const InventoryPage: React.FC = () => {
   const { t } = useLanguage();
@@ -16,6 +17,7 @@ const InventoryPage: React.FC = () => {
   const [styles, setStyles] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
 
   const resultsRef = React.useRef<HTMLElement>(null);
 
@@ -336,9 +338,15 @@ const InventoryPage: React.FC = () => {
                 Our experts can help you find the perfect automotive or import your dream vehicle
               </p>
               <div className="flex flex-col sm:flex-row gap-6 justify-center">
+                <button
+                  onClick={() => setIsRequestModalOpen(true)}
+                  className="btn-primary shadow-lg"
+                >
+                  Request a Vehicle
+                </button>
                 <Link
                   to="/contact"
-                  className="btn-primary shadow-lg"
+                  className="bg-white text-gray-900 border-2 border-gray-900 hover:bg-gray-900 hover:text-white px-8 py-4 font-bold uppercase tracking-widest text-sm transition-all duration-300 rounded-sm"
                 >
                   Contact Our Experts
                 </Link>
@@ -358,6 +366,10 @@ const InventoryPage: React.FC = () => {
           </section>
         </div>
       </div>
+      <RequestVehicleModal
+        isOpen={isRequestModalOpen}
+        onClose={() => setIsRequestModalOpen(false)}
+      />
     </div>
   );
 };

@@ -35,9 +35,9 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
     en: {
         welcome: "Hello! Welcome to Mantash Automotive. How can I help you today?",
         categories: ['Bikes', 'Accessories', 'Parts', 'Oils & Lubricants', 'Book Service', 'Request Vehicle'],
-        askName: "Nice choice! To get started, what is your name?",
-        askNameBooking: "Great, let's get your service booked! To get started, what is your name?",
-        askNameRequest: "Awesome, let's help you request a vehicle! To get started, what is your name?",
+        askName: "I'd love to help you with that! To get started, what is your name?",
+        askNameBooking: "I can help you get your service booked! To get started, what is your name?",
+        askNameRequest: "I'd love to help you request a vehicle! To get started, what is your name?",
         askPhone: (name: string) => `Nice to meet you, ${name}! Could we get your phone number?`,
         askEmail: "Thanks! And your email address?",
         askService: "Great! Please describe the service you need.",
@@ -70,13 +70,14 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
         scanComplete: (name: string, tag: string) =>
             `SEARCH COMPLETE: I found the perfect match in our live inventory!\n\nI recommend the **${name}**. It's ${tag} and matches your profile perfectly. Would you like to connect with our team on WhatsApp to see it?`,
         checkingAvailability: "Checking Appointment Availability",
+        askBikeModel: "And for which bike do you need this? (Brand and Model, or 'None' if not applicable)",
     },
     ar: {
         welcome: "مرحباً! أهلاً بك في منتش أوتوموتيف. كيف يمكنني مساعدتك اليوم؟",
         categories: ['دراجات', 'ملحقات', 'قطع غيار', 'زيوت وتشحيم', 'حجز صيانة', 'اطلب مركبة'],
-        askName: "اختيار رائع! للبدء، ما اسمك؟",
-        askNameBooking: "رائع، دعنا نقوم بحجز خدمتك! للبدء، ما اسمك؟",
-        askNameRequest: "رائع، دعنا نساعدك في طلب مركبة! للبدء، ما اسمك؟",
+        askName: "يسعدني مساعدتك في ذلك! للبدء، ما هو اسمك؟",
+        askNameBooking: "يمكنني مساعدتك في حجز صيانتك! للبدء، ما هو اسمك؟",
+        askNameRequest: "يسعدني مساعدتك في طلب مركبة! للبدء، ما اسمك؟",
         askPhone: (name: string) => `تشرفنا بمعرفتك يا ${name}! هل يمكنك إعطاؤنا رقم هاتفك؟`,
         askEmail: "شكراً! وما هو بريدك الإلكتروني؟",
         askService: "ممتاز! يرجى وصف الخدمة التي تحتاجها.",
@@ -109,13 +110,14 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
         scanComplete: (name: string, tag: string) =>
             `اكتمل البحث: وجدت التطابق المثالي في مخزوننا الفوري!\n\nأوصي بـ **${name}**. إنه ${tag} ويتطابق مع ملفك تماماً. هل تود التواصل مع فريقنا عبر واتساب لرؤيته؟`,
         checkingAvailability: "التحقق من توفر المواعيد",
+        askBikeModel: "ولأي دراجة تحتاج هذا؟ (العلامة التجارية والموديل، أو 'لا يوجد' إذا لم يكن ذلك قابلاً للتطبيق)",
     },
     ja: {
         welcome: "こんにちは！Mantash Automotiveへようこそ。本日はどのようにお手伝いできますか？",
         categories: ['バイク', 'アクセサリー', 'パーツ', 'オイル＆潤滑油', 'サービス予約', '車両をリクエスト'],
-        askName: "素晴らしい選択です！まず、お名前を教えてください。",
-        askNameBooking: "素晴らしい、サービスの予約をしましょう！まず、お名前を教えてください。",
-        askNameRequest: "素晴らしい、車両のリクエストをお手伝いいたします！まず、お名前を教えてください。",
+        askName: "喜んでお手伝いいたします！まず、お名前を教えてください。",
+        askNameBooking: "サービスの予約をお手伝いいたします！まず、お名前を教えてください。",
+        askNameRequest: "車両のリクエストをお手伝いいたします！まず、お名前を教えてください。",
         askPhone: (name: string) => `${name}様、はじめまして！お電話番号を教えていただけますか？`,
         askEmail: "ありがとうございます！メールアドレスは？",
         askService: "素晴らしい！必要なサービスの内容を教えてください。",
@@ -148,13 +150,14 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
         scanComplete: (name: string, tag: string) =>
             `検索完了：当社のリアルタイム在庫で最適な一致を見つけました！\n\n**${name}**をお勧めします。${tag}で、あなたのプロフィールに完璧に合います。WhatsAppでチームに連絡してご覧になりませんか？`,
         checkingAvailability: "予約状況を確認中",
+        askBikeModel: "どのバイク用に必要ですか？（ブランドとモデル、または該当しない場合は「なし」）",
     },
     de: {
         welcome: "Hallo! Willkommen bei Mantash Automotive. Wie kann ich Ihnen heute helfen?",
         categories: ['Motorräder', 'Zubehör', 'Teile', 'Öle & Schmierstoffe', 'Service Buchen', 'Fahrzeug Anfragen'],
-        askName: "Tolle Wahl! Zum Einstieg – wie heißen Sie?",
-        askNameBooking: "Großartig, lassen Sie uns Ihren Service buchen! Zum Einstieg – wie heißen Sie?",
-        askNameRequest: "Fantastisch, wir helfen Ihnen gerne bei der Fahrzeuganfrage! Zum Einstieg – wie heißen Sie?",
+        askName: "Ich helfe Ihnen gerne dabei! Zum Einstieg – wie heißen Sie?",
+        askNameBooking: "Ich helfe Ihnen gerne bei der Servicebuchung! Zum Einstieg – wie heißen Sie?",
+        askNameRequest: "Ich helfe Ihnen gerne bei der Fahrzeuganfrage! Zum Einstieg – wie heißen Sie?",
         askPhone: (name: string) => `Freut mich, ${name}! Dürfen wir Ihre Telefonnummer?`,
         askEmail: "Danke! Und Ihre E-Mail-Adresse?",
         askService: "Großartig! Bitte beschreiben Sie den Service, den Sie benötigen.",
@@ -187,6 +190,7 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
         scanComplete: (name: string, tag: string) =>
             `SUCHE ABGESCHLOSSEN: Ich habe die perfekte Übereinstimmung in unserem Live-Inventar gefunden!\n\nIch empfehle den **${name}**. Er ist ${tag} und passt perfekt zu Ihrem Profil. Möchten Sie unser Team über WhatsApp kontaktieren?`,
         checkingAvailability: "Verfügbarkeit von Terminen prüfen",
+        askBikeModel: "Und für welches Motorrad benötigen Sie das? (Marke und Modell, oder 'Keines', falls nicht zutreffend)",
     },
 };
 
@@ -359,7 +363,7 @@ export const AIChatbot: React.FC = () => {
         setMessages(prev => [...prev, userMsg]);
         setInputText('');
 
-        const scanSteps = [5, 10, 20, 30, 55, 85];
+        const scanSteps = [5, 11, 21, 31, 55, 85];
         const isScanStep = scanSteps.includes(step) || (step === 4 && (CATEGORY_MAP[language][preferences.category] || preferences.category) === 'Bikes');
         const delay = isScanStep ? 0 : 800;
 
@@ -561,12 +565,24 @@ export const AIChatbot: React.FC = () => {
                 setStep(99);
             } else if (step === 10) {
                 currentPrefs.accessoryType = text;
+                nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askBikeModel') as string, requiresInput: true };
+                setStep(11);
+            } else if (step === 11) {
+                currentPrefs.brand = text;
                 setStep(99);
             } else if (step === 20) {
                 currentPrefs.partType = text;
+                nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askBikeModel') as string, requiresInput: true };
+                setStep(21);
+            } else if (step === 21) {
+                currentPrefs.brand = text;
                 setStep(99);
             } else if (step === 30) {
                 currentPrefs.oilType = text;
+                nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askBikeModel') as string, requiresInput: true };
+                setStep(31);
+            } else if (step === 31) {
+                currentPrefs.brand = text;
                 setStep(99);
             }
 

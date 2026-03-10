@@ -36,6 +36,8 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
         welcome: "Hello! Welcome to Mantash Automotive. How can I help you today?",
         categories: ['Bikes', 'Accessories', 'Parts', 'Oils & Lubricants', 'Book Service', 'Request Vehicle'],
         askName: "Nice choice! To get started, what is your name?",
+        askNameBooking: "Great, let's get your service booked! To get started, what is your name?",
+        askNameRequest: "Awesome, let's help you request a vehicle! To get started, what is your name?",
         askPhone: (name: string) => `Nice to meet you, ${name}! Could we get your phone number?`,
         askEmail: "Thanks! And your email address?",
         askService: "Great! Please describe the service you need.",
@@ -73,6 +75,8 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
         welcome: "مرحباً! أهلاً بك في منتش أوتوموتيف. كيف يمكنني مساعدتك اليوم؟",
         categories: ['دراجات', 'ملحقات', 'قطع غيار', 'زيوت وتشحيم', 'حجز صيانة', 'اطلب مركبة'],
         askName: "اختيار رائع! للبدء، ما اسمك؟",
+        askNameBooking: "رائع، دعنا نقوم بحجز خدمتك! للبدء، ما اسمك؟",
+        askNameRequest: "رائع، دعنا نساعدك في طلب مركبة! للبدء، ما اسمك؟",
         askPhone: (name: string) => `تشرفنا بمعرفتك يا ${name}! هل يمكنك إعطاؤنا رقم هاتفك؟`,
         askEmail: "شكراً! وما هو بريدك الإلكتروني؟",
         askService: "ممتاز! يرجى وصف الخدمة التي تحتاجها.",
@@ -110,6 +114,8 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
         welcome: "こんにちは！Mantash Automotiveへようこそ。本日はどのようにお手伝いできますか？",
         categories: ['バイク', 'アクセサリー', 'パーツ', 'オイル＆潤滑油', 'サービス予約', '車両をリクエスト'],
         askName: "素晴らしい選択です！まず、お名前を教えてください。",
+        askNameBooking: "素晴らしい、サービスの予約をしましょう！まず、お名前を教えてください。",
+        askNameRequest: "素晴らしい、車両のリクエストをお手伝いいたします！まず、お名前を教えてください。",
         askPhone: (name: string) => `${name}様、はじめまして！お電話番号を教えていただけますか？`,
         askEmail: "ありがとうございます！メールアドレスは？",
         askService: "素晴らしい！必要なサービスの内容を教えてください。",
@@ -147,6 +153,8 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
         welcome: "Hallo! Willkommen bei Mantash Automotive. Wie kann ich Ihnen heute helfen?",
         categories: ['Motorräder', 'Zubehör', 'Teile', 'Öle & Schmierstoffe', 'Service Buchen', 'Fahrzeug Anfragen'],
         askName: "Tolle Wahl! Zum Einstieg – wie heißen Sie?",
+        askNameBooking: "Großartig, lassen Sie uns Ihren Service buchen! Zum Einstieg – wie heißen Sie?",
+        askNameRequest: "Fantastisch, wir helfen Ihnen gerne bei der Fahrzeuganfrage! Zum Einstieg – wie heißen Sie?",
         askPhone: (name: string) => `Freut mich, ${name}! Dürfen wir Ihre Telefonnummer?`,
         askEmail: "Danke! Und Ihre E-Mail-Adresse?",
         askService: "Großartig! Bitte beschreiben Sie den Service, den Sie benötigen.",
@@ -379,16 +387,20 @@ export const AIChatbot: React.FC = () => {
 
             if (step === 0) {
                 currentPrefs.category = text;
-                nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askName') as string, requiresInput: true };
-
                 const catKey = CATEGORY_MAP[language][text] || text;
+
+                let nextText = t('askName') as string;
                 if (catKey === 'Booking') {
+                    nextText = t('askNameBooking') as string;
                     setStep(51); // Name for booking
                 } else if (catKey === 'Request Vehicle') {
+                    nextText = t('askNameRequest') as string;
                     setStep(81); // Name for requesting
                 } else {
                     setStep(1); // Standard flow
                 }
+
+                nextMsg = { id: Date.now().toString(), role: 'bot', text: nextText, requiresInput: true };
             } else if (step === 1 || step === 51 || step === 81) {
                 currentLead.name = text;
                 nextMsg = { id: Date.now().toString(), role: 'bot', text: (t('askPhone', text) as string), requiresInput: true };

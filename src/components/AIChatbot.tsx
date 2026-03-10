@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { X, Bot, User, RefreshCw, Send } from 'lucide-react';
-import { automotiveService, accessoryService, partService, leadService, appointmentService } from '../lib/supabase';
+import { automotiveService, accessoryService, partService, leadService, appointmentService, oilService } from '../lib/supabase';
 import toast from 'react-hot-toast';
 
 // --- Types ---
@@ -26,6 +26,7 @@ interface Preferences {
     brand: string;
     accessoryType: string;
     partType: string;
+    oilType: string;
 }
 
 // --- Translations ---
@@ -33,7 +34,7 @@ type TranslationValue = string | string[] | ((...args: string[]) => string);
 const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
     en: {
         welcome: "Hello! Welcome to Mantash Automotive. How can I help you today?",
-        categories: ['Bikes', 'Accessories', 'Parts', 'Book Service', 'Request Vehicle'],
+        categories: ['Bikes', 'Accessories', 'Parts', 'Oils & Lubricants', 'Book Service', 'Request Vehicle'],
         askName: "Nice choice! To get started, what is your name?",
         askPhone: (name: string) => `Nice to meet you, ${name}! Could we get your phone number?`,
         askEmail: "Thanks! And your email address?",
@@ -54,6 +55,8 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
         gearOptions: ['Helmets', 'Jackets', 'Gloves'],
         askParts: "Perfect! What kind of parts?",
         partsOptions: ['Exhaust', 'Brakes', 'Tires'],
+        askOil: "Excellent! What type of oil or lubricant are you looking for?",
+        oilOptions: ['Engine Oil', 'Chain Lube', 'Brake Fluid', 'Coolant', 'Other'],
         scanning: "Scanning Real-Time Inventory",
         notFound: (brand?: string) => brand && brand !== 'No Preference'
             ? `I'm sorry, we don't have any ${brand} bikes in our live inventory at the moment. However, our team can help you source one or suggest similar alternatives! Would you like to connect with them on WhatsApp?`
@@ -67,8 +70,8 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
         checkingAvailability: "Checking Appointment Availability",
     },
     ar: {
-        welcome: "مرحباً! أهلاً بك في منتش للسيارات. كيف يمكنني مساعدتك اليوم؟",
-        categories: ['دراجات', 'ملحقات', 'قطع غيار', 'حجز صيانة', 'اطلب مركبة'],
+        welcome: "مرحباً! أهلاً بك في منتش أوتوموتيف. كيف يمكنني مساعدتك اليوم؟",
+        categories: ['دراجات', 'ملحقات', 'قطع غيار', 'زيوت وتشحيم', 'حجز صيانة', 'اطلب مركبة'],
         askName: "اختيار رائع! للبدء، ما اسمك؟",
         askPhone: (name: string) => `تشرفنا بمعرفتك يا ${name}! هل يمكنك إعطاؤنا رقم هاتفك؟`,
         askEmail: "شكراً! وما هو بريدك الإلكتروني؟",
@@ -89,6 +92,8 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
         gearOptions: ['خوذات', 'جاكيتات', 'قفازات'],
         askParts: "ممتاز! ما نوع القطع التي تحتاجها؟",
         partsOptions: ['عادم', 'فرامل', 'إطارات'],
+        askOil: "ممتاز! ما نوع الزيت أو التشحيم الذي تبحث عنه؟",
+        oilOptions: ['زيت محرك', 'تشحيم جنزير', 'زيت فرامل', 'سائل تبريد', 'أخرى'],
         scanning: "فحص المخزون الفوري",
         notFound: (brand?: string) => brand && brand !== 'لا تفضيل'
             ? `عذراً، لا يوجد لدينا دراجات من نوع ${brand} في مخزوننا الحالي. ومع ذلك، يمكن لفريقنا مساعدتك في تأمين واحدة أو اقتراح بدائل مشابهة! هل تود التواصل معهم عبر واتساب؟`
@@ -103,7 +108,7 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
     },
     ja: {
         welcome: "こんにちは！Mantash Automotiveへようこそ。本日はどのようにお手伝いできますか？",
-        categories: ['バイク', 'アクセサリー', 'パーツ', 'サービス予約', '車両をリクエスト'],
+        categories: ['バイク', 'アクセサリー', 'パーツ', 'オイル＆潤滑油', 'サービス予約', '車両をリクエスト'],
         askName: "素晴らしい選択です！まず、お名前を教えてください。",
         askPhone: (name: string) => `${name}様、はじめまして！お電話番号を教えていただけますか？`,
         askEmail: "ありがとうございます！メールアドレスは？",
@@ -124,6 +129,8 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
         gearOptions: ['ヘルメット', 'ジャケット', 'グローブ'],
         askParts: "完璧です！どんなパーツをお探しですか？",
         partsOptions: ['エキゾースト', 'ブレーキ', 'タイヤ'],
+        askOil: "完璧です！どんなオイルや潤滑油をお探しですか？",
+        oilOptions: ['エンジンオイル', 'チェーンルブ', 'ブレーキフルード', 'クーラント', 'その他'],
         scanning: "リアルタイム在庫をスキャン中",
         notFound: (brand?: string) => brand && brand !== 'こだわらない'
             ? `申し訳ありません。現在、在庫に${brand}のバイクはございません。しかし、チームが調達をお手伝いしたり、同様の代替案を提案したりすることができます！WhatsAppでチームに連絡しますか？`
@@ -138,7 +145,7 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
     },
     de: {
         welcome: "Hallo! Willkommen bei Mantash Automotive. Wie kann ich Ihnen heute helfen?",
-        categories: ['Motorräder', 'Zubehör', 'Teile', 'Service Buchen', 'Fahrzeug Anfragen'],
+        categories: ['Motorräder', 'Zubehör', 'Teile', 'Öle & Schmierstoffe', 'Service Buchen', 'Fahrzeug Anfragen'],
         askName: "Tolle Wahl! Zum Einstieg – wie heißen Sie?",
         askPhone: (name: string) => `Freut mich, ${name}! Dürfen wir Ihre Telefonnummer?`,
         askEmail: "Danke! Und Ihre E-Mail-Adresse?",
@@ -159,6 +166,8 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
         gearOptions: ['Helme', 'Jacken', 'Handschuhe'],
         askParts: "Perfekt! Welche Art von Teilen?",
         partsOptions: ['Auspuff', 'Bremsen', 'Reifen'],
+        askOil: "Exzellent! Welche Art von Öl oder Schmiermittel suchen Sie?",
+        oilOptions: ['Motoröl', 'Kettenschmiermittel', 'Bremsflüssigkeit', 'Kühlmittel', 'Andere'],
         scanning: "Echtzeit-Lagerbestand wird gescannt",
         notFound: (brand?: string) => brand && brand !== 'Keine Präferenz'
             ? `Es tut mir leid, wir haben momentan keine ${brand}-Motorräder in unserem Live-Inventar. Unser Team kann Ihnen jedoch helfen, eines zu finden oder ähnliche Alternativen vorschlagen! Möchten Sie über WhatsApp Kontakt aufnehmen?`
@@ -182,10 +191,10 @@ const LANG_FLAGS: Record<Language, string> = {
 
 // --- Category mapping for DB queries ---
 const CATEGORY_MAP: Record<Language, Record<string, string>> = {
-    en: { Bikes: 'Bikes', Accessories: 'Accessories', Parts: 'Parts', 'Book Service': 'Booking', 'Request Vehicle': 'Request Vehicle' },
-    ar: { 'دراجات': 'Bikes', 'ملحقات': 'Accessories', 'قطع غيار': 'Parts', 'حجز صيانة': 'Booking', 'اطلب مركبة': 'Request Vehicle' },
-    ja: { 'バイク': 'Bikes', 'アクセサリー': 'Accessories', 'パーツ': 'Parts', 'サービス予約': 'Booking', '車両をリクエスト': 'Request Vehicle' },
-    de: { 'Motorräder': 'Bikes', 'Zubehör': 'Accessories', 'Teile': 'Parts', 'Service Buchen': 'Booking', 'Fahrzeug Anfragen': 'Request Vehicle' },
+    en: { Bikes: 'Bikes', Accessories: 'Accessories', Parts: 'Parts', 'Oils & Lubricants': 'Oils', 'Book Service': 'Booking', 'Request Vehicle': 'Request Vehicle' },
+    ar: { 'دراجات': 'Bikes', 'ملحقات': 'Accessories', 'قطع غيار': 'Parts', 'زيوت وتشحيم': 'Oils', 'حجز صيانة': 'Booking', 'اطلب مركبة': 'Request Vehicle' },
+    ja: { 'バイク': 'Bikes', 'アクセサリー': 'Accessories', 'パーツ': 'Parts', 'オイル＆潤滑油': 'Oils', 'サービス予約': 'Booking', '車両をリクエスト': 'Request Vehicle' },
+    de: { 'Motorräder': 'Bikes', 'Zubehör': 'Accessories', 'Teile': 'Parts', 'Öle & Schmierstoffe': 'Oils', 'Service Buchen': 'Booking', 'Fahrzeug Anfragen': 'Request Vehicle' },
 };
 
 export const AIChatbot: React.FC = () => {
@@ -198,7 +207,7 @@ export const AIChatbot: React.FC = () => {
     const [lead, setLead] = useState<LeadData>({ name: '', phone: '', email: '' });
     const [currentLeadId, setCurrentLeadId] = useState<string | null>(null);
     const [preferences, setPreferences] = useState<Preferences>({
-        category: '', experience: '', brand: '', accessoryType: '', partType: ''
+        category: '', experience: '', brand: '', accessoryType: '', partType: '', oilType: ''
     });
 
     const [step, setStep] = useState(0);
@@ -257,7 +266,7 @@ export const AIChatbot: React.FC = () => {
         setMessages([getInitialMessage(lang)]);
         setStep(0);
         setLead({ name: '', phone: '', email: '' });
-        setPreferences({ category: '', experience: '', brand: '', accessoryType: '', partType: '' });
+        setPreferences({ category: '', experience: '', brand: '', accessoryType: '', partType: '', oilType: '' });
         setRecommendedItem(null);
     };
 
@@ -300,6 +309,13 @@ export const AIChatbot: React.FC = () => {
                 if (item) {
                     recommended = { name: item.name, tag: item.stock_quantity > 0 ? 'In Stock' : 'Available Soon' };
                 }
+            } else if (catKey === 'Oils') {
+                const items = await oilService.getAll();
+                const available = items.filter(i => i.stock_quantity > 0);
+                const item = available[0] || items[0];
+                if (item) {
+                    recommended = { name: `${item.brand} ${item.name}`, tag: item.stock_quantity > 0 ? 'In Stock' : 'Available Soon' };
+                }
             } else {
                 const items = await partService.getAll();
                 const item = items[0];
@@ -313,7 +329,7 @@ export const AIChatbot: React.FC = () => {
                 try {
                     await leadService.updateLead(leadId, {
                         product_name: recommended.name,
-                        product_type: catKey === 'Bikes' ? 'vehicle' : catKey === 'Accessories' ? 'accessory' : 'part',
+                        product_type: catKey === 'Bikes' ? 'vehicle' : catKey === 'Accessories' ? 'accessory' : (catKey === 'Oils' ? 'oil' : 'part'),
                         notes: `Recommendations provided: ${recommended.name}. Preferences: ${JSON.stringify(prefs)}`,
                     });
                 } catch (error) {
@@ -335,7 +351,8 @@ export const AIChatbot: React.FC = () => {
         setMessages(prev => [...prev, userMsg]);
         setInputText('');
 
-        const isScanStep = step === 4 && (CATEGORY_MAP[language][preferences.category] || preferences.category) === 'Bikes' || step === 9 || step === 19 || step === 54 || step === 5 || step === 10 || step === 20 || step === 55;
+        const scanSteps = [5, 10, 20, 30, 55, 85];
+        const isScanStep = scanSteps.includes(step) || (step === 4 && (CATEGORY_MAP[language][preferences.category] || preferences.category) === 'Bikes');
         const delay = isScanStep ? 0 : 800;
 
         if (delay > 0) {
@@ -388,7 +405,7 @@ export const AIChatbot: React.FC = () => {
                         phone: text,
                         product_id: null,
                         product_name: null,
-                        product_type: catKey === 'Bikes' ? 'vehicle' : catKey === 'Accessories' ? 'accessory' : 'part',
+                        product_type: catKey === 'Bikes' ? 'vehicle' : catKey === 'Accessories' ? 'accessory' : (catKey === 'Oils' ? 'oil' : 'part'),
                         notes: `Chat started. Interested in ${catKey}`,
                     }).then(id => setCurrentLeadId(id)).catch(console.error);
 
@@ -518,6 +535,9 @@ export const AIChatbot: React.FC = () => {
                 } else if (catKey === 'Parts') {
                     nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askParts') as string, options: t('partsOptions') as string[] };
                     setStep(20);
+                } else if (catKey === 'Oils') {
+                    nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askOil') as string, options: t('oilOptions') as string[] };
+                    setStep(30);
                 }
             } else if (step === 4) {
                 currentPrefs.experience = text;
@@ -533,13 +553,16 @@ export const AIChatbot: React.FC = () => {
             } else if (step === 20) {
                 currentPrefs.partType = text;
                 setStep(99);
+            } else if (step === 30) {
+                currentPrefs.oilType = text;
+                setStep(99);
             }
 
             setLead(currentLead);
             setPreferences(currentPrefs);
 
             // If we hit the scan step
-            if (step === 5 || step === 10 || step === 20) {
+            if (scanSteps.includes(step) && step !== 85 && step !== 55) {
                 const finalPrefs = { ...currentPrefs };
                 const finalLeadId = currentLeadId;
 
@@ -561,7 +584,7 @@ export const AIChatbot: React.FC = () => {
                     } else {
                         const brandPref = finalPrefs.category === (TRANSLATIONS[language].categories as string[])[0]
                             ? finalPrefs.brand : (finalPrefs.category === (TRANSLATIONS[language].categories as string[])[1]
-                                ? finalPrefs.accessoryType : finalPrefs.partType);
+                                ? finalPrefs.accessoryType : (finalPrefs.category === (TRANSLATIONS[language].categories as string[])[3] ? finalPrefs.oilType : finalPrefs.partType));
 
                         resultMsg = {
                             id: Date.now().toString(),
@@ -593,7 +616,7 @@ export const AIChatbot: React.FC = () => {
         setStep(0);
         setLead({ name: '', phone: '', email: '' });
         setCurrentLeadId(null);
-        setPreferences({ category: '', experience: '', brand: '', accessoryType: '', partType: '' });
+        setPreferences({ category: '', experience: '', brand: '', accessoryType: '', partType: '', oilType: '' });
         setRecommendedItem(null);
     };
 

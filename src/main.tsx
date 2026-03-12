@@ -11,32 +11,32 @@ createRoot(document.getElementById('root')!).render(
 
 // Service Worker Registration
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js')
-      .then((registration) => {
-        console.log('SW registered: ', registration);
-
-        // Check for updates
-        registration.onupdatefound = () => {
-          const installingWorker = registration.installing;
-          if (installingWorker) {
-            installingWorker.onstatechange = () => {
-              if (installingWorker.state === 'installed') {
-                if (navigator.serviceWorker.controller) {
-                  // New content is available; please refresh.
+  if (import.meta.env.PROD) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js')
+        .then((registration) => {
+          console.log('SW registered: ', registration);
+          registration.onupdatefound = () => {
+            const installingWorker = registration.installing;
+            if (installingWorker) {
+              installingWorker.onstatechange = () => {
+                if (installingWorker.state === 'installed' && navigator.serviceWorker.controller) {
                   console.log('New content is available; please refresh.');
-                  // Optionally show a toast here in the future
-                } else {
-                  // Content is cached for offline use.
-                  console.log('Content is cached for offline use.');
                 }
-              }
-            };
-          }
-        };
-      })
-      .catch((registrationError) => {
-        console.log('SW registration failed: ', registrationError);
-      });
-  });
+              };
+            }
+          };
+        })
+        .catch((error) => console.log('SW registration failed: ', error));
+    });
+  } else {
+    // In development: Automatically unregister any existing service workers to prevent stale caching
+    navigator.serviceWorker.getRegistrations().then((registrations) => {
+      for (const registration of registrations) {
+        registration.unregister().then((success) => {
+          if (success) console.log('Successfully unregistered stale SW in dev mode');
+        });
+      }
+    });
+  }
 }

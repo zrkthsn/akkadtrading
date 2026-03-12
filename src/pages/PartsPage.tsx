@@ -47,8 +47,8 @@ const PartsPage: React.FC = () => {
 
   const filteredParts = useMemo(() => {
     return parts.filter(part => {
-      const matchesSearch = part.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        part.brand.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      const matchesSearch = (part.name || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+        (part.brand || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
         (part.compatibility || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
         (part.description || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
         (part.part_number && part.part_number.toLowerCase().includes(searchTerm.toLowerCase()));
@@ -169,7 +169,7 @@ const PartsPage: React.FC = () => {
                                 <span className="text-[10px] md:text-sm hidden md:inline">•</span>
                                 <span className="text-[10px] md:text-xs">{part.compatibility}</span>
                               </div>
-                              {part.price && (
+                              {typeof part.price === 'number' && (
                                 <div className="text-sm md:text-xl font-bold text-gray-900">
                                   ${part.price.toFixed(2)}
                                 </div>
@@ -209,7 +209,7 @@ const PartsPage: React.FC = () => {
                             <span className="text-[10px] font-bold uppercase tracking-widest text-brand-orange">{part.brand}</span>
                             <h3 className="text-sm md:text-base font-bold line-clamp-1 text-gray-900 mb-1">{part.name}</h3>
                             <p className="text-xs text-gray-500 mb-1">{part.compatibility}</p>
-                            {part.price && (
+                            {typeof part.price === 'number' && (
                               <p className="text-sm font-bold text-gray-900 mb-3">${part.price.toFixed(2)}</p>
                             )}
                             <Link

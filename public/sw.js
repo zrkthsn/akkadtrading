@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mantash-v3'; // Incremented to bust v2 cache
+const CACHE_NAME = 'mantash-v4'; // Incremented to bust v3 cache
 const ASSETS = [
     '/',
     '/index.html',

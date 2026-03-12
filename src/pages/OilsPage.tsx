@@ -47,8 +47,8 @@ const OilsPage: React.FC = () => {
 
     const filteredOils = useMemo(() => {
         return oils.filter(oil => {
-            const matchesSearch = oil.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                oil.brand.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            const matchesSearch = (oil.name || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+                (oil.brand || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
                 (oil.category || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
                 (oil.description || '').toLowerCase().includes(searchTerm.toLowerCase());
 
@@ -207,7 +207,7 @@ const OilsPage: React.FC = () => {
                                                         <span className="text-[10px] font-bold uppercase tracking-widest text-brand-orange">{oil.brand}</span>
                                                         <h3 className="text-sm md:text-base font-bold line-clamp-1 text-gray-900 mb-1">{oil.name}</h3>
                                                         <p className="text-xs text-gray-500 mb-1">{oil.category}</p>
-                                                        {oil.price && (
+                                                        {typeof oil.price === 'number' && (
                                                             <p className="text-sm font-bold text-gray-900 mb-3">${oil.price.toFixed(2)}</p>
                                                         )}
                                                         <Link

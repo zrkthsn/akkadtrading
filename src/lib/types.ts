@@ -21,6 +21,7 @@ export interface AutomotiveItem {
     buyer_phone: string | null;
     transmission: string | null;
     color: string | null;
+    style: string | null;
     created_at: string;
     updated_at: string;
 }

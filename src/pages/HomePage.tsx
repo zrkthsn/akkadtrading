@@ -335,6 +335,12 @@ const HomePage: React.FC = () => {
                         <span className="font-bold text-lg">{vehicle.brand}</span>
                         <span>•</span>
                         <span className="font-semibold">{vehicle.year}</span>
+                        {vehicle.price > 0 && (
+                          <>
+                            <span>•</span>
+                            <span className="font-semibold text-xl text-gray-900">${vehicle.price.toLocaleString()}</span>
+                          </>
+                        )}
                       </div>
                       <p className="text-gray-600 group-hover:text-gray-600 text-base leading-relaxed line-clamp-2 font-medium">
                         {vehicle.description}

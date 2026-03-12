@@ -16,6 +16,7 @@ const AccessoriesPage: React.FC = () => {
   const [brands, setBrands] = useState<string[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
 
@@ -24,16 +25,18 @@ const AccessoriesPage: React.FC = () => {
   React.useEffect(() => {
     const loadData = async () => {
       setLoading(true);
+      setLoadError(null);
       try {
         const accessoriesData = await accessoryService.getAll();
         const brandsData = await accessoryService.getBrands();
         const categoriesData = await accessoryService.getCategories();
 
-        setAccessories(accessoriesData);
+        setAccessories(accessoriesData || []);
         setBrands(['all', ...brandsData]);
         setCategories(['all', ...categoriesData]);
       } catch (error) {
         console.error('Error loading accessories:', error);
+        setLoadError('Failed to load accessories. Please refresh the page.');
         setAccessories([]);
         setBrands(['all']);
         setCategories(['all']);
@@ -46,23 +49,47 @@ const AccessoriesPage: React.FC = () => {
   }, []);
 
   const filteredAccessories = useMemo(() => {
-    return accessories.filter(accessory => {
-      const matchesSearch = accessory.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        accessory.brand.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        (accessory.category || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
-        (accessory.description || '').toLowerCase().includes(searchTerm.toLowerCase());
+    try {
+      return accessories.filter(accessory => {
+        const matchesSearch = (accessory.name || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+          (accessory.brand || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+          (accessory.category || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+          (accessory.description || '').toLowerCase().includes(searchTerm.toLowerCase());
 
-      const matchesBrand = selectedBrand === 'all' || accessory.brand === selectedBrand;
-      const matchesCategory = selectedCategory === 'all' || (accessory.category || '') === selectedCategory;
+        const matchesBrand = selectedBrand === 'all' || accessory.brand === selectedBrand;
+        const matchesCategory = selectedCategory === 'all' || (accessory.category || '') === selectedCategory;
 
-      return matchesSearch && matchesBrand && matchesCategory;
-    }).sort((a, b) => {
-      if (a.is_featured && !b.is_featured) return -1;
-      if (!a.is_featured && b.is_featured) return 1;
-      return 0;
-    });
+        return matchesSearch && matchesBrand && matchesCategory;
+      }).sort((a, b) => {
+        const aFeat = a.is_featured ? 1 : 0;
+        const bFeat = b.is_featured ? 1 : 0;
+        return bFeat - aFeat;
+      });
+    } catch (e) {
+      console.error('Error filtering accessories:', e);
+      return accessories;
+    }
   }, [searchTerm, selectedBrand, selectedCategory, accessories]);
 
+
+  if (loadError) {
+    return (
+      <div className="bg-white text-gray-900 min-h-screen pt-20 flex items-center justify-center">
+        <div className="max-w-md mx-auto text-center px-6 py-20">
+          <div className="border border-red-200 bg-red-50 rounded-sm p-10 shadow-sm">
+            <h2 className="text-2xl font-bold text-red-700 mb-4">Unable to Load Accessories</h2>
+            <p className="text-gray-600 mb-6">{loadError}</p>
+            <button
+              onClick={() => window.location.reload()}
+              className="btn-primary"
+            >
+              Reload Page
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-white text-gray-900 min-h-screen pt-20 flex flex-col">
@@ -172,6 +199,11 @@ const AccessoriesPage: React.FC = () => {
                                 <span className="text-[10px] md:text-sm hidden md:inline">•</span>
                                 <span className="text-[10px] md:text-xs">{accessory.category || ''}</span>
                               </div>
+                              {typeof accessory.price === 'number' && (
+                                <div className="text-sm md:text-xl font-bold text-gray-900 mt-2">
+                                  ${accessory.price.toFixed(2)}
+                                </div>
+                              )}
                             </div>
                             <Link
                               to={`/accessory/${accessory.id}`}
@@ -201,7 +233,10 @@ const AccessoriesPage: React.FC = () => {
                           <div className="flex flex-col py-3 pr-4 flex-1 min-w-0 justify-center">
                             <span className="text-[10px] font-bold uppercase tracking-widest text-brand-orange">{accessory.brand}</span>
                             <h3 className="text-sm md:text-base font-bold line-clamp-1 text-gray-900 mb-1">{accessory.name}</h3>
-                            <p className="text-xs text-gray-500 mb-3">{accessory.category}</p>
+                            <p className="text-xs text-gray-500 mb-1">{accessory.category}</p>
+                            {typeof accessory.price === 'number' && (
+                              <p className="text-sm font-bold text-gray-900 mb-3">${accessory.price.toFixed(2)}</p>
+                            )}
                             <Link
                               to={`/accessory/${accessory.id}`}
                               className="btn-primary w-full md:w-auto md:self-start py-2 px-4 text-center block text-xs font-black uppercase tracking-widest transition-all duration-300 rounded-sm"

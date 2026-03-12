@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { X, Bot, User, RefreshCw, Send } from 'lucide-react';
-import { automotiveService, accessoryService, partService, leadService, appointmentService, oilService } from '../lib/supabase';
+import { getChatResponse } from '../lib/openai';
 import toast from 'react-hot-toast';
 
 // --- Types ---
@@ -12,21 +12,6 @@ interface Message {
     text: string;
     options?: string[];
     requiresInput?: boolean;
-}
-
-interface LeadData {
-    name: string;
-    phone: string;
-    email: string;
-}
-
-interface Preferences {
-    category: string;
-    experience: string;
-    brand: string;
-    accessoryType: string;
-    partType: string;
-    oilType: string;
 }
 
 // --- Translations ---
@@ -199,32 +184,14 @@ const LANG_FLAGS: Record<Language, string> = {
     ar: '🇸🇦',
     ja: '🇯🇵',
     de: '🇩🇪',
-};
-
-// --- Category mapping for DB queries ---
-const CATEGORY_MAP: Record<Language, Record<string, string>> = {
-    en: { Bikes: 'Bikes', Accessories: 'Accessories', Parts: 'Parts', 'Oils & Lubricants': 'Oils', 'Book Service': 'Booking', 'Request Vehicle': 'Request Vehicle' },
-    ar: { 'دراجات': 'Bikes', 'ملحقات': 'Accessories', 'قطع غيار': 'Parts', 'زيوت وتشحيم': 'Oils', 'حجز صيانة': 'Booking', 'اطلب مركبة': 'Request Vehicle' },
-    ja: { 'バイク': 'Bikes', 'アクセサリー': 'Accessories', 'パーツ': 'Parts', 'オイル＆潤滑油': 'Oils', 'サービス予約': 'Booking', '車両をリクエスト': 'Request Vehicle' },
-    de: { 'Motorräder': 'Bikes', 'Zubehör': 'Accessories', 'Teile': 'Parts', 'Öle & Schmierstoffe': 'Oils', 'Service Buchen': 'Booking', 'Fahrzeug Anfragen': 'Request Vehicle' },
-};
-
-export const AIChatbot: React.FC = () => {
+}; export const AIChatbot: React.FC = () => {
     const [language, setLanguage] = useState<Language>('en');
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState<Message[]>([]);
     const [isTyping, setIsTyping] = useState(false);
-    const [isScanning, setIsScanning] = useState(false);
-
-    const [lead, setLead] = useState<LeadData>({ name: '', phone: '', email: '' });
-    const [currentLeadId, setCurrentLeadId] = useState<string | null>(null);
-    const [preferences, setPreferences] = useState<Preferences>({
-        category: '', experience: '', brand: '', accessoryType: '', partType: '', oilType: ''
-    });
 
     const [step, setStep] = useState(0);
     const [inputText, setInputText] = useState('');
-    const [recommendedItem, setRecommendedItem] = useState<{ name: string; tag: string } | null>(null);
     const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const langMenuRef = useRef<HTMLDivElement>(null);
@@ -258,7 +225,7 @@ export const AIChatbot: React.FC = () => {
 
     useEffect(() => {
         scrollToBottom();
-    }, [messages, isTyping, isScanning]);
+    }, [messages, isTyping]);
 
     // Close language menu on click away
     useEffect(() => {
@@ -277,361 +244,52 @@ export const AIChatbot: React.FC = () => {
         // Reset conversation in new language
         setMessages([getInitialMessage(lang)]);
         setStep(0);
-        setLead({ name: '', phone: '', email: '' });
-        setPreferences({ category: '', experience: '', brand: '', accessoryType: '', partType: '', oilType: '' });
-        setRecommendedItem(null);
     };
 
 
-    const fetchRecommendation = async (prefs: Preferences, leadId: string | null): Promise<{ name: string; tag: string } | null> => {
-        const catKey = CATEGORY_MAP[language][prefs.category] || prefs.category;
-        let recommended: { name: string; tag: string } | null = null;
-
-        try {
-            if (catKey === 'Bikes') {
-                const items = await automotiveService.getAll();
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                const isAvailable = (item: any) => {
-                    const status = (item.availability || '').toLowerCase();
-                    return status.includes('in stock') || status.includes('available') || status.includes('ready');
-                };
-
-                const available = items.filter(isAvailable);
-                const hasBrandPref = prefs.brand && prefs.brand !== (TRANSLATIONS[language].brandOptions as string[]).slice(-1)[0];
-
-                let item = null;
-                if (hasBrandPref) {
-                    const brandLower = prefs.brand.toLowerCase();
-                    const brandMatch = available.filter(i =>
-                        i.brand.toLowerCase().includes(brandLower) ||
-                        brandLower.includes(i.brand.toLowerCase())
-                    );
-                    if (brandMatch.length > 0) item = brandMatch[0];
-                }
-
-                if (!item) item = available[0] || items[0];
-
-                if (item) {
-                    recommended = { name: `${item.brand} ${item.model}`, tag: item.availability || 'In Stock' };
-                }
-            } else if (catKey === 'Accessories') {
-                const items = await accessoryService.getAll();
-                const available = items.filter(i => i.stock_quantity > 0);
-                const item = available[0] || items[0];
-                if (item) {
-                    recommended = { name: item.name, tag: item.stock_quantity > 0 ? 'In Stock' : 'Available Soon' };
-                }
-            } else if (catKey === 'Oils') {
-                const items = await oilService.getAll();
-                const available = items.filter(i => i.stock_quantity > 0);
-                const item = available[0] || items[0];
-                if (item) {
-                    recommended = { name: `${item.brand} ${item.name}`, tag: item.stock_quantity > 0 ? 'In Stock' : 'Available Soon' };
-                }
-            } else {
-                const items = await partService.getAll();
-                const item = items[0];
-                if (item) {
-                    recommended = { name: item.name, tag: 'In Stock' };
-                }
-            }
-
-            // Update lead with final result
-            if (leadId && recommended) {
-                try {
-                    await leadService.updateLead(leadId, {
-                        product_name: recommended.name,
-                        product_type: catKey === 'Bikes' ? 'vehicle' : catKey === 'Accessories' ? 'accessory' : (catKey === 'Oils' ? 'oil' : 'part'),
-                        notes: `Recommendations provided: ${recommended.name}. Preferences: ${JSON.stringify(prefs)}`,
-                    });
-                } catch (error) {
-                    console.error('Failed to update lead with result:', error);
-                }
-            }
-
-            return recommended;
-        } catch (error) {
-            console.error('Recommendation fetch failed:', error);
-            return null;
-        }
-    };
-
-    const handleUserInput = (text: string) => {
+    const handleUserInput = async (text: string) => {
         if (!text.trim()) return;
 
         const userMsg: Message = { id: Date.now().toString(), role: 'user', text };
         setMessages(prev => [...prev, userMsg]);
         setInputText('');
+        setIsTyping(true);
 
-        const scanSteps = [5, 11, 21, 31, 55, 85];
-        const isScanStep = scanSteps.includes(step) || (step === 4 && (CATEGORY_MAP[language][preferences.category] || preferences.category) === 'Bikes');
-        const delay = isScanStep ? 0 : 800;
+        // Convert exactly what the user sees to OpenAI format
+        const aiMessages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }> = [...messages, userMsg].map(m => ({
+            role: m.role === 'bot' ? 'assistant' as const : 'user' as const,
+            content: m.text
+        }));
 
-        if (delay > 0) {
-            setIsTyping(true);
-        }
+        const currentLangLabel = language === 'ar' ? 'Arabic' : language === 'ja' ? 'Japanese' : language === 'de' ? 'German' : 'English';
+        aiMessages.unshift({ role: 'system', content: `The user's preferred language is ${currentLangLabel}. Please reply exclusively in ${currentLangLabel}. If you have answered their questions and they seem ready to proceed, you can tell them they can connect with us on WhatsApp by clicking the button below. Output the exact phrase [SHOW_WHATSAPP_BTN] to make the button appear.` });
 
-        setTimeout(() => {
-            let nextMsg: Message | null = null;
-            const currentLead = { ...lead };
-            const currentPrefs = { ...preferences };
+        try {
+            const responseText = await getChatResponse(aiMessages);
 
-            // "Smart" extraction: Try to pick up phone/email if not already present
-            const phoneMatch = text.match(/(\+?\d{7,15})/);
-            const emailMatch = text.match(/([a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\.[a-zA-Z0-9_-]+)/);
-
-            if (phoneMatch && !currentLead.phone) {
-                currentLead.phone = phoneMatch[0];
-                if (currentLeadId) leadService.updateLead(currentLeadId, { phone: phoneMatch[0] }).catch(() => { });
-            }
-            if (emailMatch && !currentLead.email) {
-                currentLead.email = emailMatch[0];
-                if (currentLeadId) leadService.updateLead(currentLeadId, { email: emailMatch[0] }).catch(() => { });
+            let finalText = responseText || '';
+            if (finalText.includes('[SHOW_WHATSAPP_BTN]')) {
+                finalText = finalText.replace('[SHOW_WHATSAPP_BTN]', '').trim();
+                setStep(100); // reuse existing step to show button
             }
 
-            if (step === 0) {
-                currentPrefs.category = text;
-                const catKey = CATEGORY_MAP[language][text] || text;
-
-                let nextText = t('askName') as string;
-                if (catKey === 'Booking') {
-                    nextText = t('askNameBooking') as string;
-                    setStep(51); // Name for booking
-                } else if (catKey === 'Request Vehicle') {
-                    nextText = t('askNameRequest') as string;
-                    setStep(81); // Name for requesting
-                } else {
-                    setStep(1); // Standard flow
-                }
-
-                nextMsg = { id: Date.now().toString(), role: 'bot', text: nextText, requiresInput: true };
-            } else if (step === 1 || step === 51 || step === 81) {
-                currentLead.name = text;
-                nextMsg = { id: Date.now().toString(), role: 'bot', text: (t('askPhone', text) as string), requiresInput: true };
-                setStep(step === 81 ? 82 : (step === 51 ? 52 : 2));
-            } else if (step === 2 || step === 52 || step === 82) {
-                currentLead.phone = text;
-                // Create lead now that we have both name and phone
-                const catKey = CATEGORY_MAP[language][currentPrefs.category] || currentPrefs.category;
-
-                if (step === 2) {
-                    leadService.submitLead({
-                        full_name: currentLead.name,
-                        email: null,
-                        phone: text,
-                        product_id: null,
-                        product_name: null,
-                        product_type: catKey === 'Bikes' ? 'vehicle' : catKey === 'Accessories' ? 'accessory' : (catKey === 'Oils' ? 'oil' : 'part'),
-                        notes: `Chat started. Interested in ${catKey}`,
-                    }).then(id => setCurrentLeadId(id)).catch(console.error);
-
-                    nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askEmail') as string, requiresInput: true };
-                    setStep(3);
-                } else if (step === 82) {
-                    leadService.submitLead({
-                        full_name: currentLead.name,
-                        email: null,
-                        phone: text,
-                        product_id: null,
-                        product_name: 'Requested: Specific Vehicle',
-                        product_type: 'vehicle',
-                        notes: `Chat started. Interested in Requesting a Vehicle`,
-                    }).then(id => setCurrentLeadId(id)).catch(console.error);
-
-                    nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askReqBrand') as string, requiresInput: true };
-                    setStep(83);
-                } else {
-                    // For booking, skip email for brevity or ask email then service. Let's ask service directly to avoid long forms
-                    nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askService') as string, requiresInput: true };
-                    setStep(53);
-                }
-            } else if (step === 53) {
-                currentPrefs.accessoryType = text; // Using accessoryType field temporarily for service description
-                nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askDate') as string, requiresInput: true };
-                setStep(54);
-            } else if (step === 54) {
-                currentPrefs.brand = text; // Using brand field temporarily for date
-                nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askTime') as string, requiresInput: true };
-                setStep(55);
-            } else if (step === 55) {
-                const time = text;
-                const date = currentPrefs.brand;
-                const desc = currentPrefs.accessoryType;
-
-                // Assuming it's checking conflict asynchronously, so we handle it similarly to recommendation
-                setIsTyping(false);
-                setIsScanning(true);
-
-                const startTimeISO = new Date(`${date}T${time}:00`).toISOString();
-                if (isNaN(new Date(startTimeISO).getTime())) {
-                    setMessages(prev => [...prev, { id: Date.now().toString(), role: 'bot', text: "Invalid date or time format. Please try again or connect via WhatsApp." }]);
-                    setIsScanning(false);
-                    setStep(100);
-                    return;
-                }
-
-                appointmentService.checkConflict(startTimeISO).then(hasConflict => {
-                    if (hasConflict) {
-                        setMessages(prev => [...prev, { id: Date.now().toString(), role: 'bot', text: t('bookingConflict') as string, requiresInput: true }]);
-                        setIsScanning(false);
-                        setStep(55); // Ask time again
-                    } else {
-                        // Create lead & appointment
-                        leadService.submitLead({
-                            full_name: currentLead.name,
-                            email: currentLead.email,
-                            phone: currentLead.phone,
-                            product_id: null,
-                            product_name: 'Service Appointment',
-                            product_type: null,
-                            notes: `Service requested: ${desc}`,
-                        }).then(leadId => {
-                            setCurrentLeadId(leadId);
-                            return appointmentService.create({
-                                lead_id: leadId,
-                                customer_id: null,
-                                title: `Service Appointment: ${currentLead.name}`,
-                                description: desc,
-                                start_time: startTimeISO,
-                                end_time: new Date(new Date(startTimeISO).getTime() + 60 * 60 * 1000).toISOString(),
-                                location: 'Mantash Automotive Showroom',
-                                status: 'scheduled'
-                            });
-                        }).then(() => {
-                            setMessages(prev => [...prev, { id: Date.now().toString(), role: 'bot', text: t('bookingSuccess', date, time) as string }]);
-                            setRecommendedItem({ name: `Service on ${date} at ${time}`, tag: desc }); // Temporary hack to store data for WhatsApp btn
-                            setIsScanning(false);
-                            setStep(100);
-                        }).catch(err => {
-                            console.error(err);
-                            setMessages(prev => [...prev, { id: Date.now().toString(), role: 'bot', text: "Something went wrong. Let's just connect on WhatsApp!" }]);
-                            setIsScanning(false);
-                            setStep(100);
-                        });
-                    }
-                });
-                return;
-            } else if (step === 83) {
-                currentPrefs.brand = text;
-                nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askReqModel') as string, requiresInput: true };
-                setStep(84);
-            } else if (step === 84) {
-                currentPrefs.partType = text; // using partType for model in state temporarily
-                nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askReqYear') as string, requiresInput: true };
-                setStep(85);
-            } else if (step === 85) {
-                const yearNotes = text;
-                const brand = currentPrefs.brand;
-                const model = currentPrefs.partType;
-
-                if (currentLeadId) {
-                    leadService.updateLead(currentLeadId, {
-                        product_name: `Requested: ${brand} ${model}`,
-                        notes: `Specific Vehicle Request. Brand: ${brand}. Model: ${model}. Notes: ${yearNotes}`
-                    }).catch(err => console.error('Lead update failed:', err));
-                }
-
-                setRecommendedItem({ name: `${brand} ${model}`, tag: yearNotes });
-                nextMsg = { id: Date.now().toString(), role: 'bot', text: t('reqSuccess', brand, model) as string };
-                setStep(100);
-            } else if (step === 3) {
-                currentLead.email = text;
-                // Update lead with email
-                if (currentLeadId) {
-                    leadService.updateLead(currentLeadId, { email: text })
-                        .catch(err => console.error('Lead email update failed:', err));
-                }
-                const catKey = CATEGORY_MAP[language][currentPrefs.category] || currentPrefs.category;
-                if (catKey === 'Bikes') {
-                    nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askExperience') as string, options: t('experienceOptions') as string[] };
-                    setStep(4);
-                } else if (catKey === 'Accessories') {
-                    nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askGear') as string, options: t('gearOptions') as string[] };
-                    setStep(10);
-                } else if (catKey === 'Parts') {
-                    nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askParts') as string, options: t('partsOptions') as string[] };
-                    setStep(20);
-                } else if (catKey === 'Oils') {
-                    nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askOil') as string, options: t('oilOptions') as string[] };
-                    setStep(30);
-                }
-            } else if (step === 4) {
-                currentPrefs.experience = text;
-                nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askBrand') as string, options: t('brandOptions') as string[] };
-                setStep(5);
-            } else if (step === 5) {
-                currentPrefs.brand = text;
-                // Trigger scan
-                setStep(99);
-            } else if (step === 10) {
-                currentPrefs.accessoryType = text;
-                nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askBikeModel') as string, requiresInput: true };
-                setStep(11);
-            } else if (step === 11) {
-                currentPrefs.brand = text;
-                setStep(99);
-            } else if (step === 20) {
-                currentPrefs.partType = text;
-                nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askBikeModel') as string, requiresInput: true };
-                setStep(21);
-            } else if (step === 21) {
-                currentPrefs.brand = text;
-                setStep(99);
-            } else if (step === 30) {
-                currentPrefs.oilType = text;
-                nextMsg = { id: Date.now().toString(), role: 'bot', text: t('askBikeModel') as string, requiresInput: true };
-                setStep(31);
-            } else if (step === 31) {
-                currentPrefs.brand = text;
-                setStep(99);
-            }
-
-            setLead(currentLead);
-            setPreferences(currentPrefs);
-
-            // If we hit the scan step
-            if (scanSteps.includes(step) && step !== 85 && step !== 55) {
-                const finalPrefs = { ...currentPrefs };
-                const finalLeadId = currentLeadId;
-
-                setIsTyping(false);
-                setIsScanning(true);
-
-                fetchRecommendation(finalPrefs, finalLeadId).then(item => {
-                    setIsScanning(false);
-                    setIsTyping(true);
-
-                    let resultMsg: Message;
-                    if (item) {
-                        setRecommendedItem(item);
-                        resultMsg = {
-                            id: Date.now().toString(),
-                            role: 'bot',
-                            text: t('scanComplete', item.name, item.tag) as string,
-                        };
-                    } else {
-                        const brandPref = finalPrefs.category === (TRANSLATIONS[language].categories as string[])[0]
-                            ? finalPrefs.brand : (finalPrefs.category === (TRANSLATIONS[language].categories as string[])[1]
-                                ? finalPrefs.accessoryType : (finalPrefs.category === (TRANSLATIONS[language].categories as string[])[3] ? finalPrefs.oilType : finalPrefs.partType));
-
-                        resultMsg = {
-                            id: Date.now().toString(),
-                            role: 'bot',
-                            text: t('notFound', brandPref) as string,
-                        };
-                    }
-
-                    setMessages(prev => [...prev, resultMsg]);
-                    setIsTyping(false);
-                    setStep(100);
-                });
-
-                return;
-            }
-
-            if (nextMsg) setMessages(prev => [...prev, nextMsg!]);
+            setMessages(prev => [...prev, {
+                id: Date.now().toString(),
+                role: 'bot',
+                text: finalText,
+                requiresInput: true
+            }]);
+        } catch (error) {
+            console.error(error);
+            setMessages(prev => [...prev, {
+                id: Date.now().toString(),
+                role: 'bot',
+                text: "Sorry, I am experiencing temporary difficulties connecting to my brain.",
+                requiresInput: true
+            }]);
+        } finally {
             setIsTyping(false);
-        }, 800);
+        }
     };
 
     const handleSubmit = (e: React.FormEvent) => {
@@ -642,35 +300,18 @@ export const AIChatbot: React.FC = () => {
     const handleReset = () => {
         setMessages([getInitialMessage(language)]);
         setStep(0);
-        setLead({ name: '', phone: '', email: '' });
-        setCurrentLeadId(null);
-        setPreferences({ category: '', experience: '', brand: '', accessoryType: '', partType: '', oilType: '' });
-        setRecommendedItem(null);
     };
 
     const connectWhatsApp = () => {
-        const itemName = recommendedItem?.name ?? 'your recommended products';
-        let message = `Hi team! I'm ${lead.name} (${lead.phone}). Used the Concierge.\n`;
-        const catKey = CATEGORY_MAP[language][preferences.category] || preferences.category;
-
-        if (catKey === 'Booking') {
-            message += `Interested in: ${itemName} (${preferences.accessoryType})\n`;
-        } else if (catKey === 'Request Vehicle') {
-            message += `Interested in Requesting: ${itemName}. Notes: ${recommendedItem?.tag || ''}\n`;
-        } else {
-            message += `Interested in: ${itemName} (${catKey})\n`;
-        }
-
-        if (lead.email) message += `Email: ${lead.email}`;
-
         toast.success("Connecting you to WhatsApp...");
+        const message = "Hi! I'm reaching out from the Mantash Automotive Concierge AI.";
         const encodedMessage = encodeURIComponent(message);
         window.open(`https://wa.me/96170994538?text=${encodedMessage}`, '_blank');
     };
 
     const isRtl = language === 'ar';
     const lastMessage = messages[messages.length - 1];
-    const currentRequiresInput = lastMessage?.role === 'bot' && lastMessage?.requiresInput && !isTyping && !isScanning;
+    const currentRequiresInput = lastMessage?.role === 'bot' && lastMessage?.requiresInput && !isTyping;
 
     return (
         <div className="fixed bottom-6 right-6 z-50 pointer-events-none [&>*]:pointer-events-auto">
@@ -740,22 +381,7 @@ export const AIChatbot: React.FC = () => {
                             </div>
                         ))}
 
-                        {isScanning && (
-                            <div className="flex flex-col items-center justify-center py-6 space-y-3 animate-pulse">
-                                <div className="relative w-14 h-14">
-                                    <div className="absolute inset-0 border-4 border-brand-orange/20 rounded-full"></div>
-                                    <div className="absolute inset-0 border-4 border-brand-orange rounded-full border-t-transparent animate-spin"></div>
-                                </div>
-                                <div className="text-xs font-bold text-gray-500 tracking-widest uppercase flex items-center gap-2">
-                                    <span className="animate-bounce">{step === 55 ? t('checkingAvailability') as string : t('scanning') as string}</span>
-                                </div>
-                                <div className="w-40 h-1 bg-gray-200 rounded-full overflow-hidden">
-                                    <div className="h-full bg-brand-orange animate-progress-fast"></div>
-                                </div>
-                            </div>
-                        )}
-
-                        {lastMessage?.role === 'bot' && lastMessage?.options && !isTyping && !isScanning && (
+                        {lastMessage?.role === 'bot' && lastMessage?.options && !isTyping && (
                             <div className={`flex flex-wrap gap-2 mt-2 ${isRtl ? 'pr-9 justify-end' : 'pl-9'}`}>
                                 {lastMessage.options.map((opt, i) => (
                                     <button key={i} onClick={() => handleUserInput(opt)} className="px-3 py-1.5 bg-white text-xs font-bold border-2 border-gray-100 text-gray-700 rounded-lg hover:border-brand-orange hover:text-brand-orange transition-all duration-200 uppercase tracking-wider">{opt}</button>
@@ -796,7 +422,7 @@ export const AIChatbot: React.FC = () => {
                     )}
 
                     {/* WhatsApp Button */}
-                    {step === 100 && !isTyping && !isScanning && (
+                    {step === 100 && !isTyping && (
                         <div className="p-3 bg-white border-t border-gray-100 flex-shrink-0">
                             <button onClick={connectWhatsApp} className="w-full bg-black text-white font-bold py-3 rounded-lg flex items-center justify-center gap-3 hover:bg-brand-orange transition-all text-sm">
                                 <span className="bg-white/20 p-1 rounded-full"><Bot className="w-4 h-4" /></span>

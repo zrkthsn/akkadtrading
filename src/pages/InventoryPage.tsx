@@ -56,17 +56,27 @@ const InventoryPage: React.FC = () => {
   }, []);
 
   const filteredVehicles = useMemo(() => {
-    return vehicles.filter(vehicle => {
-      const matchesSearch = vehicle.model.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        vehicle.brand.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        (vehicle.style || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
-        vehicle.engine.toLowerCase().includes(searchTerm.toLowerCase());
+    try {
+      return vehicles.filter(vehicle => {
+        const model = vehicle.model || '';
+        const brand = vehicle.brand || '';
+        const style = vehicle.style || '';
+        const engine = vehicle.engine || '';
+        
+        const matchesSearch = model.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          brand.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          style.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          engine.toLowerCase().includes(searchTerm.toLowerCase());
 
-      const matchesBrand = selectedBrand === 'all' || vehicle.brand === selectedBrand;
-      const matchesStyle = selectedStyle === 'all' || (vehicle.style || '') === selectedStyle;
+        const matchesBrand = selectedBrand === 'all' || brand === selectedBrand;
+        const matchesStyle = selectedStyle === 'all' || style === selectedStyle;
 
-      return matchesSearch && matchesBrand && matchesStyle;
-    });
+        return matchesSearch && matchesBrand && matchesStyle;
+      });
+    } catch (e) {
+      console.error('Error filtering vehicles:', e);
+      return vehicles;
+    }
   }, [searchTerm, selectedBrand, selectedStyle, vehicles]);
 
   return (
@@ -172,7 +182,10 @@ const InventoryPage: React.FC = () => {
                                   </div>
                                 </div>
                               </div>
-                              <div className="mt-4">
+                              {typeof vehicle.price === 'number' && vehicle.price > 0 && (
+                                <p className="text-sm font-bold text-gray-900 mt-2">${vehicle.price.toLocaleString()}</p>
+                              )}
+                              <div className="mt-3">
                                 <Link
                                   to={`/vehicle/${vehicle.id}`}
                                   className="w-full btn-primary py-2 px-4 text-center block text-[10px] font-black uppercase tracking-widest transition-all duration-300 rounded-sm"
@@ -211,6 +224,9 @@ const InventoryPage: React.FC = () => {
                                   <span>•</span>
                                   <span>{vehicle.year}</span>
                                 </div>
+                                {vehicle.price > 0 && (
+                                  <p className="text-lg font-bold text-gray-900 mt-2">${vehicle.price.toLocaleString()}</p>
+                                )}
                               </div>
                               <Link
                                 to={`/vehicle/${vehicle.id}`}
@@ -250,6 +266,9 @@ const InventoryPage: React.FC = () => {
                                   <span>•</span>
                                   <span>{vehicle.year}</span>
                                 </div>
+                                {vehicle.price > 0 && (
+                                  <p className="text-xs font-bold text-gray-900 mt-1">${vehicle.price.toLocaleString()}</p>
+                                )}
                               </div>
                               <div className="mt-auto pt-2 flex justify-center">
                                 <Link
@@ -289,6 +308,9 @@ const InventoryPage: React.FC = () => {
                                   <span>•</span>
                                   <span>{vehicle.year}</span>
                                 </div>
+                                {vehicle.price > 0 && (
+                                  <p className="text-lg font-bold text-gray-900 mt-2">${vehicle.price.toLocaleString()}</p>
+                                )}
                               </div>
                               <Link
                                 to={`/vehicle/${vehicle.id}`}

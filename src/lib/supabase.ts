@@ -119,14 +119,14 @@ export const accessoryService = {
 
   async getBrands(): Promise<string[]> {
     const { data, error } = await supabase.from('accessories').select('brand');
-    if (error) return [];
-    return [...new Set(data.map(item => item.brand))].sort();
+    if (error || !data) return [];
+    return [...new Set(data.filter(i => i && i.brand).map(item => item.brand!))].sort();
   },
 
   async getCategories(): Promise<string[]> {
     const { data, error } = await supabase.from('accessories').select('category');
-    if (error) return [];
-    return [...new Set(data.filter(i => i.category).map(item => item.category!))].sort();
+    if (error || !data) return [];
+    return [...new Set(data.filter(i => i && i.category).map(item => item.category!))].sort();
   }
 };
 

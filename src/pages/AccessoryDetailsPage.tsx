@@ -183,7 +183,7 @@ const AccessoryDetailsPage: React.FC = () => {
                                 </div>
                                 <p className="text-gray-600 text-lg leading-relaxed">{accessory.description}</p>
 
-                                {accessory.price && (
+                                {typeof accessory.price === 'number' && (
                                     <div className="mt-8 text-3xl font-bold text-gray-900">${accessory.price.toFixed(2)}</div>
                                 )}
                             </div>

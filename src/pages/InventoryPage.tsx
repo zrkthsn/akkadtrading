@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { LayoutGrid, LayoutList, Search, Filter } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { automotiveService, type AutomotiveItem } from '../lib/supabase';
@@ -8,7 +9,15 @@ import RequestVehicleModal from '../components/RequestVehicleModal';
 
 const InventoryPage: React.FC = () => {
   const { t } = useLanguage();
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchParams] = useSearchParams();
+  const [searchTerm, setSearchTerm] = useState(searchParams.get('search') || '');
+
+  useEffect(() => {
+    const query = searchParams.get('search');
+    if (query !== null) {
+      setSearchTerm(query);
+    }
+  }, [searchParams]);
   const [selectedBrand, setSelectedBrand] = useState('all');
   const [selectedStyle, setSelectedStyle] = useState('all');
   const [viewMode, setViewMode] = useState<'compact' | 'grid'>('compact');
@@ -182,9 +191,7 @@ const InventoryPage: React.FC = () => {
                                   </div>
                                 </div>
                               </div>
-                              {typeof vehicle.price === 'number' && vehicle.price > 0 && (
-                                <p className="text-sm font-bold text-gray-900 mt-2">${vehicle.price.toLocaleString()}</p>
-                              )}
+
                               <div className="mt-3">
                                 <Link
                                   to={`/vehicle/${vehicle.id}`}
@@ -224,9 +231,7 @@ const InventoryPage: React.FC = () => {
                                   <span>•</span>
                                   <span>{vehicle.year}</span>
                                 </div>
-                                {vehicle.price > 0 && (
-                                  <p className="text-lg font-bold text-gray-900 mt-2">${vehicle.price.toLocaleString()}</p>
-                                )}
+
                               </div>
                               <Link
                                 to={`/vehicle/${vehicle.id}`}
@@ -266,9 +271,7 @@ const InventoryPage: React.FC = () => {
                                   <span>•</span>
                                   <span>{vehicle.year}</span>
                                 </div>
-                                {vehicle.price > 0 && (
-                                  <p className="text-xs font-bold text-gray-900 mt-1">${vehicle.price.toLocaleString()}</p>
-                                )}
+
                               </div>
                               <div className="mt-auto pt-2 flex justify-center">
                                 <Link
@@ -308,9 +311,7 @@ const InventoryPage: React.FC = () => {
                                   <span>•</span>
                                   <span>{vehicle.year}</span>
                                 </div>
-                                {vehicle.price > 0 && (
-                                  <p className="text-lg font-bold text-gray-900 mt-2">${vehicle.price.toLocaleString()}</p>
-                                )}
+
                               </div>
                               <Link
                                 to={`/vehicle/${vehicle.id}`}

@@ -1,11 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ArrowRight, Search } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 import { automotiveService, accessoryService, newsService, type AutomotiveItem, type Accessory, type NewsItem } from '../lib/supabase';
 import { getImageUrl } from '../lib/imageUtils';
 import SEO from '../components/SEO';
 import LeadCaptureModal from '../components/LeadCaptureModal';
 import { useLanguage } from '../contexts/LanguageContext';
+import { supabase } from '../lib/supabase';
 
 
 const HomePage: React.FC = () => {
@@ -59,7 +60,88 @@ const HomePage: React.FC = () => {
     ]
   };
 
+  const navigate = useNavigate();
   const [featuredVehicles, setFeaturedVehicles] = useState<AutomotiveItem[]>([]);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchCategory, setSearchCategory] = useState('inventory');
+  const [suggestions, setSuggestions] = useState<any[]>([]);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isLoadingSuggestions, setIsLoadingSuggestions] = useState(false);
+
+  useEffect(() => {
+    const fetchSuggestions = async () => {
+      if (searchQuery.length < 2) {
+        setSuggestions([]);
+        setIsDropdownOpen(false);
+        return;
+      }
+
+      setIsLoadingSuggestions(true);
+      try {
+        let table = '';
+        let select = '';
+        
+        switch (searchCategory) {
+          case 'inventory':
+            table = 'automotive';
+            select = 'id, model, brand';
+            break;
+          case 'accessories':
+            table = 'accessories';
+            select = 'id, name, brand';
+            break;
+          case 'parts':
+            table = 'parts';
+            select = 'id, name, brand';
+            break;
+          case 'oils':
+            table = 'oils_lubricants';
+            select = 'id, name, brand';
+            break;
+          default:
+            table = '';
+        }
+
+        if (!table) return;
+
+        const { data, error } = await supabase
+          .from(table)
+          .select(select)
+          .or(`brand.ilike.*${searchQuery}*, ${searchCategory === 'inventory' ? 'model' : 'name'}.ilike.*${searchQuery}*`)
+          .limit(6);
+
+        if (!error && data) {
+          const items = data as any[];
+          setSuggestions(items.map(item => ({
+            id: item.id,
+            display: `${item.brand} ${item.model || item.name}`,
+            type: searchCategory === 'inventory' ? 'vehicle' : 
+                  searchCategory === 'oils' ? 'oil' :
+                  searchCategory === 'parts' ? 'part' : 'accessory'
+          })));
+          setIsDropdownOpen(true);
+        }
+      } catch (err) {
+        // Silently fail suggestions
+      } finally {
+        setIsLoadingSuggestions(false);
+      }
+    };
+
+    const timeoutId = setTimeout(fetchSuggestions, 300);
+    return () => clearTimeout(timeoutId);
+  }, [searchQuery, searchCategory]);
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsDropdownOpen(false);
+    const path = searchCategory === 'inventory' ? '/inventory' : `/${searchCategory}`;
+    if (searchQuery.trim()) {
+      navigate(`${path}?search=${encodeURIComponent(searchQuery)}`);
+    } else {
+      navigate(path);
+    }
+  };
   const [featuredAccessories, setFeaturedAccessories] = useState<Accessory[]>([]);
   const [news, setNews] = useState<NewsItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -166,14 +248,89 @@ const HomePage: React.FC = () => {
             </p>
           </div>
 
-          <div className="animate-slide-up delay-500">
+          <div className="animate-slide-up delay-500 flex flex-col md:flex-row items-stretch md:items-center gap-4">
             <Link
               to="/inventory"
-              className="inline-flex items-center gap-3 md:gap-4 bg-brand-orange text-white font-black px-8 md:px-12 py-4 md:py-5 text-base md:text-xl hover:bg-white hover:text-brand-orange hover:scale-105 transition-all duration-300 font-heading tracking-widest diagonal-cut shadow-xl"
+              className="inline-flex items-center justify-center gap-3 md:gap-4 bg-brand-orange text-white font-black px-8 md:px-12 py-4 md:py-5 text-base md:text-xl hover:bg-white hover:text-brand-orange hover:scale-105 transition-all duration-300 font-heading tracking-widest diagonal-cut shadow-xl"
             >
               <span>{t('home.exploreCta')}</span>
               <ArrowRight className="h-5 w-5 md:h-6 md:w-6" />
             </Link>
+
+            <div className="relative flex flex-1 max-w-2xl">
+              <form 
+                onSubmit={handleSearch}
+                className="flex w-full bg-white/10 backdrop-blur-md border border-white/20 diagonal-cut overflow-hidden group focus-within:border-brand-orange transition-all duration-300"
+              >
+                <div className="relative flex-1 flex items-center">
+                  <Search className="absolute left-4 h-5 w-5 text-white/50 group-focus-within:text-brand-orange transition-colors" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onFocus={() => searchQuery.length >= 2 && setIsDropdownOpen(true)}
+                    placeholder={t('common.searchPlaceholder')}
+                    className="w-full bg-transparent text-white pl-12 pr-4 py-4 md:py-5 outline-none font-heading font-bold placeholder:text-white/30"
+                  />
+                </div>
+                <select
+                  value={searchCategory}
+                  onChange={(e) => setSearchCategory(e.target.value)}
+                  className="bg-black/50 text-white px-4 border-l border-white/10 outline-none font-heading font-bold text-xs md:text-sm appearance-none cursor-pointer hover:bg-brand-orange/20 transition-colors"
+                  title="Select Category"
+                >
+                  <option value="inventory" className="bg-gray-900">{t('nav.inventory')}</option>
+                  <option value="accessories" className="bg-gray-900">{t('nav.accessories')}</option>
+                  <option value="parts" className="bg-gray-900">{t('nav.parts')}</option>
+                  <option value="oils" className="bg-gray-900">{t('nav.oils')}</option>
+                </select>
+                <button
+                  type="submit"
+                  className="bg-white text-black font-black px-6 md:px-8 hover:bg-brand-orange hover:text-white transition-all duration-300 uppercase tracking-widest text-xs md:text-sm"
+                >
+                  {t('common.search')}
+                </button>
+              </form>
+
+              {/* Suggestions Dropdown */}
+              {(isDropdownOpen && (suggestions.length > 0 || isLoadingSuggestions)) && (
+                <div 
+                  className="absolute top-full left-0 right-0 mt-2 bg-black/80 backdrop-blur-xl border border-white/10 rounded-sm overflow-hidden z-50 shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200"
+                >
+                  {isLoadingSuggestions ? (
+                    <div className="px-6 py-4 flex items-center gap-3 text-white/50">
+                      <div className="h-4 w-4 border-2 border-brand-orange border-t-transparent animate-spin rounded-full" />
+                      <span className="text-xs font-bold uppercase tracking-widest">Searching...</span>
+                    </div>
+                  ) : (
+                    suggestions.map((suggestion) => (
+                      <button
+                        key={suggestion.id}
+                        onClick={() => {
+                        let detailPath = '';
+                        if (suggestion.type === 'vehicle') detailPath = `/vehicle/${suggestion.id}`;
+                        else if (suggestion.type === 'accessory') detailPath = `/accessory/${suggestion.id}`;
+                        else if (suggestion.type === 'part') detailPath = `/part/${suggestion.id}`;
+                        else if (suggestion.type === 'oil') detailPath = `/oils?search=${encodeURIComponent(suggestion.display)}`;
+                        
+                        navigate(detailPath);
+                        setIsDropdownOpen(false);
+                      }}
+                        className="w-full text-left px-6 py-4 hover:bg-brand-orange/20 transition-colors border-b border-white/5 last:border-0 group/item flex items-center justify-between"
+                      >
+                        <div className="flex flex-col">
+                          <span className="text-white font-bold text-sm tracking-wide">{suggestion.display}</span>
+                          <span className="text-white/40 text-[10px] uppercase tracking-[0.2em] font-black">{suggestion.type}</span>
+                        </div>
+                        <ArrowRight className="h-4 w-4 text-white/20 group-hover/item:text-brand-orange group-hover/item:translate-x-1 transition-all" />
+                      </button>
+                    ))
+                  )}
+                </div>
+              )}
+              
+              {/* Loading State or No Results would go here, but keeping it clean for now */}
+            </div>
           </div>
         </div>
       </section>
@@ -335,12 +492,7 @@ const HomePage: React.FC = () => {
                         <span className="font-bold text-lg">{vehicle.brand}</span>
                         <span>•</span>
                         <span className="font-semibold">{vehicle.year}</span>
-                        {vehicle.price > 0 && (
-                          <>
-                            <span>•</span>
-                            <span className="font-semibold text-xl text-gray-900">${vehicle.price.toLocaleString()}</span>
-                          </>
-                        )}
+
                       </div>
                       <p className="text-gray-600 group-hover:text-gray-600 text-base leading-relaxed line-clamp-2 font-medium">
                         {vehicle.description}
@@ -429,12 +581,7 @@ const HomePage: React.FC = () => {
                       </h3>
                       <div className="flex items-center gap-3 text-gray-600 group-hover:text-gray-600 mb-4">
                         <span className="font-bold text-lg">{accessory.brand}</span>
-                        {accessory.price && (
-                          <>
-                            <span>•</span>
-                            <span className="font-semibold text-xl">${accessory.price.toFixed(2)}</span>
-                          </>
-                        )}
+
                       </div>
                       <p className="text-gray-600 group-hover:text-gray-600 text-base leading-relaxed line-clamp-2 font-medium">
                         {accessory.description || ''}

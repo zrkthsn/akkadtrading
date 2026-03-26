@@ -1,5 +1,5 @@
-import React, { useState, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useMemo, useEffect } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Search, Filter, LayoutGrid, LayoutList } from 'lucide-react';
 import { partService, type Part } from '../lib/supabase';
 import { getImageUrl } from '../lib/imageUtils';
@@ -9,7 +9,15 @@ import { useLanguage } from '../contexts/LanguageContext';
 
 const PartsPage: React.FC = () => {
   const { t } = useLanguage();
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchParams] = useSearchParams();
+  const [searchTerm, setSearchTerm] = useState(searchParams.get('search') || '');
+
+  useEffect(() => {
+    const query = searchParams.get('search');
+    if (query !== null) {
+      setSearchTerm(query);
+    }
+  }, [searchParams]);
   const [selectedBrand, setSelectedBrand] = useState('all');
   const [selectedCompatibility, setSelectedCompatibility] = useState('all');
   const [parts, setParts] = useState<Part[]>([]);
@@ -169,11 +177,7 @@ const PartsPage: React.FC = () => {
                                 <span className="text-[10px] md:text-sm hidden md:inline">•</span>
                                 <span className="text-[10px] md:text-xs">{part.compatibility}</span>
                               </div>
-                              {typeof part.price === 'number' && (
-                                <div className="text-sm md:text-xl font-bold text-gray-900">
-                                  ${part.price.toFixed(2)}
-                                </div>
-                              )}
+
                             </div>
                             <Link
                               to={`/part/${part.id}`}
@@ -209,9 +213,7 @@ const PartsPage: React.FC = () => {
                             <span className="text-[10px] font-bold uppercase tracking-widest text-brand-orange">{part.brand}</span>
                             <h3 className="text-sm md:text-base font-bold line-clamp-1 text-gray-900 mb-1">{part.name}</h3>
                             <p className="text-xs text-gray-500 mb-1">{part.compatibility}</p>
-                            {typeof part.price === 'number' && (
-                              <p className="text-sm font-bold text-gray-900 mb-3">${part.price.toFixed(2)}</p>
-                            )}
+
                             <Link
                               to={`/part/${part.id}`}
                               className="btn-primary w-full md:w-auto md:self-start py-2 px-4 text-center block text-xs font-black uppercase tracking-widest transition-all duration-300 rounded-sm"

@@ -1,5 +1,5 @@
-import React, { useState, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useMemo, useEffect } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Search, Filter, LayoutGrid, LayoutList } from 'lucide-react';
 import { accessoryService, type Accessory } from '../lib/supabase';
 import { getImageUrl } from '../lib/imageUtils';
@@ -9,7 +9,15 @@ import { useLanguage } from '../contexts/LanguageContext';
 
 const AccessoriesPage: React.FC = () => {
   const { t } = useLanguage();
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchParams] = useSearchParams();
+  const [searchTerm, setSearchTerm] = useState(searchParams.get('search') || '');
+
+  useEffect(() => {
+    const query = searchParams.get('search');
+    if (query !== null) {
+      setSearchTerm(query);
+    }
+  }, [searchParams]);
   const [selectedBrand, setSelectedBrand] = useState('all');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [accessories, setAccessories] = useState<Accessory[]>([]);
@@ -199,11 +207,7 @@ const AccessoriesPage: React.FC = () => {
                                 <span className="text-[10px] md:text-sm hidden md:inline">•</span>
                                 <span className="text-[10px] md:text-xs">{accessory.category || ''}</span>
                               </div>
-                              {typeof accessory.price === 'number' && (
-                                <div className="text-sm md:text-xl font-bold text-gray-900 mt-2">
-                                  ${accessory.price.toFixed(2)}
-                                </div>
-                              )}
+
                             </div>
                             <Link
                               to={`/accessory/${accessory.id}`}
@@ -234,9 +238,7 @@ const AccessoriesPage: React.FC = () => {
                             <span className="text-[10px] font-bold uppercase tracking-widest text-brand-orange">{accessory.brand}</span>
                             <h3 className="text-sm md:text-base font-bold line-clamp-1 text-gray-900 mb-1">{accessory.name}</h3>
                             <p className="text-xs text-gray-500 mb-1">{accessory.category}</p>
-                            {typeof accessory.price === 'number' && (
-                              <p className="text-sm font-bold text-gray-900 mb-3">${accessory.price.toFixed(2)}</p>
-                            )}
+
                             <Link
                               to={`/accessory/${accessory.id}`}
                               className="btn-primary w-full md:w-auto md:self-start py-2 px-4 text-center block text-xs font-black uppercase tracking-widest transition-all duration-300 rounded-sm"

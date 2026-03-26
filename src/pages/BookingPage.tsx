@@ -4,6 +4,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import SEO from '../components/SEO';
 import { appointmentService, leadService } from '../lib/supabase';
 import toast from 'react-hot-toast';
+import CustomSelect from '../components/CustomSelect';
 
 const BookingPage: React.FC = () => {
     const { t } = useLanguage();
@@ -222,18 +223,15 @@ const BookingPage: React.FC = () => {
                                         <Clock className="w-4 h-4 text-brand-orange" />
                                         Preferred Time *
                                     </label>
-                                    <select
-                                        name="time"
-                                        required
+                                    <CustomSelect
                                         value={formData.time}
-                                        onChange={handleInputChange}
-                                        className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-md px-4 py-3 focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all appearance-none"
-                                    >
-                                        <option value="" disabled>Select a time</option>
-                                        {availableHours.map(hour => (
-                                            <option key={hour} value={hour}>{hour}</option>
-                                        ))}
-                                    </select>
+                                        onChange={val => setFormData(prev => ({ ...prev, time: val }))}
+                                        variant="light"
+                                        className="w-full"
+                                        placeholder="Select a time"
+                                        name="time"
+                                        options={availableHours.map(h => ({ value: h, label: h }))}
+                                    />
                                 </div>
                             </div>
 

@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Search, ArrowRight } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { automotiveService, type AutomotiveItem } from '../lib/supabase';
+import CustomSelect from '../components/CustomSelect';
 
 const BrandPage: React.FC = () => {
   const { brand } = useParams<{ brand: string }>();
@@ -24,7 +25,7 @@ const BrandPage: React.FC = () => {
         const brandVehicles = allVehicles.filter(
           vehicle => vehicle.brand.toUpperCase() === brandName
         );
-        const stylesData = [...new Set(brandVehicles.map(vehicle => vehicle.style))].sort();
+        const stylesData = [...new Set(brandVehicles.map(vehicle => vehicle.style ?? ''))].filter(Boolean).sort();
 
         setVehicles(brandVehicles);
         setStyles(['all', ...stylesData]);
@@ -58,10 +59,10 @@ const BrandPage: React.FC = () => {
   const filteredVehicles = useMemo(() => {
     return vehicles.filter(vehicle => {
       const matchesSearch = vehicle.model.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        vehicle.style.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        (vehicle.style ?? '').toLowerCase().includes(searchTerm.toLowerCase()) ||
         vehicle.engine.toLowerCase().includes(searchTerm.toLowerCase());
 
-      const matchesStyle = selectedStyle === 'all' || vehicle.style === selectedStyle;
+      const matchesStyle = selectedStyle === 'all' || (vehicle.style ?? '') === selectedStyle;
 
       return matchesSearch && matchesStyle;
     });
@@ -109,17 +110,13 @@ const BrandPage: React.FC = () => {
 
               <div>
                 <label className="block text-sm font-semibold mb-2 md:mb-3 text-gray-900">Style</label>
-                <select
+                <CustomSelect
                   value={selectedStyle}
-                  onChange={(e) => setSelectedStyle(e.target.value)}
-                  className="w-full bg-gray-50 border border-gray-200 pl-4 pr-12 py-3 md:py-4 text-gray-900 focus:outline-none focus:bg-white transition-all duration-300 rounded-sm"
-                >
-                  {styles.map(style => (
-                    <option key={style} value={style} className="bg-white text-gray-900">
-                      {style === 'all' ? 'All Styles' : style}
-                    </option>
-                  ))}
-                </select>
+                  onChange={setSelectedStyle}
+                  variant="light"
+                  className="w-full"
+                  options={styles.map(style => ({ value: style, label: style === 'all' ? 'All Styles' : style }))}
+                />
               </div>
             </div>
 

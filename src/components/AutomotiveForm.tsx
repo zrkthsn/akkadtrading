@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { X, Plus, Trash2 } from 'lucide-react';
 import type { AutomotiveItem } from '../lib/types';
+import CustomSelect from './CustomSelect';
 
 interface AutomotiveFormProps {
   automotive?: AutomotiveItem | null;
@@ -127,16 +128,18 @@ export const AutomotiveForm = ({ automotive, onSubmit, onCancel }: AutomotiveFor
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Availability *</label>
-            <select
+            <CustomSelect
               value={formData.availability}
-              onChange={(e) => setFormData({ ...formData, availability: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:border-transparent"
-            >
-              <option value="In Stock">In Stock</option>
-              <option value="Pre-Order">Pre-Order</option>
-              <option value="Out of Stock">Out of Stock</option>
-              <option value="Coming Soon">Coming Soon</option>
-            </select>
+              onChange={(val) => setFormData({ ...formData, availability: val })}
+              variant="light"
+              className="w-full"
+              options={[
+                { value: 'In Stock', label: 'In Stock' },
+                { value: 'Pre-Order', label: 'Pre-Order' },
+                { value: 'Out of Stock', label: 'Out of Stock' },
+                { value: 'Coming Soon', label: 'Coming Soon' },
+              ]}
+            />
           </div>
         </div>
 

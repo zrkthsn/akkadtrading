@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { leadService, type Lead } from '../lib/supabase';
 import { Phone, Mail, MapPin, Calendar, ExternalLink } from 'lucide-react';
+import CustomSelect from '../components/CustomSelect';
 
 export const AdminLeadsPage = () => {
     const [leads, setLeads] = useState<Lead[]>([]);
@@ -137,20 +138,19 @@ export const AdminLeadsPage = () => {
                                     <div className="flex flex-row md:flex-col justify-between items-end gap-3 min-w-[150px]">
                                         <div className="flex flex-col gap-2 w-full">
                                             <label className="text-[10px] uppercase tracking-widest text-white/80 font-bold">Status Control</label>
-                                            <select
+                                            <CustomSelect
                                                 value={lead.status}
-                                                onChange={(e) => handleStatusUpdate(lead.id, e.target.value as Lead['status'])}
-                                                className={`w-full p-2 rounded border font-bold text-sm ${lead.status === 'new' ? 'bg-red-50 border-red-200 text-red-700' :
-                                                    lead.status === 'contacted' ? 'bg-blue-50 border-blue-200 text-blue-700' :
-                                                        'bg-green-50 border-green-200 text-green-700'
-                                                    }`}
-                                            >
-                                                <option value="new">🔴 New Lead</option>
-                                                <option value="contacted">🔵 Contacted</option>
-                                                <option value="qualified">🟡 Qualified</option>
-                                                <option value="closed">🟢 Closed/Sold</option>
-                                                <option value="lost">⚪ Lost</option>
-                                            </select>
+                                                onChange={(val) => handleStatusUpdate(lead.id, val as Lead['status'])}
+                                                variant="light"
+                                                className="w-full"
+                                                options={[
+                                                  { value: 'new', label: '🔴 New Lead' },
+                                                  { value: 'contacted', label: '🔵 Contacted' },
+                                                  { value: 'qualified', label: '🟡 Qualified' },
+                                                  { value: 'closed', label: '🟢 Closed/Sold' },
+                                                  { value: 'lost', label: '⚪ Lost' },
+                                                ]}
+                                            />
                                         </div>
 
                                         <div className="flex gap-2">

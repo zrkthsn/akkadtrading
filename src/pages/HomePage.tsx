@@ -7,6 +7,7 @@ import SEO from '../components/SEO';
 import LeadCaptureModal from '../components/LeadCaptureModal';
 import { useLanguage } from '../contexts/LanguageContext';
 import { supabase } from '../lib/supabase';
+import CustomSelect from '../components/CustomSelect';
 
 
 const HomePage: React.FC = () => {
@@ -273,17 +274,18 @@ const HomePage: React.FC = () => {
                     className="w-full bg-transparent text-white pl-12 pr-4 py-4 md:py-5 outline-none font-heading font-bold placeholder:text-white/30"
                   />
                 </div>
-                <select
+                <CustomSelect
                   value={searchCategory}
-                  onChange={(e) => setSearchCategory(e.target.value)}
-                  className="bg-black/50 text-white px-4 border-l border-white/10 outline-none font-heading font-bold text-xs md:text-sm appearance-none cursor-pointer hover:bg-brand-orange/20 transition-colors"
-                  title="Select Category"
-                >
-                  <option value="inventory" className="bg-gray-900">{t('nav.inventory')}</option>
-                  <option value="accessories" className="bg-gray-900">{t('nav.accessories')}</option>
-                  <option value="parts" className="bg-gray-900">{t('nav.parts')}</option>
-                  <option value="oils" className="bg-gray-900">{t('nav.oils')}</option>
-                </select>
+                  onChange={setSearchCategory}
+                  variant="dark"
+                  className="flex-shrink-0"
+                  options={[
+                    { value: 'inventory', label: t('nav.inventory') },
+                    { value: 'accessories', label: t('nav.accessories') },
+                    { value: 'parts', label: t('nav.parts') },
+                    { value: 'oils', label: t('nav.oils') },
+                  ]}
+                />
                 <button
                   type="submit"
                   className="bg-white text-black font-black px-6 md:px-8 hover:bg-brand-orange hover:text-white transition-all duration-300 uppercase tracking-widest text-xs md:text-sm"

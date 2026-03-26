@@ -110,24 +110,24 @@ const BookingPage: React.FC = () => {
             />
 
             {/* Hero Section */}
-            <section className="py-8 md:py-16 px-6 text-center relative overflow-hidden bg-white geometric-bg">
+            <section className="py-4 md:py-16 px-4 md:px-6 text-center relative overflow-hidden bg-white geometric-bg">
                 <div className="relative max-w-4xl mx-auto">
-                    <h1 className="font-display text-3xl md:text-5xl font-bold mb-3 md:mb-6 animate-slide-up text-gray-900">
+                    <h1 className="font-display text-2xl md:text-5xl font-bold mb-2 md:mb-6 animate-slide-up text-gray-900">
                         {t('nav.bookService')}
                     </h1>
-                    <p className="text-base md:text-xl text-gray-600 animate-slide-up delay-300">
+                    <p className="text-sm md:text-xl text-gray-600 animate-slide-up delay-300">
                         Schedule an appointment with our expert technicians
                     </p>
                 </div>
             </section>
 
             {/* Main Content */}
-            <section className="py-8 md:py-16 px-6 bg-gray-50 border-y border-gray-100 geometric-bg">
-                <div className="max-w-4xl mx-auto grid md:grid-cols-5 gap-12">
+            <section className="py-4 md:py-16 px-3 md:px-6 bg-gray-50 border-y border-gray-100 geometric-bg">
+                <div className="max-w-4xl mx-auto grid md:grid-cols-5 gap-4 md:gap-12">
 
                     {/* Form Side */}
-                    <div className="md:col-span-3 bg-white p-8 border border-gray-200 shadow-sm rounded-sm">
-                        <h2 className="text-2xl font-bold mb-6 text-gray-900">Appointment Details</h2>
+                    <div className="md:col-span-3 bg-white p-4 md:p-8 border border-gray-200 shadow-sm rounded-sm">
+                        <h2 className="text-lg md:text-2xl font-bold mb-4 md:mb-6 text-gray-900">Appointment Details</h2>
 
                         {error && (
                             <div className="mb-6 bg-red-50 text-red-600 p-4 rounded-md flex items-start gap-3 border border-red-100">
@@ -136,11 +136,11 @@ const BookingPage: React.FC = () => {
                             </div>
                         )}
 
-                        <form onSubmit={handleBooking} className="space-y-6">
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div className="space-y-2">
-                                    <label className="text-sm font-bold text-gray-700 flex items-center gap-2">
-                                        <User className="w-4 h-4 text-brand-orange" />
+                        <form onSubmit={handleBooking} className="space-y-3 md:space-y-6">
+                            <div className="grid grid-cols-2 md:grid-cols-2 gap-3 md:gap-6">
+                                <div className="space-y-1 md:space-y-2">
+                                    <label className="text-xs md:text-sm font-bold text-gray-700 flex items-center gap-1 md:gap-2">
+                                        <User className="w-3 h-3 md:w-4 md:h-4 text-brand-orange" />
                                         Full Name *
                                     </label>
                                     <input
@@ -149,14 +149,14 @@ const BookingPage: React.FC = () => {
                                         required
                                         value={formData.name}
                                         onChange={handleInputChange}
-                                        className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-md px-4 py-3 focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all"
+                                        className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-md px-3 py-2 md:px-4 md:py-3 text-sm focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all"
                                         placeholder="John Doe"
                                     />
                                 </div>
 
-                                <div className="space-y-2">
-                                    <label className="text-sm font-bold text-gray-700 flex items-center gap-2">
-                                        <Phone className="w-4 h-4 text-brand-orange" />
+                                <div className="space-y-1 md:space-y-2">
+                                    <label className="text-xs md:text-sm font-bold text-gray-700 flex items-center gap-1 md:gap-2">
+                                        <Phone className="w-3 h-3 md:w-4 md:h-4 text-brand-orange" />
                                         Phone Number *
                                     </label>
                                     <input
@@ -165,15 +165,15 @@ const BookingPage: React.FC = () => {
                                         required
                                         value={formData.phone}
                                         onChange={handleInputChange}
-                                        className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-md px-4 py-3 focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all"
+                                        className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-md px-3 py-2 md:px-4 md:py-3 text-sm focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all"
                                         placeholder="+961 70 123 456"
                                     />
                                 </div>
                             </div>
 
-                            <div className="space-y-2">
-                                <label className="text-sm font-bold text-gray-700 flex items-center gap-2">
-                                    <Mail className="w-4 h-4 text-brand-orange" />
+                            <div className="space-y-1 md:space-y-2">
+                                <label className="text-xs md:text-sm font-bold text-gray-700 flex items-center gap-1 md:gap-2">
+                                    <Mail className="w-3 h-3 md:w-4 md:h-4 text-brand-orange" />
                                     Email Address
                                 </label>
                                 <input
@@ -181,14 +181,14 @@ const BookingPage: React.FC = () => {
                                     name="email"
                                     value={formData.email}
                                     onChange={handleInputChange}
-                                    className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-md px-4 py-3 focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all"
+                                    className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-md px-3 py-2 md:px-4 md:py-3 text-sm focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all"
                                     placeholder="john@example.com"
                                 />
                             </div>
 
-                            <div className="space-y-2">
-                                <label className="text-sm font-bold text-gray-700 flex items-center gap-2">
-                                    <FileText className="w-4 h-4 text-brand-orange" />
+                            <div className="space-y-1 md:space-y-2">
+                                <label className="text-xs md:text-sm font-bold text-gray-700 flex items-center gap-1 md:gap-2">
+                                    <FileText className="w-3 h-3 md:w-4 md:h-4 text-brand-orange" />
                                     Service Requirements *
                                 </label>
                                 <textarea
@@ -196,15 +196,15 @@ const BookingPage: React.FC = () => {
                                     required
                                     value={formData.serviceDetails}
                                     onChange={handleInputChange}
-                                    className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-md px-4 py-3 focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all min-h-[100px]"
-                                    placeholder="Describe the service or issue (e.g., Oil change, Brake check, General maintenance...)"
+                                    className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-md px-3 py-2 md:px-4 md:py-3 text-sm focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all min-h-[70px] md:min-h-[100px]"
+                                    placeholder="Describe the service or issue (e.g., Oil change, Brake check...)"
                                 />
                             </div>
 
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div className="space-y-2">
-                                    <label className="text-sm font-bold text-gray-700 flex items-center gap-2">
-                                        <Calendar className="w-4 h-4 text-brand-orange" />
+                            <div className="grid grid-cols-2 md:grid-cols-2 gap-3 md:gap-6">
+                                <div className="space-y-1 md:space-y-2">
+                                    <label className="text-xs md:text-sm font-bold text-gray-700 flex items-center gap-1 md:gap-2">
+                                        <Calendar className="w-3 h-3 md:w-4 md:h-4 text-brand-orange" />
                                         Preferred Date *
                                     </label>
                                     <input
@@ -214,13 +214,13 @@ const BookingPage: React.FC = () => {
                                         min={new Date().toISOString().split('T')[0]}
                                         value={formData.date}
                                         onChange={handleInputChange}
-                                        className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-md px-4 py-3 focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all"
+                                        className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-md px-3 py-2 md:px-4 md:py-3 text-sm focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all"
                                     />
                                 </div>
 
-                                <div className="space-y-2">
-                                    <label className="text-sm font-bold text-gray-700 flex items-center gap-2">
-                                        <Clock className="w-4 h-4 text-brand-orange" />
+                                <div className="space-y-1 md:space-y-2">
+                                    <label className="text-xs md:text-sm font-bold text-gray-700 flex items-center gap-1 md:gap-2">
+                                        <Clock className="w-3 h-3 md:w-4 md:h-4 text-brand-orange" />
                                         Preferred Time *
                                     </label>
                                     <CustomSelect
@@ -238,7 +238,7 @@ const BookingPage: React.FC = () => {
                             <button
                                 type="submit"
                                 disabled={isSubmitting}
-                                className="w-full bg-brand-orange text-white font-bold py-4 rounded-md shadow-md hover:bg-orange-600 transition-all flex justify-center items-center gap-2 disabled:opacity-70"
+                                className="w-full bg-brand-orange text-white font-bold py-3 md:py-4 rounded-md shadow-md hover:bg-orange-600 transition-all flex justify-center items-center gap-2 disabled:opacity-70 text-sm md:text-base"
                             >
                                 {isSubmitting ? (
                                     <>

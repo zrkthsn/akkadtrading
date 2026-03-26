@@ -7,7 +7,6 @@ import SEO from '../components/SEO';
 import LeadCaptureModal from '../components/LeadCaptureModal';
 import { useLanguage } from '../contexts/LanguageContext';
 import { supabase } from '../lib/supabase';
-import CustomSelect from '../components/CustomSelect';
 
 
 const HomePage: React.FC = () => {
@@ -250,16 +249,48 @@ const HomePage: React.FC = () => {
           </div>
 
           <div className="animate-slide-up delay-500 flex flex-col md:flex-row items-stretch md:items-center gap-4">
-            <Link
-              to="/inventory"
-              className="inline-flex items-center justify-center gap-3 md:gap-4 bg-brand-orange text-white font-black px-8 md:px-12 py-4 md:py-5 text-base md:text-xl hover:bg-white hover:text-brand-orange hover:scale-105 transition-all duration-300 font-heading tracking-widest diagonal-cut shadow-xl"
-            >
-              <span>{t('home.exploreCta')}</span>
-              <ArrowRight className="h-5 w-5 md:h-6 md:w-6" />
-            </Link>
+            <div className="flex items-center gap-3">
+              <Link
+                to="/inventory"
+                className="inline-flex items-center justify-center gap-3 md:gap-4 bg-brand-orange text-white font-black px-8 md:px-12 py-4 md:py-5 text-base md:text-xl hover:bg-white hover:text-brand-orange hover:scale-105 transition-all duration-300 font-heading tracking-widest diagonal-cut shadow-xl"
+              >
+                <span>{t('home.exploreCta')}</span>
+                <ArrowRight className="h-5 w-5 md:h-6 md:w-6" />
+              </Link>
+              <Link
+                to="/booking"
+                className="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-md border border-white/30 text-white font-black px-6 md:px-8 py-4 md:py-5 text-sm md:text-base hover:bg-white hover:text-brand-orange hover:scale-105 transition-all duration-300 font-heading tracking-widest diagonal-cut"
+              >
+                <span>{t('nav.bookService')}</span>
+              </Link>
+            </div>
 
-            <div className="relative flex flex-1 max-w-2xl">
-              <form 
+            <div className="relative flex flex-col flex-1 max-w-2xl gap-3">
+              {/* Category Pill Tabs */}
+              <div className="flex items-center gap-2 flex-wrap">
+                {[
+                  { value: 'inventory', label: t('nav.inventory') },
+                  { value: 'accessories', label: t('nav.accessories') },
+                  { value: 'parts', label: t('nav.parts') },
+                  { value: 'oils', label: t('nav.oils') },
+                ].map(cat => (
+                  <button
+                    key={cat.value}
+                    type="button"
+                    onClick={() => setSearchCategory(cat.value)}
+                    className={`px-4 py-1.5 text-[10px] font-black uppercase tracking-widest transition-all duration-200 border font-heading
+                      ${searchCategory === cat.value
+                        ? 'bg-brand-orange text-white border-brand-orange shadow-lg shadow-brand-orange/25'
+                        : 'bg-white/5 text-white/60 border-white/15 hover:bg-white/10 hover:text-white hover:border-white/30'
+                      }`}
+                  >
+                    {cat.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Search Input */}
+              <form
                 onSubmit={handleSearch}
                 className="flex w-full bg-white/10 backdrop-blur-md border border-white/20 diagonal-cut overflow-hidden group focus-within:border-brand-orange transition-all duration-300"
               >
@@ -274,18 +305,6 @@ const HomePage: React.FC = () => {
                     className="w-full bg-transparent text-white pl-12 pr-4 py-4 md:py-5 outline-none font-heading font-bold placeholder:text-white/30"
                   />
                 </div>
-                <CustomSelect
-                  value={searchCategory}
-                  onChange={setSearchCategory}
-                  variant="dark"
-                  className="flex-shrink-0"
-                  options={[
-                    { value: 'inventory', label: t('nav.inventory') },
-                    { value: 'accessories', label: t('nav.accessories') },
-                    { value: 'parts', label: t('nav.parts') },
-                    { value: 'oils', label: t('nav.oils') },
-                  ]}
-                />
                 <button
                   type="submit"
                   className="bg-white text-black font-black px-6 md:px-8 hover:bg-brand-orange hover:text-white transition-all duration-300 uppercase tracking-widest text-xs md:text-sm"

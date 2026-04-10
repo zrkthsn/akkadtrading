@@ -237,31 +237,31 @@ const HomePage: React.FC = () => {
           </div>
 
           <div className="animate-slide-up">
-            <h1 className="font-heading font-black mb-6 md:mb-8 leading-none">
-              <span className="text-white drop-shadow-lg font-heading text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tighter block">
+            <h1 className="font-heading font-black mb-4 md:mb-8 leading-none">
+              <span className="text-white drop-shadow-lg font-heading text-4xl sm:text-5xl md:text-8xl lg:text-9xl font-black tracking-tighter block">
                 {t('home.tagline')}
               </span>
             </h1>
           </div>
 
           <div className="animate-slide-up delay-300">
-            <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl mb-8 md:mb-12 text-gray-200 drop-shadow-md font-bold max-w-2xl leading-relaxed tracking-wide font-heading">
+            <p className="text-base sm:text-lg md:text-2xl lg:text-3xl mb-6 md:mb-12 text-gray-200 drop-shadow-md font-bold max-w-2xl leading-relaxed tracking-wide font-heading">
               {t('home.subtagline')}
             </p>
           </div>
 
-          <div className="animate-slide-up delay-500 flex flex-col md:flex-row items-stretch md:items-center gap-4">
-            <div className="flex items-center gap-3">
+          <div className="animate-slide-up delay-500 flex flex-col md:flex-row items-stretch md:items-center gap-3 md:gap-4">
+            <div className="flex items-center gap-2 md:gap-3">
               <Link
                 to="/inventory"
-                className="inline-flex items-center justify-center gap-3 md:gap-4 bg-brand-orange text-white font-black px-8 md:px-12 py-4 md:py-5 text-base md:text-xl hover:bg-white hover:text-brand-orange hover:scale-105 transition-all duration-300 font-heading tracking-widest diagonal-cut shadow-xl"
+                className="inline-flex items-center justify-center gap-2 md:gap-4 bg-brand-orange text-white font-black px-6 md:px-12 py-3 md:py-5 text-sm md:text-xl hover:bg-white hover:text-brand-orange hover:scale-105 transition-all duration-300 font-heading tracking-widest diagonal-cut shadow-xl flex-1 md:flex-none"
               >
                 <span>{t('home.exploreCta')}</span>
-                <ArrowRight className="h-5 w-5 md:h-6 md:w-6" />
+                <ArrowRight className="h-4 w-4 md:h-6 md:w-6" />
               </Link>
               <Link
                 to="/booking"
-                className="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-md border border-white/30 text-white font-black px-6 md:px-8 py-4 md:py-5 text-sm md:text-base hover:bg-white hover:text-brand-orange hover:scale-105 transition-all duration-300 font-heading tracking-widest diagonal-cut"
+                className="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-md border border-white/30 text-white font-black px-4 md:px-8 py-3 md:py-5 text-xs md:text-base hover:bg-white hover:text-brand-orange hover:scale-105 transition-all duration-300 font-heading tracking-widest diagonal-cut flex-1 md:flex-none"
               >
                 <span>{t('nav.bookService')}</span>
               </Link>
@@ -366,7 +366,7 @@ const HomePage: React.FC = () => {
                 <span className="w-8 h-[2px] bg-brand-orange"></span>
                 {t('home.latestLabel')}
               </div>
-              <h2 className="font-display text-4xl md:text-5xl font-black text-gray-900 tracking-tight">
+              <h2 className="font-display text-2xl sm:text-3xl md:text-5xl font-black text-gray-900 tracking-tight">
                 {t('home.latestUpdates')}
               </h2>
             </div>
@@ -444,16 +444,16 @@ const HomePage: React.FC = () => {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 text-center">
             <div>
-              <div className="font-display text-4xl md:text-5xl font-black text-gray-900 tracking-tight mb-2">{t('home.stat1.value')}</div>
-              <div className="text-gray-500 font-semibold uppercase tracking-widest text-sm">{t('home.stat1.label')}</div>
+              <div className="font-display text-3xl md:text-5xl font-black text-gray-900 tracking-tight mb-2">{t('home.stat1.value')}</div>
+              <div className="text-gray-500 font-semibold uppercase tracking-widest text-[10px] md:text-sm">{t('home.stat1.label')}</div>
             </div>
             <div>
-              <div className="font-display text-4xl md:text-5xl font-black text-gray-900 tracking-tight mb-2">{t('home.stat2.value')}</div>
-              <div className="text-gray-500 font-semibold uppercase tracking-widest text-sm">{t('home.stat2.label')}</div>
+              <div className="font-display text-3xl md:text-5xl font-black text-gray-900 tracking-tight mb-2">{t('home.stat2.value')}</div>
+              <div className="text-gray-500 font-semibold uppercase tracking-widest text-[10px] md:text-sm">{t('home.stat2.label')}</div>
             </div>
             <div>
-              <div className="font-display text-4xl md:text-5xl font-black text-gray-900 tracking-tight mb-2">{t('home.stat3.value')}</div>
-              <div className="text-gray-500 font-semibold uppercase tracking-widest text-sm">{t('home.stat3.label')}</div>
+              <div className="font-display text-3xl md:text-5xl font-black text-gray-900 tracking-tight mb-2">{t('home.stat3.value')}</div>
+              <div className="text-gray-500 font-semibold uppercase tracking-widest text-[10px] md:text-sm">{t('home.stat3.label')}</div>
             </div>
           </div>
         </div>
@@ -464,7 +464,7 @@ const HomePage: React.FC = () => {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12 md:mb-20">
             <div className="w-24 md:w-48 h-1 bg-brand-orange mx-auto mb-6 md:mb-8"></div>
-            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-4 md:mb-6 tracking-wider leading-tight text-gray-900">
+            <h2 className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-4 md:mb-6 tracking-wider leading-tight text-gray-900">
               {t('home.featuredCollection')}
             </h2>
           </div>
@@ -508,7 +508,7 @@ const HomePage: React.FC = () => {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12 md:mb-20">
             <div className="w-24 md:w-48 h-1 bg-brand-orange mx-auto mb-6 md:mb-8"></div>
-            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-4 md:mb-6 tracking-wider leading-tight text-gray-900">
+            <h2 className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-4 md:mb-6 tracking-wider leading-tight text-gray-900">
               {t('home.premiumAccessories')}
             </h2>
           </div>
@@ -531,15 +531,15 @@ const HomePage: React.FC = () => {
                   className="group p-8 card-hover bg-white transition-all duration-300 border-4 border-transparent hover:border-gray-200 diagonal-cut flex flex-col"
                   style={{ animationDelay: `${index * 200}ms` }}
                 >
-                  <div className="relative overflow-hidden mb-6">
+                  <div className="relative overflow-hidden mb-4 md:mb-6">
                     <img
                       src={getImageUrl(accessory.primary_image)}
                       alt={accessory.name}
-                      className="w-full h-48 md:h-64 object-contain group-hover:scale-110 transition-transform duration-500"
+                      className="w-full h-40 md:h-64 object-contain group-hover:scale-110 transition-transform duration-500"
                       loading="lazy"
                     />
-                    <div className="absolute top-4 right-4">
-                      <div className="bg-brand-orange text-white px-4 py-2 text-sm font-black group-hover:bg-white group-hover:text-black transition-all duration-300 font-heading tracking-wider diagonal-cut">
+                    <div className="absolute top-2 right-2 md:top-4 md:right-4">
+                      <div className="bg-brand-orange text-white px-3 py-1 md:px-4 md:py-2 text-[10px] md:text-sm font-black group-hover:bg-white group-hover:text-black transition-all duration-300 font-heading tracking-wider diagonal-cut">
                         {accessory.category}
                       </div>
                     </div>
@@ -596,12 +596,12 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* Call to Action */}
-      <section className="py-32 px-6 text-gray-900 relative overflow-hidden bg-gray-50 geometric-bg border-y border-gray-100">
+      <section className="py-20 md:py-32 px-6 text-gray-900 relative overflow-hidden bg-gray-50 geometric-bg border-y border-gray-100">
         <div className="relative max-w-4xl mx-auto text-center">
-          <h2 className="font-display text-5xl md:text-6xl lg:text-7xl font-black mb-8 tracking-wider text-gray-900">
+          <h2 className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-6 md:mb-8 tracking-wider text-gray-900 leading-tight">
             {t('home.readyToDrive')}
           </h2>
-          <p className="text-xl md:text-3xl mb-12 text-gray-600 leading-relaxed font-bold font-heading">
+          <p className="text-lg md:text-3xl mb-8 md:mb-12 text-gray-600 leading-relaxed font-bold font-heading">
             {t('home.readySubtitle')}
           </p>
 

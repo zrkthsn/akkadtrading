@@ -74,10 +74,10 @@ const BrandPage: React.FC = () => {
     <div className="bg-white text-gray-900 min-h-screen pt-20">
       <section className="py-12 md:py-20 px-6 text-center relative overflow-hidden bg-white geometric-bg">
         <div className="relative max-w-4xl mx-auto">
-          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold mb-6 animate-slide-up text-gray-900">
+          <h1 className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 md:mb-6 animate-slide-up text-gray-900 leading-tight">
             {brandName} Collection
           </h1>
-          <p className="text-xl md:text-2xl text-gray-600 mb-6 md:mb-8 animate-slide-up delay-300">
+          <p className="text-lg md:text-2xl text-gray-600 mb-6 md:mb-8 animate-slide-up delay-300 font-medium">
             Explore our premium {brandName} automotive
           </p>
           <div className="flex items-center justify-center gap-4 text-lg text-gray-500 font-semibold animate-slide-up delay-500">
@@ -210,12 +210,12 @@ const BrandPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="py-20 px-6 text-gray-900 bg-gray-50 border-t border-gray-100 geometric-bg">
+      <section className="py-12 md:py-20 px-6 text-gray-900 bg-gray-50 border-t border-gray-100 geometric-bg">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="font-display text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+          <h2 className="font-display text-2xl sm:text-4xl md:text-5xl font-bold mb-4 md:mb-6 text-gray-900 leading-tight">
             Can't Find What You're Looking For?
           </h2>
-          <p className="text-xl text-gray-600 mb-8">
+          <p className="text-lg md:text-xl text-gray-600 mb-6 md:mb-8 font-medium">
             Our experts can help you find the perfect automotive or import your dream vehicle
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">

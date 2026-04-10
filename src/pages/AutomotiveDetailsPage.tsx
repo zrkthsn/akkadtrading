@@ -198,13 +198,13 @@ const AutomotiveDetailsPage: React.FC = () => {
         type="article"
       />
       {/* Header */}
-      <section className="py-4 px-6 bg-white shrink-0">
+      <section className="py-2 md:py-4 px-6 bg-white shrink-0">
         <div className="max-w-7xl mx-auto">
           <Link
             to="/inventory"
-            className="inline-flex items-center gap-2 text-gray-500 hover:text-brand-orange font-semibold transition-colors mb-4 md:mb-6 group text-xs md:text-sm"
+            className="inline-flex items-center gap-2 text-gray-500 hover:text-brand-orange font-semibold transition-colors mb-2 md:mb-6 group text-[10px] md:text-sm"
           >
-            <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
+            <ArrowLeft className="h-3 w-3 md:h-4 md:w-4 group-hover:-translate-x-1 transition-transform" />
             <span>Back to Inventory</span>
           </Link>
 
@@ -306,7 +306,7 @@ const AutomotiveDetailsPage: React.FC = () => {
                     });
                     setIsModalOpen(true);
                   }}
-                  className="btn-primary w-full text-lg py-4 hover:scale-105 transition-all duration-300"
+                  className="btn-primary w-full text-base py-3.5 hover:scale-105 transition-all duration-300"
                 >
                   💬 WhatsApp for Details & Pricing
                 </button>
@@ -317,7 +317,7 @@ const AutomotiveDetailsPage: React.FC = () => {
             {/* Bike Info */}
             <div className="space-y-3 md:space-y-4 animate-slide-right">
               <div>
-                <h1 className="font-display text-lg md:text-2xl lg:text-3xl font-bold mb-1 leading-tight text-gray-900">
+                <h1 className="font-display text-base md:text-2xl lg:text-3xl font-bold mb-1 leading-tight text-gray-900">
                   {vehicle.model}
                 </h1>
                 <div className="flex items-center gap-2 text-gray-500 mb-3 text-xs md:text-sm">
@@ -388,12 +388,12 @@ const AutomotiveDetailsPage: React.FC = () => {
       </section>
 
       {/* Specifications & Features Side-by-Side */}
-      <section className="py-12 md:py-16 px-6 text-gray-900 bg-gray-50 border-y border-gray-100 geometric-bg">
+      <section className="py-8 md:py-16 px-6 text-gray-900 bg-gray-50 border-y border-gray-100 geometric-bg">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-8 md:gap-12">
             {/* Specifications Column */}
             <div className="md:bg-white md:border md:border-gray-200 md:shadow-sm rounded-sm md:p-8">
-              <h2 className="font-display text-xl md:text-2xl font-bold mb-4 md:mb-6 text-gray-900 border-b border-gray-200 md:border-none pb-4 md:pb-0">
+              <h2 className="font-display text-lg md:text-2xl font-bold mb-4 md:mb-6 text-gray-900 border-b border-gray-200 md:border-none pb-3 md:pb-0">
                 Specifications
               </h2>
 

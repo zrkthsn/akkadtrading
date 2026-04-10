@@ -16,14 +16,14 @@ const AboutPage: React.FC = () => {
       <section className="py-32 px-6 text-center relative overflow-hidden bg-white geometric-bg">
         <div className="relative max-w-6xl mx-auto">
           <div className="animate-slide-up">
-            <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold mb-8 leading-tight text-gray-900">
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 md:mb-8 leading-tight text-gray-900">
               {t('about.heroTitle1')}
               <br />
               {t('about.heroTitle2')}
             </h1>
           </div>
           <div className="animate-slide-up delay-300">
-            <p className="text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+            <p className="text-lg md:text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
               {t('about.heroSubtitle')}
             </p>
           </div>
@@ -39,7 +39,7 @@ const AboutPage: React.FC = () => {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="space-y-8 animate-slide-left">
               <div>
-                <h2 className="font-display text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+                <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold mb-6 text-gray-900">
                   {t('about.journeyTitle')}
                 </h2>
                 <div className="space-y-6 text-lg text-gray-600 leading-relaxed">
@@ -74,9 +74,9 @@ const AboutPage: React.FC = () => {
       <div className="w-full h-px bg-gray-200"></div>
 
       {/* Call to Action */}
-      <section className="py-32 px-6 bg-white relative overflow-hidden geometric-bg">
+      <section className="py-20 md:py-32 px-6 bg-white relative overflow-hidden geometric-bg">
         <div className="relative max-w-4xl mx-auto text-center">
-          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-8 text-gray-900">
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 md:mb-8 text-gray-900">
             {t('about.ctaTitle')}
           </h2>
           <p className="text-xl md:text-2xl mb-12 text-gray-600 leading-relaxed">

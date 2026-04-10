@@ -110,12 +110,12 @@ const BookingPage: React.FC = () => {
             />
 
             {/* Hero Section */}
-            <section className="py-4 md:py-16 px-4 md:px-6 text-center relative overflow-hidden bg-white geometric-bg">
+            <section className="py-2 md:py-16 px-4 md:px-6 text-center relative overflow-hidden bg-white geometric-bg">
                 <div className="relative max-w-4xl mx-auto">
-                    <h1 className="font-display text-2xl md:text-5xl font-bold mb-2 md:mb-6 animate-slide-up text-gray-900">
+                    <h1 className="font-display text-xl md:text-5xl font-bold mb-1 md:mb-6 animate-slide-up text-gray-900">
                         {t('nav.bookService')}
                     </h1>
-                    <p className="text-sm md:text-xl text-gray-600 animate-slide-up delay-300">
+                    <p className="text-xs md:text-xl text-gray-600 animate-slide-up delay-300">
                         Schedule an appointment with our expert technicians
                     </p>
                 </div>
@@ -127,7 +127,7 @@ const BookingPage: React.FC = () => {
 
                     {/* Form Side */}
                     <div className="md:col-span-3 bg-white p-4 md:p-8 border border-gray-200 shadow-sm rounded-sm">
-                        <h2 className="text-lg md:text-2xl font-bold mb-4 md:mb-6 text-gray-900">Appointment Details</h2>
+                        <h2 className="text-base md:text-2xl font-bold mb-3 md:mb-6 text-gray-900">Appointment Details</h2>
 
                         {error && (
                             <div className="mb-6 bg-red-50 text-red-600 p-4 rounded-md flex items-start gap-3 border border-red-100">

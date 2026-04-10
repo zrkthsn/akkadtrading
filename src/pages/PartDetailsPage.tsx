@@ -126,10 +126,10 @@ const PartDetailsPage: React.FC = () => {
                 type="article"
             />
 
-            <section className="py-12 px-6 bg-white geometric-bg flex-grow">
+            <section className="py-8 md:py-12 px-6 bg-white geometric-bg flex-grow">
                 <div className="max-w-7xl mx-auto">
-                    <Link to="/parts" className="inline-flex items-center gap-2 text-gray-500 hover:text-brand-orange font-semibold transition-colors mb-6 md:mb-8 group text-sm">
-                        <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
+                    <Link to="/parts" className="inline-flex items-center gap-2 text-gray-500 hover:text-brand-orange font-semibold transition-colors mb-4 md:mb-8 group text-[10px] md:text-sm">
+                        <ArrowLeft className="h-3 w-3 md:h-4 md:w-4 group-hover:-translate-x-1 transition-transform" />
                         <span>Back to Parts</span>
                     </Link>
 
@@ -173,13 +173,13 @@ const PartDetailsPage: React.FC = () => {
                             )}
                         </div>
 
-                        <div className="space-y-8 animate-slide-right">
+                        <div className="space-y-6 md:space-y-8 animate-slide-right">
                             <div>
-                                <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-gray-900 leading-tight">{part.name}</h1>
-                                <div className="flex items-center gap-3 text-gray-500 mb-6 text-sm md:text-base">
-                                    <span className="bg-brand-orange/10 text-brand-orange px-2 py-1 uppercase tracking-wider text-xs font-bold rounded-sm border border-brand-orange/20">{part.brand}</span>
+                                <h1 className="text-xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-4 text-gray-900 leading-tight">{part.name}</h1>
+                                <div className="flex items-center gap-2 md:gap-3 text-gray-500 mb-4 md:mb-6 text-xs md:text-base">
+                                    <span className="bg-brand-orange/10 text-brand-orange px-1.5 py-0.5 md:px-2 md:py-1 uppercase tracking-wider text-[10px] md:text-xs font-bold rounded-sm border border-brand-orange/20">{part.brand}</span>
                                     <span>•</span>
-                                    <span className="font-semibold">{part.category}</span>
+                                    <span className="font-semibold text-xs md:text-base">{part.compatibility}</span>
                                 </div>
 
                                 {(part.stock_quantity ?? 0) === 0 && (
@@ -187,8 +187,8 @@ const PartDetailsPage: React.FC = () => {
                                 )}
                             </div>
 
-                            <div className="pt-8 border-t border-gray-200">
-                                <button onClick={handleInquiry} className="btn-primary shadow-lg rounded-sm w-full py-5 text-xl hover:scale-105 transition-all duration-300">
+                            <div className="pt-6 md:pt-8 border-t border-gray-200">
+                                <button onClick={handleInquiry} className="btn-primary shadow-lg rounded-sm w-full py-4 md:py-5 text-lg md:text-xl hover:scale-105 transition-all duration-300">
                                     Check Availability
                                 </button>
                             </div>

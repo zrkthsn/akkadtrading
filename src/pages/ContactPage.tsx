@@ -44,12 +44,12 @@ const ContactPage: React.FC = () => {
         url="/contact"
       />
       {/* Hero Section */}
-      <section className="py-32 px-6 text-center relative overflow-hidden bg-white geometric-bg">
+      <section className="py-24 md:py-32 px-6 text-center relative overflow-hidden bg-white geometric-bg">
         <div className="relative max-w-4xl mx-auto">
-          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold mb-8 animate-slide-up text-gray-900">
+          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 md:mb-8 animate-slide-up text-gray-900">
             {t('contact.title')}
           </h1>
-          <p className="text-xl md:text-2xl text-gray-600 mb-12 animate-slide-up delay-300 leading-relaxed">
+          <p className="text-lg md:text-2xl text-gray-600 mb-8 md:mb-12 animate-slide-up delay-300 leading-relaxed">
             {t('contact.subtitle')}
           </p>
         </div>

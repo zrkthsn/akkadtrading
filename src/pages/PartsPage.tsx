@@ -252,12 +252,12 @@ const PartsPage: React.FC = () => {
             </div>
           </section>
 
-          <section className="py-16 px-6 text-gray-900 bg-white border-t border-gray-200">
+          <section className="py-12 md:py-16 px-6 text-gray-900 bg-white border-t border-gray-200">
             <div className="max-w-4xl mx-auto text-center">
-              <h2 className="font-display text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+              <h2 className="font-display text-2xl sm:text-4xl md:text-5xl font-bold mb-4 md:mb-6 text-gray-900 leading-tight">
                 Can't Find the Part You Need?
               </h2>
-              <p className="text-xl text-gray-600 mb-8">
+              <p className="text-lg md:text-xl text-gray-600 mb-6 md:mb-8 font-medium">
                 Our team can help source any automotive part you need
               </p>
               <button

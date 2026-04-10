@@ -185,7 +185,9 @@ const LANG_FLAGS: Record<Language, string> = {
     ar: '🇸🇦',
     ja: '🇯🇵',
     de: '🇩🇪',
-}; export const AIChatbot: React.FC = () => {
+};
+
+export const AIChatbot: React.FC = () => {
     const location = useLocation();
     const [language, setLanguage] = useState<Language>('en');
     const [isOpen, setIsOpen] = useState(false);

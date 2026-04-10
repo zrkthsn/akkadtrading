@@ -3,10 +3,13 @@ export * from './types';
 import type { AutomotiveItem, Accessory, Part, Oil, Lead, LeadInsert, NewsItem, Appointment, AppointmentInsert } from './types';
 
 // Supabase configuration
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || '';
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+// Create client only if credentials are available, otherwise create a mock client
+export const supabase = supabaseUrl && supabaseAnonKey
+  ? createClient(supabaseUrl, supabaseAnonKey)
+ : createClient('http://localhost:54321', 'dummy-key'); // Dummy client for dev without env
 
 // ---------------------------------------------------------------------------
 // Automotive service

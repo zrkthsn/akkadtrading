@@ -147,6 +147,17 @@ export const partService = {
     return data || [];
   },
 
+  async getFeatured(): Promise<Part[]> {
+    const { data, error } = await supabase
+      .from('parts')
+      .select('*')
+      .eq('is_featured', true)
+      .order('created_at', { ascending: false });
+
+    if (error) throw new Error(`Failed to fetch featured parts: ${error.message}`);
+    return data || [];
+  },
+
   async getById(id: string): Promise<Part | null> {
     const { data, error } = await supabase
       .from('parts')
@@ -182,6 +193,17 @@ export const oilService = {
       .order('created_at', { ascending: false });
 
     if (error) throw new Error(`Failed to fetch oils & lubricants: ${error.message}`);
+    return data || [];
+  },
+
+  async getFeatured(): Promise<Oil[]> {
+    const { data, error } = await supabase
+      .from('oils_lubricants')
+      .select('*')
+      .eq('is_featured', true)
+      .order('created_at', { ascending: false });
+
+    if (error) throw new Error(`Failed to fetch featured oils: ${error.message}`);
     return data || [];
   },
 

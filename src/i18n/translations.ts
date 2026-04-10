@@ -21,6 +21,8 @@ export type TranslationKey =
     | 'home.viewAllAccessories' | 'home.inquireNow' | 'home.loadingError'
     | 'home.loadingAccessoriesError' | 'home.comingSoon' | 'home.loadingAccessories'
     | 'home.readyToDrive' | 'home.readySubtitle' | 'home.getStarted' | 'home.whatsappUs'
+    | 'home.premiumParts' | 'home.viewAllParts' | 'home.loadingPartsError'
+    | 'home.premiumOils' | 'home.viewAllOils' | 'home.loadingOilsError'
     // Inventory
     | 'inventory.title' | 'inventory.subtitle' | 'inventory.filterBrand'
     | 'inventory.filterStyle' | 'inventory.allBrands' | 'inventory.allStyles'
@@ -118,6 +120,12 @@ export const translations: Translations = {
         'home.readySubtitle': 'Join thousands of satisfied customers who found their perfect machine with us',
         'home.getStarted': 'Get Started Today',
         'home.whatsappUs': 'WhatsApp Us',
+        'home.premiumParts': 'Premium Parts',
+        'home.viewAllParts': 'View All Parts',
+        'home.loadingPartsError': 'Unable to load parts. Please try again later.',
+        'home.premiumOils': 'Premium Oils & Lubricants',
+        'home.viewAllOils': 'View All Oils',
+        'home.loadingOilsError': 'Unable to load oils. Please try again later.',
         // Inventory
         'inventory.title': 'Our Inventory',
         'inventory.subtitle': 'Browse our curated selection of premium imported motorcycles and vehicles.',
@@ -280,6 +288,12 @@ export const translations: Translations = {
         'home.readySubtitle': 'انضم إلى آلاف العملاء الراضين الذين وجدوا سيارتهم المثالية معنا',
         'home.getStarted': 'ابدأ اليوم',
         'home.whatsappUs': 'واتساب',
+        'home.premiumParts': 'قطع غيار متميزة',
+        'home.viewAllParts': 'عرض جميع القطع',
+        'home.loadingPartsError': 'تعذر تحميل القطع. يرجى المحاولة مرة أخرى لاحقاً.',
+        'home.premiumOils': 'زيوت ومواد تشحيم متميزة',
+        'home.viewAllOils': 'عرض جميع الزيوت',
+        'home.loadingOilsError': 'تعذر تحميل الزيوت. يرجى المحاولة مرة أخرى لاحقاً.',
         // Inventory
         'inventory.title': 'مخزوننا',
         'inventory.subtitle': 'تصفح مجموعتنا المختارة من الدراجات والمركبات المستوردة المميزة.',
@@ -441,6 +455,12 @@ export const translations: Translations = {
         'home.readySubtitle': '理想の一台を見つけた数千人の満足したお客様にご参加ください',
         'home.getStarted': '今すぐ始める',
         'home.whatsappUs': 'WhatsAppで連絡',
+        'home.premiumParts': 'プレミアムパーツ',
+        'home.viewAllParts': 'すべてのパーツを見る',
+        'home.loadingPartsError': 'パーツを読み込めません。後でもう一度お試しください。',
+        'home.premiumOils': 'プレミアムオイルと潤滑剤',
+        'home.viewAllOils': 'すべてのオイルを見る',
+        'home.loadingOilsError': 'オイルを読み込めません。後でもう一度お試しください。',
         // Inventory
         'inventory.title': '在庫一覧',
         'inventory.subtitle': '厳選されたプレミアム輸入バイク・車両をご覧ください。',
@@ -602,6 +622,12 @@ export const translations: Translations = {
         'home.readySubtitle': 'Schließen Sie sich Tausenden zufriedener Kunden an, die ihre perfekte Maschine bei uns gefunden haben',
         'home.getStarted': 'Heute starten',
         'home.whatsappUs': 'WhatsApp',
+        'home.premiumParts': 'Premium-Ersatzteile',
+        'home.viewAllParts': 'Alle Ersatzteile anzeigen',
+        'home.loadingPartsError': 'Ersatzteile konnten nicht geladen werden. Bitte versuchen Sie es später erneut.',
+        'home.premiumOils': 'Premium-Öle & Schmiermittel',
+        'home.viewAllOils': 'Alle Öle anzeigen',
+        'home.loadingOilsError': 'Öle konnten nicht geladen werden. Bitte versuchen Sie es später erneut.',
         // Inventory
         'inventory.title': 'Unser Inventar',
         'inventory.subtitle': 'Entdecken Sie unsere kuratierte Auswahl an Premium-Importmotorrädern und Fahrzeugen.',

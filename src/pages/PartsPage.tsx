@@ -6,6 +6,7 @@ import { getImageUrl } from '../lib/imageUtils';
 import InventorySidebar from '../components/InventorySidebar';
 import SEO from '../components/SEO';
 import { useLanguage } from '../contexts/LanguageContext';
+import LoadingLogo from '../components/LoadingLogo';
 
 const PartsPage: React.FC = () => {
   const { t } = useLanguage();
@@ -141,9 +142,8 @@ const PartsPage: React.FC = () => {
           <section ref={resultsRef} className="py-8 px-6 bg-gray-50">
             <div className="max-w-7xl mx-auto">
               {loading ? (
-                <div className="text-center py-20">
-                  <div className="animate-spin border-4 border-gray-300 border-t-brand-orange h-12 w-12 mx-auto mb-4"></div>
-                  <p className="text-xl text-gray-600">Loading parts...</p>
+                <div className="flex justify-center py-20">
+                  <LoadingLogo size="large" />
                 </div>
               ) : (
                 <>

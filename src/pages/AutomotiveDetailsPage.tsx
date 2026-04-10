@@ -4,6 +4,7 @@ import { ArrowLeft, Calendar, Gauge, ChevronLeft, ChevronRight, X, Maximize2 } f
 import { automotiveService, type AutomotiveItem } from '../lib/supabase';
 import SEO from '../components/SEO';
 import LeadCaptureModal from '../components/LeadCaptureModal';
+import LoadingLogo from '../components/LoadingLogo';
 
 
 const AutomotiveDetailsPage: React.FC = () => {
@@ -88,27 +89,8 @@ const AutomotiveDetailsPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="bg-white text-gray-900 min-h-screen pt-20">
-        <div className="max-w-7xl mx-auto px-6 py-20">
-          <div className="animate-pulse">
-            <div className="h-8 bg-gray-200 w-48 mb-8 rounded"></div>
-            <div className="grid lg:grid-cols-2 gap-16">
-              <div className="space-y-6">
-                <div className="h-96 bg-gray-200 rounded"></div>
-                <div className="grid grid-cols-5 gap-4">
-                  {[...Array(5)].map((_, i) => (
-                    <div key={i} className="h-20 bg-gray-200 rounded"></div>
-                  ))}
-                </div>
-              </div>
-              <div className="space-y-6">
-                <div className="h-12 bg-gray-200 w-3/4 rounded"></div>
-                <div className="h-6 bg-gray-200 w-1/2 rounded"></div>
-                <div className="h-32 bg-gray-200 rounded"></div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div className="bg-white text-gray-900 min-h-screen pt-20 flex items-center justify-center">
+        <LoadingLogo size="large" text="Loading details..." />
       </div>
     );
   }

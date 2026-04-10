@@ -55,7 +55,7 @@ function App() {
                 <Navigation />
                 <React.Suspense fallback={
                   <div className="min-h-screen flex items-center justify-center bg-white">
-                    <LoadingLogo size="large" text="Loading Luxury..." />
+                    <LoadingLogo size="large" />
                   </div>
                 }>
                   <Routes>

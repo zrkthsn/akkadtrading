@@ -201,7 +201,7 @@ const BookingPage: React.FC = () => {
                                 />
                             </div>
 
-                            <div className="grid grid-cols-2 md:grid-cols-2 gap-3 md:gap-6">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-6">
                                 <div className="space-y-1 md:space-y-2">
                                     <label className="text-xs md:text-sm font-bold text-gray-700 flex items-center gap-1 md:gap-2">
                                         <Calendar className="w-3 h-3 md:w-4 md:h-4 text-brand-orange" />
@@ -214,7 +214,7 @@ const BookingPage: React.FC = () => {
                                         min={new Date().toISOString().split('T')[0]}
                                         value={formData.date}
                                         onChange={handleInputChange}
-                                        className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-md px-3 py-2 md:px-4 md:py-3 text-sm focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all"
+                                        className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-md px-2 py-1.5 md:px-4 md:py-3 text-xs md:text-sm focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all"
                                     />
                                 </div>
 
@@ -227,7 +227,7 @@ const BookingPage: React.FC = () => {
                                         value={formData.time}
                                         onChange={val => setFormData(prev => ({ ...prev, time: val }))}
                                         variant="light"
-                                        className="w-full"
+                                        className="w-full text-xs md:text-sm"
                                         placeholder="Select a time"
                                         name="time"
                                         options={availableHours.map(h => ({ value: h, label: h }))}

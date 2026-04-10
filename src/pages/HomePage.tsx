@@ -5,8 +5,10 @@ import { automotiveService, accessoryService, newsService, type AutomotiveItem, 
 import { getImageUrl } from '../lib/imageUtils';
 import SEO from '../components/SEO';
 import LeadCaptureModal from '../components/LeadCaptureModal';
+import LoadingLogo from '../components/LoadingLogo';
 import { useLanguage } from '../contexts/LanguageContext';
 import { supabase } from '../lib/supabase';
+import VehicleCard from '../components/VehicleCard';
 
 
 const HomePage: React.FC = () => {
@@ -319,9 +321,8 @@ const HomePage: React.FC = () => {
                   className="absolute top-full left-0 right-0 mt-2 bg-black/80 backdrop-blur-xl border border-white/10 rounded-sm overflow-hidden z-50 shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200"
                 >
                   {isLoadingSuggestions ? (
-                    <div className="px-6 py-4 flex items-center gap-3 text-white/50">
-                      <div className="h-4 w-4 border-2 border-brand-orange border-t-transparent animate-spin rounded-full" />
-                      <span className="text-xs font-bold uppercase tracking-widest">Searching...</span>
+                    <div className="px-6 py-4 flex items-center justify-center">
+                      <LoadingLogo size="small" text="Searching..." className="p-0" />
                     </div>
                   ) : (
                     suggestions.map((suggestion) => (
@@ -385,6 +386,7 @@ const HomePage: React.FC = () => {
                         src={getImageUrl(item.image_url)}
                         alt={item.title}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        loading="lazy"
                       />
                       <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                       <div className="absolute bottom-4 left-6 text-white font-bold text-[10px] tracking-[0.2em] uppercase opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">
@@ -486,48 +488,7 @@ const HomePage: React.FC = () => {
               </div>
             ) : featuredVehicles.length > 0 ? (
               featuredVehicles.map((vehicle, index) => (
-                <div
-                  key={vehicle.id}
-                  className="group p-8 card-hover bg-white transition-all duration-300 border-4 border-transparent hover:border-gray-200 diagonal-cut flex flex-col"
-                  style={{ animationDelay: `${index * 200}ms` }}
-                >
-                  <div className="relative overflow-hidden mb-6">
-                    <img
-                      src={getImageUrl(vehicle.primary_image)}
-                      alt={vehicle.model}
-                      className="w-full h-48 md:h-64 object-contain group-hover:scale-110 transition-transform duration-500"
-                    />
-                    <div className="absolute top-4 right-4">
-                      <div className="bg-brand-orange text-white px-4 py-2 text-sm font-black group-hover:bg-white group-hover:text-black transition-all duration-300 font-heading tracking-wider diagonal-cut uppercase">
-                        {vehicle.brand}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col flex-1 space-y-4">
-                    <div className="flex-1">
-                      <h3 className="text-3xl font-black mb-3 font-heading tracking-wide text-gray-900">
-                        {vehicle.model}
-                      </h3>
-                      <div className="flex items-center gap-3 text-gray-600 group-hover:text-gray-600 mb-4">
-                        <span className="font-bold text-lg">{vehicle.brand}</span>
-                        <span>•</span>
-                        <span className="font-semibold">{vehicle.year}</span>
-
-                      </div>
-                      <p className="text-gray-600 group-hover:text-gray-600 text-base leading-relaxed line-clamp-2 font-medium">
-                        {vehicle.description}
-                      </p>
-                    </div>
-
-                    <Link
-                      to={`/vehicle/${vehicle.id}`}
-                      className="btn-primary w-full text-center block hover:scale-105 transition-all duration-300 diagonal-cut"
-                    >
-                      View Details
-                    </Link>
-                  </div>
-                </div>
+                <VehicleCard key={vehicle.id} vehicle={vehicle} index={index} layout="grid" />
               ))
             ) : (
               <div className="col-span-full text-center py-20">
@@ -587,6 +548,7 @@ const HomePage: React.FC = () => {
                       src={getImageUrl(accessory.primary_image)}
                       alt={accessory.name}
                       className="w-full h-48 md:h-64 object-contain group-hover:scale-110 transition-transform duration-500"
+                      loading="lazy"
                     />
                     <div className="absolute top-4 right-4">
                       <div className="bg-brand-orange text-white px-4 py-2 text-sm font-black group-hover:bg-white group-hover:text-black transition-all duration-300 font-heading tracking-wider diagonal-cut">

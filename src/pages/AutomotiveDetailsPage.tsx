@@ -200,15 +200,21 @@ const AutomotiveDetailsPage: React.FC = () => {
             <span>Back to Inventory</span>
           </Link>
 
-          <div className="grid lg:grid-cols-2 gap-16 items-start">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
             {/* Image Gallery */}
             <div className="space-y-6 animate-slide-left">
-              <div className="relative border border-gray-200 bg-gray-50 overflow-hidden group cursor-pointer rounded-sm" onClick={() => setIsFullscreen(true)}>
+              <div className="relative overflow-hidden group cursor-pointer rounded-lg bg-gray-100" onClick={() => setIsFullscreen(true)}>
+                <div className="absolute top-4 left-4 bg-brand-orange text-white px-4 py-1.5 font-heading italic font-extrabold tracking-widest text-xs md:text-sm z-10 skew-x-[-10deg] uppercase shadow-md">
+                  <span className="block skew-x-[10deg]">{vehicle.brand}</span>
+                </div>
                 <img
                   src={allImages[currentImageIndex]}
                   alt={vehicle.model}
-                  className="w-full h-48 md:h-[500px] object-contain transition-all duration-500 p-4"
+                  className="w-full h-48 md:h-[400px] object-cover transition-all duration-700 hover:scale-105"
                 />
+                
+                {/* Overlay Gradient */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
                 {/* Navigation Arrows */}
                 {allImages.length > 1 && (
@@ -218,9 +224,9 @@ const AutomotiveDetailsPage: React.FC = () => {
                         e.stopPropagation();
                         prevImage();
                       }}
-                      className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white text-brand-orange shadow-md p-3 opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 rounded-sm"
+                      className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/30 text-white backdrop-blur-sm p-2 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-black/50 hover:scale-110 z-10 shadow-sm"
                     >
-                      <ChevronLeft className="h-6 w-6" />
+                      <ChevronLeft className="h-6 w-6" strokeWidth={1.5} />
                     </button>
 
                     <button
@@ -228,9 +234,9 @@ const AutomotiveDetailsPage: React.FC = () => {
                         e.stopPropagation();
                         nextImage();
                       }}
-                      className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white text-brand-orange shadow-md p-3 opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 rounded-sm"
+                      className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/30 text-white backdrop-blur-sm p-2 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-black/50 hover:scale-110 z-10 shadow-sm"
                     >
-                      <ChevronRight className="h-6 w-6" />
+                      <ChevronRight className="h-6 w-6" strokeWidth={1.5} />
                     </button>
                   </>
                 )}
@@ -241,33 +247,33 @@ const AutomotiveDetailsPage: React.FC = () => {
                     e.stopPropagation();
                     setIsFullscreen(true);
                   }}
-                  className="absolute top-4 right-4 bg-white text-brand-orange shadow-md p-3 opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 rounded-sm"
+                  className="absolute top-4 right-4 bg-black/30 text-white backdrop-blur-sm p-2 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-black/50 hover:scale-110 z-10 shadow-sm"
                 >
-                  <Maximize2 className="h-5 w-5" />
+                  <Maximize2 className="h-5 w-5" strokeWidth={1.5} />
                 </button>
 
                 {/* Image Counter */}
-                <div className="absolute bottom-4 right-4 bg-white/90 backdrop-blur text-gray-900 shadow-sm px-4 py-2 text-sm font-semibold rounded-sm">
+                <div className="absolute bottom-4 right-4 bg-black/50 text-white backdrop-blur-md px-3 py-1 text-xs font-semibold tracking-wider rounded-full z-10 shadow-sm">
                   {currentImageIndex + 1} / {allImages.length}
                 </div>
               </div>
 
               {/* Thumbnail Gallery */}
               {allImages.length > 1 && (
-                <div className="grid grid-cols-5 gap-4">
+                <div className="grid grid-cols-5 gap-3">
                   {allImages.map((image, index) => (
                     <button
                       key={index}
                       onClick={() => setCurrentImageIndex(index)}
-                      className={`relative overflow-hidden transition-all duration-300 rounded-sm bg-gray-50 flex items-center justify-center ${currentImageIndex === index
-                        ? 'border-2 border-brand-orange shadow-sm scale-105'
-                        : 'border border-gray-200 hover:scale-105 opacity-70 hover:opacity-100'
+                      className={`relative overflow-hidden transition-all duration-300 bg-gray-50 flex items-center justify-center rounded-md ${currentImageIndex === index
+                        ? 'ring-2 ring-gray-900 shadow-md scale-[1.02] z-10'
+                        : 'opacity-60 hover:opacity-100 hover:scale-100'
                         }`}
                     >
                       <img
                         src={image}
                         alt={`${vehicle.model} view ${index + 1}`}
-                        className="w-full h-20 object-contain p-1"
+                        className="w-full h-20 object-cover"
                       />
                     </button>
                   ))}
@@ -297,19 +303,19 @@ const AutomotiveDetailsPage: React.FC = () => {
             {/* Bike Info */}
             <div className="space-y-3 md:space-y-4 animate-slide-right">
               <div>
-                <h1 className="font-display text-xl md:text-3xl lg:text-4xl font-bold mb-2 leading-tight text-gray-900">
+                <h1 className="font-display text-lg md:text-2xl lg:text-3xl font-bold mb-1 leading-tight text-gray-900">
                   {vehicle.model}
                 </h1>
-                <div className="flex items-center gap-2 text-gray-500 mb-4 text-sm md:text-base">
-                  <span className="font-semibold text-base md:text-lg text-gray-900">{vehicle.brand}</span>
+                <div className="flex items-center gap-2 text-gray-500 mb-3 text-xs md:text-sm">
+                  <span className="font-semibold text-sm md:text-base text-gray-900">{vehicle.brand}</span>
                   <span>•</span>
                   <span>{vehicle.year}</span>
                   <span>•</span>
-                  <span className="bg-brand-orange/10 text-brand-orange px-2 py-1 uppercase tracking-wider text-xs font-bold rounded-sm border border-brand-orange/20">
+                  <span className="bg-brand-orange/10 text-brand-orange px-1.5 py-0.5 uppercase tracking-wider text-[10px] font-bold rounded-sm border border-brand-orange/20">
                     {vehicle.style}
                   </span>
                 </div>
-                <p className="text-gray-600 text-sm md:text-base leading-snug line-clamp-2 md:line-clamp-3">
+                <p className="text-gray-600 text-xs md:text-sm leading-snug line-clamp-2 md:line-clamp-3">
                   {vehicle.description}
                 </p>
               </div>
@@ -326,7 +332,7 @@ const AutomotiveDetailsPage: React.FC = () => {
                     });
                     setIsModalOpen(true);
                   }}
-                  className="btn-primary w-full text-xl py-5 hover:scale-105 transition-all duration-300 diagonal-cut"
+                  className="btn-primary w-full text-lg py-4 hover:scale-105 transition-all duration-300 diagonal-cut"
                 >
                   💬 WhatsApp for Details & Pricing
                 </button>
@@ -334,29 +340,29 @@ const AutomotiveDetailsPage: React.FC = () => {
               </div>
 
               {/* Quick Stats */}
-              <div className="grid grid-cols-2 gap-3 md:gap-4 mt-6">
-                <div className="border border-gray-200 bg-gray-50 rounded-sm p-3 md:p-4 text-center group hover:bg-white hover:border-brand-orange hover:shadow-sm transition-all duration-300">
-                  <Gauge className="h-5 w-5 md:h-6 md:w-6 mx-auto mb-1 md:mb-2 text-gray-400 group-hover:text-brand-orange group-hover:scale-110 transition-transform" />
-                  <div className="text-base md:text-lg font-bold mb-0 text-gray-900">{vehicle.engine}</div>
-                  <div className="text-gray-500 text-[10px] uppercase tracking-widest mt-1">Engine</div>
-                </div>
+                <div className="grid grid-cols-2 gap-3 mt-4">
+                  <div className="border border-gray-200 bg-gray-50 rounded-sm p-2 md:p-3 text-center group hover:bg-white hover:border-brand-orange hover:shadow-sm transition-all duration-300">
+                    <Gauge className="h-4 w-4 md:h-5 md:w-5 mx-auto mb-1 text-gray-400 group-hover:text-brand-orange group-hover:scale-110 transition-transform" />
+                    <div className="text-sm md:text-base font-bold mb-0 text-gray-900">{vehicle.engine}</div>
+                    <div className="text-gray-500 text-[10px] uppercase tracking-widest mt-0.5">Engine</div>
+                  </div>
 
-                <div className="border border-gray-200 bg-gray-50 rounded-sm p-3 md:p-4 text-center group hover:bg-white hover:border-brand-orange hover:shadow-sm transition-all duration-300">
-                  <Calendar className="h-5 w-5 md:h-6 md:w-6 mx-auto mb-1 md:mb-2 text-gray-400 group-hover:text-brand-orange group-hover:scale-110 transition-transform" />
-                  <div className="text-base md:text-lg font-bold mb-0 text-gray-900">{vehicle.year}</div>
-                  <div className="text-gray-500 text-[10px] uppercase tracking-widest mt-1">Model Year</div>
+                  <div className="border border-gray-200 bg-gray-50 rounded-sm p-2 md:p-3 text-center group hover:bg-white hover:border-brand-orange hover:shadow-sm transition-all duration-300">
+                    <Calendar className="h-4 w-4 md:h-5 md:w-5 mx-auto mb-1 text-gray-400 group-hover:text-brand-orange group-hover:scale-110 transition-transform" />
+                    <div className="text-sm md:text-base font-bold mb-0 text-gray-900">{vehicle.year}</div>
+                    <div className="text-gray-500 text-[10px] uppercase tracking-widest mt-0.5">Model Year</div>
+                  </div>
                 </div>
-              </div>
 
               {/* Status & Warranty */}
-              <div className="border border-gray-200 bg-gray-50 rounded-sm p-4 md:p-5 mt-4">
+              <div className="border border-gray-200 bg-gray-50 rounded-sm p-3 md:p-4 mt-3">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <h3 className="text-[10px] font-semibold uppercase tracking-widest text-gray-500 mb-1">Availability</h3>
+                    <h3 className="text-[10px] font-semibold uppercase tracking-widest text-gray-500 mb-0.5">Availability</h3>
                     <p className="text-green-600 font-bold text-xs md:text-sm">{vehicle.availability}</p>
                   </div>
                   <div>
-                    <h3 className="text-[10px] font-semibold uppercase tracking-widest text-gray-500 mb-1">Warranty</h3>
+                    <h3 className="text-[10px] font-semibold uppercase tracking-widest text-gray-500 mb-0.5">Warranty</h3>
                     <p className="text-gray-900 font-bold text-xs md:text-sm">{vehicle.warranty}</p>
                   </div>
                 </div>
@@ -476,20 +482,23 @@ const AutomotiveDetailsPage: React.FC = () => {
       {/* Fullscreen Image Modal */}
       {isFullscreen && (
         <div
-          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex items-center justify-center group"
+          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex items-center justify-center transition-opacity duration-300"
           onClick={() => setIsFullscreen(false)}
         >
-          {/* Close Button */}
-          <button
-            onClick={() => setIsFullscreen(false)}
-            className="absolute top-6 right-6 bg-white text-brand-orange p-4 hover:scale-110 transition-all duration-300 opacity-0 group-hover:opacity-100 z-50"
-          >
-            <X className="h-8 w-8" />
-          </button>
+          {/* Top Bar for Controls */}
+          <div className="absolute top-0 inset-x-0 p-6 flex justify-between items-center z-50 bg-gradient-to-b from-black/60 to-transparent pointer-events-none">
+            {/* Image Counter */}
+            <div className="text-white/80 text-sm font-medium tracking-widest uppercase pointer-events-auto">
+              {currentImageIndex + 1} / {allImages.length}
+            </div>
 
-          {/* Image Counter */}
-          <div className="absolute top-6 left-6 bg-white text-brand-orange px-6 py-3 text-lg font-semibold transition-all duration-300 opacity-0 group-hover:opacity-100 z-50">
-            {currentImageIndex + 1} / {allImages.length}
+            {/* Close Button */}
+            <button
+              onClick={() => setIsFullscreen(false)}
+              className="text-white/80 hover:text-white hover:scale-110 transition-all duration-300 p-2 pointer-events-auto"
+            >
+              <X className="h-6 w-6" strokeWidth={1.5} />
+            </button>
           </div>
 
           {/* Navigation Arrows */}
@@ -500,9 +509,9 @@ const AutomotiveDetailsPage: React.FC = () => {
                   e.stopPropagation();
                   prevImage();
                 }}
-                className="absolute left-6 top-1/2 transform -translate-y-1/2 bg-white text-brand-orange p-4 hover:scale-110 transition-all duration-300 opacity-0 group-hover:opacity-100 z-50"
+                className="absolute left-4 md:left-8 top-1/2 transform -translate-y-1/2 text-white/50 hover:text-white hover:scale-110 p-4 transition-all duration-300 z-50"
               >
-                <ChevronLeft className="h-10 w-10" />
+                <ChevronLeft className="h-12 w-12 md:h-16 md:w-16" strokeWidth={1} />
               </button>
 
               <button
@@ -510,9 +519,9 @@ const AutomotiveDetailsPage: React.FC = () => {
                   e.stopPropagation();
                   nextImage();
                 }}
-                className="absolute right-6 top-1/2 transform -translate-y-1/2 bg-white text-brand-orange p-4 hover:scale-110 transition-all duration-300 opacity-0 group-hover:opacity-100 z-50"
+                className="absolute right-4 md:right-8 top-1/2 transform -translate-y-1/2 text-white/50 hover:text-white hover:scale-110 p-4 transition-all duration-300 z-50"
               >
-                <ChevronRight className="h-10 w-10" />
+                <ChevronRight className="h-12 w-12 md:h-16 md:w-16" strokeWidth={1} />
               </button>
             </>
           )}
@@ -521,38 +530,41 @@ const AutomotiveDetailsPage: React.FC = () => {
           <img
             src={allImages[currentImageIndex]}
             alt={vehicle.model}
-            className="max-h-[90vh] max-w-[90vw] object-contain"
+            className="max-h-[85vh] max-w-[90vw] object-contain select-none focus:outline-none"
             onClick={(e) => e.stopPropagation()}
+            draggable={false}
           />
 
-          {/* Thumbnail Navigation */}
-          {allImages.length > 1 && (
-            <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex gap-3 bg-brand-orange/80 p-4 max-w-[90vw] overflow-x-auto transition-all duration-300 opacity-0 group-hover:opacity-100">
-              {allImages.map((image, index) => (
-                <button
-                  key={index}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setCurrentImageIndex(index);
-                  }}
-                  className={`flex-shrink-0 transition-all duration-300 ${currentImageIndex === index
-                    ? 'border-4 border-white scale-110'
-                    : 'border-2 border-white opacity-60 hover:opacity-100 hover:scale-105'
+          {/* Bottom Bar for Thumbnails & Instructions */}
+          <div className="absolute bottom-0 inset-x-0 p-6 pt-12 flex flex-col items-center gap-6 z-50 bg-gradient-to-t from-black/80 via-black/40 to-transparent pointer-events-none">
+            {/* Thumbnail Navigation */}
+            {allImages.length > 1 && (
+              <div className="flex gap-3 max-w-[90vw] overflow-x-auto pb-2 scrollbar-hide pointer-events-auto" onClick={(e) => e.stopPropagation()}>
+                {allImages.map((image, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setCurrentImageIndex(index)}
+                    className={`relative overflow-hidden flex-shrink-0 transition-all duration-300 rounded-md ${
+                      currentImageIndex === index
+                        ? 'ring-2 ring-white scale-105 z-10 opacity-100'
+                        : 'opacity-40 hover:opacity-100 bg-white/10'
                     }`}
-                >
-                  <img
-                    src={image}
-                    alt={`${vehicle.model} thumbnail ${index + 1}`}
-                    className="w-20 h-20 object-cover"
-                  />
-                </button>
-              ))}
-            </div>
-          )}
+                  >
+                    <img
+                      src={image}
+                      alt={`${vehicle.model} thumbnail ${index + 1}`}
+                      className="w-16 h-16 md:w-20 md:h-20 object-cover"
+                      draggable={false}
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
 
-          {/* Keyboard Instructions */}
-          <div className="absolute bottom-6 right-6 bg-white/10 text-white px-4 py-2 text-sm backdrop-blur-sm transition-all duration-300 opacity-0 group-hover:opacity-100">
-            Use ← → keys or click arrows to navigate • ESC to close
+            {/* Keyboard Instructions */}
+            <div className="text-white/40 text-xs tracking-widest uppercase font-medium pointer-events-auto">
+              Use ← → keys • ESC to close
+            </div>
           </div>
         </div>
       )}
@@ -563,7 +575,7 @@ const AutomotiveDetailsPage: React.FC = () => {
         onClose={() => setIsModalOpen(false)}
         productName={modalData.name}
         productId={vehicle.id}
-        productType="automotive"
+        productType="vehicle"
         whatsappMessage={modalData.message}
       />
     </div>

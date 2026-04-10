@@ -354,3 +354,55 @@ html {
   flex-direction: column;
   flex: 1;
 }
+
+/* Premium Loading Animations */
+@keyframes pulseBranded {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+}
+
+@keyframes shimmerGlint {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.animate-pulse-branded {
+  animation: pulseBranded 2s ease-in-out infinite;
+}
+
+.animate-shimmer-glint {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-shimmer-glint::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -100%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(30deg);
+  animation: shimmerGlint 2s infinite;
+  pointer-events: none;
+}

@@ -6,6 +6,8 @@ import { automotiveService, type AutomotiveItem } from '../lib/supabase';
 import InventorySidebar from '../components/InventorySidebar';
 import { useLanguage } from '../contexts/LanguageContext';
 import RequestVehicleModal from '../components/RequestVehicleModal';
+import LoadingLogo from '../components/LoadingLogo';
+import VehicleCard from '../components/VehicleCard';
 
 const InventoryPage: React.FC = () => {
   const { t } = useLanguage();
@@ -152,9 +154,8 @@ const InventoryPage: React.FC = () => {
           <section ref={resultsRef} className="py-8 px-6 bg-gray-50">
             <div className="max-w-7xl mx-auto">
               {loading ? (
-                <div className="text-center py-20">
-                  <div className="animate-spin border-4 border-gray-300 border-t-brand-orange h-12 w-12 mx-auto mb-4"></div>
-                  <p className="text-xl text-gray-600">{t('inventory.loading')}</p>
+                <div className="flex justify-center py-20">
+                  <LoadingLogo size="large" text={t('inventory.loading')} />
                 </div>
               ) : (
                 <>
@@ -163,84 +164,14 @@ const InventoryPage: React.FC = () => {
                       {/* MOBILE: Compact single-column list */}
                       <div className="flex flex-col gap-4 md:hidden">
                         {filteredVehicles.map((vehicle, index) => (
-                          <div
-                            key={vehicle.id}
-                            className="group flex gap-4 bg-white border border-gray-200 rounded-sm overflow-hidden card-hover transition-all duration-300"
-                            style={{ animationDelay: `${index * 100}ms` }}
-                          >
-                            <div className="relative w-32 flex-shrink-0 overflow-hidden bg-white border-r border-gray-100">
-                              <img
-                                src={vehicle.primary_image}
-                                alt={vehicle.model}
-                                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 p-2"
-                              />
-                            </div>
-                            <div className="flex flex-col py-3 pr-3 flex-1 min-w-0">
-                              <div className="flex items-start justify-between gap-2 mb-1">
-                                <div className="min-w-0">
-                                  <span className="text-[10px] font-bold uppercase tracking-widest text-brand-orange">
-                                    {vehicle.brand}
-                                  </span>
-                                  <h3 className="text-base font-black mb-1 line-clamp-1 text-gray-900 uppercase tracking-tight">
-                                    {vehicle.model}
-                                  </h3>
-                                  <div className="flex items-center gap-2 text-gray-600 font-bold text-[10px] tracking-wider">
-                                    <span>{vehicle.year}</span>
-                                    <span>•</span>
-                                    <span>{vehicle.engine}</span>
-                                  </div>
-                                </div>
-                              </div>
-
-                              <div className="mt-3">
-                                <Link
-                                  to={`/vehicle/${vehicle.id}`}
-                                  className="w-full btn-primary py-2 px-4 text-center block text-[10px] font-black uppercase tracking-widest transition-all duration-300 rounded-sm"
-                                >
-                                  {t('inventory.viewDetails')}
-                                </Link>
-                              </div>
-                            </div>
-                          </div>
+                          <VehicleCard key={vehicle.id} vehicle={vehicle} index={index} layout="list" />
                         ))}
                       </div>
 
-                      {/* DESKTOP/TABLET: Original 2-column grid */}
-                      <div className="hidden md:grid md:grid-cols-2 md:gap-8 lg:gap-y-6">
+                      {/* DESKTOP/TABLET: Vertical List */}
+                      <div className="hidden md:flex md:flex-col gap-6">
                         {filteredVehicles.map((vehicle, index) => (
-                          <div
-                            key={vehicle.id}
-                            className="group overflow-hidden card-hover transition-all duration-300 flex flex-col bg-white border border-gray-200 rounded-sm"
-                            style={{ animationDelay: `${index * 100}ms` }}
-                          >
-                            <div className="relative w-full aspect-[4/3] overflow-hidden bg-white border-b border-gray-100">
-                              <img
-                                src={vehicle.primary_image}
-                                alt={vehicle.model}
-                                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
-                              />
-                            </div>
-
-                            <div className="px-6 py-4 flex flex-col flex-1">
-                              <div className="mb-4 flex-1">
-                                <h3 className="text-xl font-bold mb-1 text-gray-900">
-                                  {vehicle.model}
-                                </h3>
-                                <div className="flex items-center gap-2 text-gray-500 text-sm">
-                                  <span className="font-semibold">{vehicle.brand}</span>
-                                  <span>•</span>
-                                  <span>{vehicle.year}</span>
-                                </div>
-
-                              </div>
-                              <Link
-                                to={`/vehicle/${vehicle.id}`}
-                                className="btn-primary w-full text-center block text-sm hover:scale-105 transition-all duration-300 mt-auto"
-                              >
-                                {t('inventory.viewDetails')}
-                              </Link>
-                            </div>
-                          </div>
+                          <VehicleCard key={vehicle.id} vehicle={vehicle} index={index} layout="list" />
                         ))}
                       </div>
                     </>
@@ -249,78 +180,14 @@ const InventoryPage: React.FC = () => {
                       {/* MOBILE: Compact 2-column grid */}
                       <div className="grid grid-cols-2 gap-4 auto-rows-fr md:hidden">
                         {filteredVehicles.map((vehicle, index) => (
-                          <article
-                            key={vehicle.id}
-                            className="inventory-card border border-gray-200 rounded-sm bg-white overflow-hidden group transition-all duration-300 hover:border-brand-orange"
-                            style={{ animationDelay: `${index * 80}ms` }}
-                          >
-                            <div className="relative w-full aspect-[4/3] overflow-hidden bg-white border-b border-gray-100">
-                              <img
-                                src={vehicle.primary_image}
-                                alt={vehicle.model}
-                                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
-                              />
-                            </div>
-                            <div className="inventory-card-body px-4 py-4 gap-2">
-                              <div className="space-y-1 flex-1">
-                                <h3 className="text-sm font-semibold line-clamp-1 text-gray-900">
-                                  {vehicle.model}
-                                </h3>
-                                <div className="flex flex-wrap items-center gap-1 text-[11px] text-gray-500">
-                                  <span className="font-semibold">{vehicle.brand}</span>
-                                  <span>•</span>
-                                  <span>{vehicle.year}</span>
-                                </div>
-
-                              </div>
-                              <div className="mt-auto pt-2 flex justify-center">
-                                <Link
-                                  to={`/vehicle/${vehicle.id}`}
-                                  className="btn-primary-sm inline-flex items-center justify-center gap-1 text-[11px] tracking-[0.18em]"
-                                >
-                                  <span>{t('inventory.view')}</span>
-                                </Link>
-                              </div>
-                            </div>
-                          </article>
+                           <VehicleCard key={vehicle.id} vehicle={vehicle} index={index} layout="grid" />
                         ))}
                       </div>
 
                       {/* DESKTOP/TABLET: Original 3-4 column grid */}
-                      <div className="hidden md:grid md:grid-cols-3 xl:grid-cols-4 gap-8">
+                      <div className="hidden md:grid md:grid-cols-3 xl:grid-cols-4 gap-6 xl:gap-8">
                         {filteredVehicles.map((vehicle, index) => (
-                          <div
-                            key={vehicle.id}
-                            className="group overflow-hidden card-hover transition-all duration-300 flex flex-col bg-white border border-gray-200 rounded-sm"
-                            style={{ animationDelay: `${index * 80}ms` }}
-                          >
-                            <div className="relative overflow-hidden aspect-[4/3] bg-white border-b border-gray-100">
-                              <img
-                                src={vehicle.primary_image}
-                                alt={vehicle.model}
-                                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 p-2"
-                              />
-                            </div>
-                            <div className="p-4 flex flex-col flex-1">
-                              <div className="mb-4 flex-1">
-                                <h3 className="text-xl font-bold mb-1 text-gray-900">
-                                  {vehicle.model}
-                                </h3>
-                                <div className="flex items-center gap-2 text-gray-500 text-sm">
-                                  <span className="font-semibold">{vehicle.brand}</span>
-                                  <span>•</span>
-                                  <span>{vehicle.year}</span>
-                                </div>
-
-                              </div>
-                              <Link
-                                to={`/vehicle/${vehicle.id}`}
-                                className="btn-primary w-full text-center block text-sm hover:scale-105 transition-all duration-300 mt-auto"
-                              >
-                                {t('inventory.viewDetails')}
-                              </Link>
-                            </div>
-                          </div>
+                          <VehicleCard key={vehicle.id} vehicle={vehicle} index={index} layout="grid" />
                         ))}
                       </div>
                     </>

@@ -28,6 +28,7 @@ const AdminLeadsPage = React.lazy(() => import('./pages/AdminLeadsPage').then(m 
 
 import { AIChatbot } from './components/AIChatbot';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import LoadingLogo from './components/LoadingLogo';
 
 // Component to handle scroll to top on route change
 const ScrollToTop: React.FC = () => {
@@ -53,8 +54,8 @@ function App() {
                 <ScrollToTop />
                 <Navigation />
                 <React.Suspense fallback={
-                  <div className="min-h-screen flex items-center justify-center bg-black">
-                    <div className="w-12 h-12 border-4 border-brand-orange border-t-transparent rounded-full animate-spin"></div>
+                  <div className="min-h-screen flex items-center justify-center bg-white">
+                    <LoadingLogo size="large" text="Loading Luxury..." />
                   </div>
                 }>
                   <Routes>

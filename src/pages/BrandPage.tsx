@@ -1,8 +1,10 @@
 import React, { useState, useMemo } from 'react';
-import { Search, ArrowRight } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { automotiveService, type AutomotiveItem } from '../lib/supabase';
 import CustomSelect from '../components/CustomSelect';
+import LoadingLogo from '../components/LoadingLogo';
+import VehicleCard from '../components/VehicleCard';
 
 const BrandPage: React.FC = () => {
   const { brand } = useParams<{ brand: string }>();
@@ -164,96 +166,21 @@ const BrandPage: React.FC = () => {
       <section ref={resultsRef} className="py-20 px-6 bg-white">
         <div className="max-w-7xl mx-auto">
           {loading ? (
-            <div className="text-center py-20">
-              <div className="animate-spin border-4 border-gray-300 border-t-brand-orange h-12 w-12 mx-auto mb-4 rounded-full"></div>
-              <p className="text-xl text-gray-600">Loading {brandName} collection...</p>
+            <div className="flex justify-center py-20">
+              <LoadingLogo size="large" text={`Loading ${brandName} collection...`} />
             </div>
           ) : (
             <>
               {viewMode === 'double' ? (
-                <div className="grid gap-8 grid-cols-1 md:grid-cols-2">
+                <div className="grid gap-6 md:gap-8 grid-cols-1 md:grid-cols-2">
                   {filteredVehicles.map((vehicle, index) => (
-                    <div
-                      key={vehicle.id}
-                      className="group overflow-hidden card-hover bg-white border border-gray-200 rounded-sm hover:border-brand-orange hover:shadow-md transition-all duration-300 flex flex-col h-full"
-                      style={{ animationDelay: `${index * 100}ms` }}
-                    >
-                      <div className="relative overflow-hidden border-b border-gray-100">
-                        <img
-                          src={vehicle.primary_image}
-                          alt={vehicle.model}
-                          className="w-full h-80 object-contain group-hover:scale-105 transition-transform duration-500 p-4"
-                        />
-                      </div>
-
-                      <div className="p-6 flex flex-col flex-1">
-                        <div className="mb-4 flex-1">
-                          <h3 className="text-xl font-bold mb-2 text-gray-900">
-                            {vehicle.model}
-                          </h3>
-                          <div className="flex items-center gap-2 text-gray-500 text-sm">
-                            <span className="font-semibold">{vehicle.brand}</span>
-                            <span>•</span>
-                            <span>{vehicle.year}</span>
-                          </div>
-                        </div>
-
-                        <Link
-                          to={`/vehicle/${vehicle.id}`}
-                          className="btn-primary w-full text-center block text-sm hover:scale-105 transition-all duration-300 mt-auto rounded-sm"
-                        >
-                          View Details
-                        </Link>
-                      </div>
-                    </div>
+                    <VehicleCard key={vehicle.id} vehicle={vehicle} index={index} layout="grid" />
                   ))}
                 </div>
               ) : (
-                <div className="space-y-6">
+                <div className="flex flex-col gap-6">
                   {filteredVehicles.map((vehicle, index) => (
-                    <div
-                      key={vehicle.id}
-                      className="border border-gray-200 bg-white p-6 group rounded-sm hover:border-brand-orange hover:shadow-md transition-all duration-300"
-                      style={{ animationDelay: `${index * 50}ms` }}
-                    >
-                      <div className="grid md:grid-cols-4 gap-6 items-center">
-                        <div className="relative overflow-hidden rounded-sm border-r border-gray-100 pr-6">
-                          <img
-                            src={vehicle.primary_image}
-                            alt={vehicle.model}
-                            className="w-full h-32 object-contain group-hover:scale-105 transition-transform duration-500 p-2"
-                          />
-                        </div>
-
-                        <div className="md:col-span-2 space-y-2">
-                          <h3 className="text-2xl font-bold text-gray-900 mb-2">
-                            {vehicle.model}
-                          </h3>
-                          <div className="flex items-center gap-3 text-gray-500 text-sm">
-                            <span className="font-semibold">{vehicle.brand}</span>
-                            <span>•</span>
-                            <span>{vehicle.year}</span>
-                            <span>•</span>
-                            <span className="bg-brand-orange/10 text-brand-orange px-2 py-1 text-xs font-bold rounded-sm border border-brand-orange/20 uppercase tracking-wider">
-                              {vehicle.style}
-                            </span>
-                          </div>
-                          <p className="text-gray-600 leading-relaxed line-clamp-2 mt-2">
-                            {vehicle.description}
-                          </p>
-                        </div>
-
-                        <div className="text-center md:text-right">
-                          <Link
-                            to={`/vehicle/${vehicle.id}`}
-                            className="btn-primary inline-flex items-center gap-2 hover:scale-105 transition-all duration-300 rounded-sm"
-                          >
-                            <span>Details</span>
-                            <ArrowRight className="h-4 w-4" />
-                          </Link>
-                        </div>
-                      </div>
-                    </div>
+                    <VehicleCard key={vehicle.id} vehicle={vehicle} index={index} layout="list" />
                   ))}
                 </div>
               )}

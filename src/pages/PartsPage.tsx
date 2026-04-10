@@ -159,7 +159,7 @@ const PartsPage: React.FC = () => {
                             <img
                               src={getImageUrl(part.primary_image)}
                               alt={part.name}
-                              className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 p-4"
+                              className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                             />
                             {part.stock_quantity === 0 && (
                               <div className="absolute top-2 right-2 bg-gray-900 text-white px-2 py-1 text-[10px] md:text-xs font-bold rounded-sm">
@@ -201,7 +201,7 @@ const PartsPage: React.FC = () => {
                             <img
                               src={getImageUrl(part.primary_image)}
                               alt={part.name}
-                              className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 p-2"
+                              className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                             />
                             {part.stock_quantity === 0 && (
                               <div className="absolute top-1 right-1 bg-gray-900 text-white px-1.5 py-0.5 text-[9px] font-bold rounded-sm">

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import { X, Bot, User, RefreshCw, Send } from 'lucide-react';
 import { getChatResponse } from '../lib/openai';
 import toast from 'react-hot-toast';
@@ -185,6 +186,7 @@ const LANG_FLAGS: Record<Language, string> = {
     ja: '🇯🇵',
     de: '🇩🇪',
 }; export const AIChatbot: React.FC = () => {
+    const location = useLocation();
     const [language, setLanguage] = useState<Language>('en');
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState<Message[]>([]);
@@ -202,6 +204,12 @@ const LANG_FLAGS: Record<Language, string> = {
         if (Array.isArray(val)) return val;
         return val ?? key;
     };
+
+    // Only show on main pages
+    const mainPages = ['/', '/inventory', '/accessories', '/parts', '/oils', '/booking', '/about', '/contact'];
+    const isMainPage = mainPages.includes(location.pathname);
+
+    if (!isMainPage) return null;
 
     const getInitialMessage = (lang: Language): Message => ({
         id: 'welcome',

@@ -24,10 +24,10 @@ const InventoryPage: React.FC = () => {
   const [selectedStyle, setSelectedStyle] = useState('all');
   const [viewMode, setViewMode] = useState<'compact' | 'grid'>('compact');
   const [vehicles, setVehicles] = useState<AutomotiveItem[]>([]);
-  const [brands, setBrands] = useState<string[]>([]);
-  const [styles, setStyles] = useState<string[]>([]);
+  const [brands, setBrands] = useState<string[]>(['all']);
+  const [styles, setStyles] = useState<string[]>(['all']);
   const [loading, setLoading] = useState(true);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
 
   const resultsRef = React.useRef<HTMLElement>(null);
@@ -37,8 +37,8 @@ const InventoryPage: React.FC = () => {
       setLoading(true);
       try {
         const vehiclesData = await automotiveService.getAll();
-        const brandsData = [...new Set(vehiclesData.map(vehicle => vehicle.brand))].sort();
-        const stylesData = [...new Set(vehiclesData.filter(v => v.style).map(vehicle => vehicle.style!))].sort();
+        const brandsData = [...new Set(vehiclesData.map(vehicle => vehicle.brand).filter(Boolean).map(String))].sort();
+        const stylesData = [...new Set(vehiclesData.filter(v => v.style).map(vehicle => vehicle.style!).filter(Boolean).map(String))].sort();
 
         setVehicles(vehiclesData);
         setBrands(['all', ...brandsData]);

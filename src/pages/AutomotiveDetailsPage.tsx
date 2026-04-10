@@ -20,6 +20,32 @@ const AutomotiveDetailsPage: React.FC = () => {
     message: ''
   });
 
+  const touchStartX = React.useRef<number | null>(null);
+  const touchEndX = React.useRef<number | null>(null);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.targetTouches[0].clientX;
+    touchEndX.current = e.targetTouches[0].clientX;
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    touchEndX.current = e.targetTouches[0].clientX;
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchStartX.current || !touchEndX.current) return;
+    const deltaX = touchStartX.current - touchEndX.current;
+    if (Math.abs(deltaX) > 50) {
+      if (deltaX > 0) {
+        nextImage();
+      } else {
+        prevImage();
+      }
+    }
+    touchStartX.current = null;
+    touchEndX.current = null;
+  };
+
 
   React.useEffect(() => {
     const loadVehicle = async () => {
@@ -185,7 +211,13 @@ const AutomotiveDetailsPage: React.FC = () => {
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
             {/* Image Gallery */}
             <div className="space-y-6 animate-slide-left">
-              <div className="relative overflow-hidden group cursor-pointer rounded-lg bg-gray-100" onClick={() => setIsFullscreen(true)}>
+              <div 
+                className="relative overflow-hidden group cursor-pointer rounded-lg bg-gray-100 touch-pan-y" 
+                onClick={() => setIsFullscreen(true)}
+                onTouchStart={handleTouchStart}
+                onTouchMove={handleTouchMove}
+                onTouchEnd={handleTouchEnd}
+              >
                 <div className="absolute top-4 left-4 bg-brand-orange text-white px-4 py-1.5 font-heading italic font-extrabold tracking-widest text-xs md:text-sm z-10 skew-x-[-10deg] uppercase shadow-md">
                   <span className="block skew-x-[10deg]">{vehicle.brand}</span>
                 </div>
@@ -206,7 +238,7 @@ const AutomotiveDetailsPage: React.FC = () => {
                         e.stopPropagation();
                         prevImage();
                       }}
-                      className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/30 text-white backdrop-blur-sm p-2 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-black/50 hover:scale-110 z-10 shadow-sm"
+                      className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/30 text-white backdrop-blur-sm p-2 rounded-full opacity-0 md:group-hover:opacity-100 transition-all duration-300 hover:bg-black/50 hover:scale-110 z-10 shadow-sm hidden md:flex items-center justify-center"
                     >
                       <ChevronLeft className="h-6 w-6" strokeWidth={1.5} />
                     </button>
@@ -216,7 +248,7 @@ const AutomotiveDetailsPage: React.FC = () => {
                         e.stopPropagation();
                         nextImage();
                       }}
-                      className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/30 text-white backdrop-blur-sm p-2 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-black/50 hover:scale-110 z-10 shadow-sm"
+                      className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/30 text-white backdrop-blur-sm p-2 rounded-full opacity-0 md:group-hover:opacity-100 transition-all duration-300 hover:bg-black/50 hover:scale-110 z-10 shadow-sm hidden md:flex items-center justify-center"
                     >
                       <ChevronRight className="h-6 w-6" strokeWidth={1.5} />
                     </button>
@@ -464,8 +496,11 @@ const AutomotiveDetailsPage: React.FC = () => {
       {/* Fullscreen Image Modal */}
       {isFullscreen && (
         <div
-          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex items-center justify-center transition-opacity duration-300"
+          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex items-center justify-center transition-opacity duration-300 touch-none"
           onClick={() => setIsFullscreen(false)}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
         >
           {/* Top Bar for Controls */}
           <div className="absolute top-0 inset-x-0 p-6 flex justify-between items-center z-50 bg-gradient-to-b from-black/60 to-transparent pointer-events-none">
@@ -491,7 +526,7 @@ const AutomotiveDetailsPage: React.FC = () => {
                   e.stopPropagation();
                   prevImage();
                 }}
-                className="absolute left-4 md:left-8 top-1/2 transform -translate-y-1/2 text-white/50 hover:text-white hover:scale-110 p-4 transition-all duration-300 z-50"
+                className="absolute left-4 md:left-8 top-1/2 transform -translate-y-1/2 text-white/50 hover:text-white hover:scale-110 p-4 transition-all duration-300 z-50 hidden md:flex items-center justify-center"
               >
                 <ChevronLeft className="h-12 w-12 md:h-16 md:w-16" strokeWidth={1} />
               </button>
@@ -501,7 +536,7 @@ const AutomotiveDetailsPage: React.FC = () => {
                   e.stopPropagation();
                   nextImage();
                 }}
-                className="absolute right-4 md:right-8 top-1/2 transform -translate-y-1/2 text-white/50 hover:text-white hover:scale-110 p-4 transition-all duration-300 z-50"
+                className="absolute right-4 md:right-8 top-1/2 transform -translate-y-1/2 text-white/50 hover:text-white hover:scale-110 p-4 transition-all duration-300 z-50 hidden md:flex items-center justify-center"
               >
                 <ChevronRight className="h-12 w-12 md:h-16 md:w-16" strokeWidth={1} />
               </button>

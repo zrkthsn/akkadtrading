@@ -22,10 +22,10 @@ const PartsPage: React.FC = () => {
   const [selectedBrand, setSelectedBrand] = useState('all');
   const [selectedCompatibility, setSelectedCompatibility] = useState('all');
   const [parts, setParts] = useState<Part[]>([]);
-  const [brands, setBrands] = useState<string[]>([]);
-  const [compatibilities, setCompatibilities] = useState<string[]>([]);
+  const [brands, setBrands] = useState<string[]>(['all']);
+  const [compatibilities, setCompatibilities] = useState<string[]>(['all']);
   const [loading, setLoading] = useState(true);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
 
   const resultsRef = React.useRef<HTMLElement>(null);

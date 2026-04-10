@@ -261,7 +261,7 @@ const HomePage: React.FC = () => {
               </Link>
               <Link
                 to="/booking"
-                className="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-md border border-white/30 text-white font-black px-4 md:px-8 py-3 md:py-5 text-xs md:text-base hover:bg-white hover:text-brand-orange hover:scale-105 transition-all duration-300 font-heading tracking-widest diagonal-cut flex-1 md:flex-none"
+                className="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-md border border-white/30 text-white font-black px-4 md:px-8 py-3 md:py-5 text-xs md:text-base hover:bg-white hover:text-brand-orange hover:scale-105 transition-all duration-300 font-heading tracking-widest diagonal-cut-reverse flex-1 md:flex-none"
               >
                 <span>{t('nav.bookService')}</span>
               </Link>
@@ -294,7 +294,7 @@ const HomePage: React.FC = () => {
               {/* Search Input */}
               <form
                 onSubmit={handleSearch}
-                className="flex w-full bg-white/10 backdrop-blur-md border border-white/20 diagonal-cut overflow-hidden group focus-within:border-brand-orange transition-all duration-300"
+                className="flex w-full bg-white/10 backdrop-blur-md border border-white/20 overflow-hidden group focus-within:border-brand-orange transition-all duration-300"
               >
                 <div className="relative flex-1 flex items-center">
                   <Search className="absolute left-4 h-5 w-5 text-white/50 group-focus-within:text-brand-orange transition-colors" />

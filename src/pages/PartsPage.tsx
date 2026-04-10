@@ -25,7 +25,7 @@ const PartsPage: React.FC = () => {
   const [brands, setBrands] = useState<string[]>(['all']);
   const [compatibilities, setCompatibilities] = useState<string[]>(['all']);
   const [loading, setLoading] = useState(true);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
 
   const resultsRef = React.useRef<HTMLElement>(null);

@@ -316,11 +316,20 @@ html {
 
 /* Diagonal cuts */
 .diagonal-cut {
-  clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%);
+  clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%);
 }
 
 .diagonal-cut-reverse {
   clip-path: polygon(5% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Matching diagonal cuts for side-by-side buttons */
+.diagonal-cut-left {
+  clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%);
+}
+
+.diagonal-cut-right {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 5% 100%);
 }
 
 /* Glass effect */

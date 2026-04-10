@@ -27,7 +27,7 @@ const InventoryPage: React.FC = () => {
   const [brands, setBrands] = useState<string[]>(['all']);
   const [styles, setStyles] = useState<string[]>(['all']);
   const [loading, setLoading] = useState(true);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
 
   const resultsRef = React.useRef<HTMLElement>(null);

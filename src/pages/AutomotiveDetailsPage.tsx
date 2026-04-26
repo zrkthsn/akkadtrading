@@ -75,7 +75,7 @@ const AutomotiveDetailsPage: React.FC = () => {
     loadVehicle();
   }, [id]);
 
-  const allImages = vehicle ? [vehicle.primary_image, ...vehicle.sub_images] : [];
+  const allImages = vehicle ? [vehicle.primary_image, ...(vehicle.sub_images || [])] : [];
 
   const nextImage = React.useCallback(() => {
     setCurrentImageIndex((prev) => (prev + 1) % allImages.length);
@@ -145,7 +145,7 @@ const AutomotiveDetailsPage: React.FC = () => {
     "@context": "https://schema.org/",
     "@type": "Product",
     "name": `${vehicle.brand} ${vehicle.model} (${vehicle.year})`,
-    "image": [vehicle.primary_image, ...vehicle.sub_images],
+    "image": [vehicle.primary_image, ...(vehicle.sub_images || [])],
     "description": vehicle.description,
     "brand": {
       "@type": "Brand",

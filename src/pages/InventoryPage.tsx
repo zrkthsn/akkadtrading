@@ -62,7 +62,7 @@ const InventoryPage: React.FC = () => {
   React.useEffect(() => {
     if (typeof window !== 'undefined' && window.matchMedia) {
       const isDesktop = window.matchMedia('(min-width: 768px)').matches;
-      setViewMode(isDesktop ? 'grid' : 'compact');
+      setViewMode('grid');
     }
   }, []);
 

@@ -11,11 +11,30 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 // ---------------------------------------------------------------------------
 // Automotive service
 // ---------------------------------------------------------------------------
+
+const LIST_COLUMNS = `
+  id, model, brand, year, engine, style, description, specifications, features, 
+  warranty, availability, is_featured, mileage, price, sold_price, sold_at, 
+  cost_price, buyer_name, buyer_phone, color, transmission, created_at, updated_at
+`.replace(/\s+/g, '');
+
 export const automotiveService = {
+  async fetchVehicleImage(id: string, type: 'primary' | 'sub' = 'primary'): Promise<string | string[]> {
+    try {
+      const column = type === 'primary' ? 'primary_image' : 'sub_images';
+      const { data, error } = await supabase.from('automotive').select(column).eq('id', id).maybeSingle();
+      if (error) throw error;
+      return data ? (data as any)[column] : (type === 'primary' ? '' : []);
+    } catch (err) {
+      console.error('Error fetching vehicle image:', err);
+      return type === 'primary' ? '' : [];
+    }
+  },
   async getAll(): Promise<AutomotiveItem[]> {
     const { data, error } = await supabase
       .from('automotive')
-      .select('*')
+      .select(LIST_COLUMNS)
+      .eq('is_public', true)
       .order('created_at', { ascending: false });
 
     if (error) throw new Error(`Failed to fetch automotive items: ${error.message}`);
@@ -25,7 +44,8 @@ export const automotiveService = {
   async getFeatured(): Promise<AutomotiveItem[]> {
     const { data, error } = await supabase
       .from('automotive')
-      .select('*')
+      .select(LIST_COLUMNS)
+      .eq('is_public', true)
       .eq('is_featured', true)
       .order('created_at', { ascending: false });
 

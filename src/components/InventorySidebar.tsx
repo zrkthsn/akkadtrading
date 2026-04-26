@@ -55,23 +55,7 @@ const InventorySidebar: React.FC<InventorySidebarProps> = ({
             <X className="h-5 w-5" />
           </button>
 
-          <div>
-            <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-brand-orange mb-3">
-              {t('common.search')}
-            </label>
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
-              <input
-                type="text"
-                placeholder={t('common.searchPlaceholder')}
-                value={searchTerm}
-                onChange={(e) => onSearchChange(e.target.value)}
-                className="w-full bg-gray-50 border border-gray-100 pl-10 pr-3 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-brand-orange transition-all duration-300 rounded-sm"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-6">
+          <div className="space-y-6 pt-6">
             {filters.map((filter, index) => (
               <div key={index} className="space-y-3">
                 <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-brand-orange">

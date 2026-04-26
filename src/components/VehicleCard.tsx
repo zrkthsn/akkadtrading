@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { type AutomotiveItem } from '../lib/supabase';
+import { LazyImage } from './LazyImage';
+import { automotiveService } from '../lib/supabase';
 
 interface VehicleCardProps {
   vehicle: AutomotiveItem;
@@ -17,11 +19,12 @@ const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'gri
         style={{ animationDelay: `${index * 80}ms` }}
       >
         <div className="relative w-32 md:w-48 flex-shrink-0 overflow-hidden bg-gray-50 border-r border-gray-100 flex items-center justify-center p-2">
-          <img
+          <LazyImage
+            id={vehicle.id}
+            fetcher={automotiveService.fetchVehicleImage}
             src={vehicle.primary_image}
             alt={vehicle.model}
             className="w-full h-full object-cover rounded shadow-sm group-hover:scale-105 transition-transform duration-500"
-            loading="lazy"
           />
         </div>
         <div className="flex flex-col py-4 pr-5 flex-1 min-w-0 justify-center">
@@ -47,12 +50,13 @@ const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'gri
       style={{ animationDelay: `${index * 80}ms` }}
     >
       <div className="relative w-full aspect-[4/3] overflow-hidden bg-gray-50 border-b border-gray-100 flex items-center justify-center p-4">
-        <img
-          src={vehicle.primary_image}
-          alt={vehicle.model}
-          className="w-full h-full object-cover rounded shadow-sm group-hover:scale-105 transition-transform duration-700"
-          loading="lazy"
-        />
+        <LazyImage
+            id={vehicle.id}
+            fetcher={automotiveService.fetchVehicleImage}
+            src={vehicle.primary_image}
+            alt={vehicle.model}
+            className="w-full h-full object-cover rounded shadow-sm group-hover:scale-105 transition-transform duration-700"
+          />
       </div>
 
       <div className="px-5 py-5 flex flex-col flex-1 bg-white">

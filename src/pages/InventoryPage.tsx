@@ -27,7 +27,7 @@ const InventoryPage: React.FC = () => {
   const [brands, setBrands] = useState<string[]>(['all']);
   const [styles, setStyles] = useState<string[]>(['all']);
   const [loading, setLoading] = useState(true);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
 
   const resultsRef = React.useRef<HTMLElement>(null);
@@ -132,7 +132,21 @@ const InventoryPage: React.FC = () => {
                 <span className="hidden md:inline">{sidebarOpen ? 'Hide Filters' : 'Show Filters'}</span>
                 <span className="md:hidden">{t('common.filter')}</span>
               </button>
-              <div className="flex items-center gap-2 ml-auto">
+
+              <div className="flex-1 mx-4 max-w-xl">
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                  <input
+                    type="text"
+                    placeholder={t('common.searchPlaceholder')}
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    className="w-full bg-gray-50 border border-gray-200 pl-10 pr-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all duration-300 rounded-sm"
+                  />
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 ml-auto shrink-0">
                 <button
                   onClick={() => setViewMode('compact')}
                   className={`p-2 rounded-sm transition-all duration-200 ${viewMode === 'compact' ? 'bg-brand-orange text-white' : 'text-gray-400 hover:text-gray-600 hover:bg-gray-50'}`}

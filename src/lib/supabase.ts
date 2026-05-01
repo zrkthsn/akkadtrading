@@ -13,9 +13,14 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 // ---------------------------------------------------------------------------
 
 const LIST_COLUMNS = `
+  id, model, brand, year, engine, style, availability, is_featured, 
+  mileage, price, created_at
+`.replace(/\s+/g, '');
+
+const DETAIL_COLUMNS = `
   id, model, brand, year, engine, style, description, specifications, features, 
-  warranty, availability, is_featured, mileage, price, sold_price, sold_at, 
-  cost_price, buyer_name, buyer_phone, color, transmission, created_at, updated_at
+  warranty, availability, is_featured, mileage, price, color, transmission, 
+  created_at, updated_at
 `.replace(/\s+/g, '');
 
 export const automotiveService = {
@@ -56,14 +61,11 @@ export const automotiveService = {
   async getById(id: string): Promise<AutomotiveItem | null> {
     const { data, error } = await supabase
       .from('automotive')
-      .select('*')
+      .select(DETAIL_COLUMNS)
       .eq('id', id)
-      .single();
+      .maybeSingle();
 
-    if (error) {
-      if (error.code === 'PGRST116') return null;
-      throw new Error(`Failed to fetch automotive item: ${error.message}`);
-    }
+    if (error) throw new Error(`Failed to fetch automotive item: ${error.message}`);
     return data;
   },
 
@@ -102,13 +104,19 @@ export const automotiveService = {
 };
 
 // ---------------------------------------------------------------------------
-// Accessory service
+// Accessories service
 // ---------------------------------------------------------------------------
+
+const ACCESSORY_LIST_COLUMNS = `
+  id, name, brand, price, category, stock_quantity, 
+  is_featured, created_at
+`.replace(/\s+/g, '');
+
 export const accessoryService = {
   async getAll(): Promise<Accessory[]> {
     const { data, error } = await supabase
       .from('accessories')
-      .select('*')
+      .select(ACCESSORY_LIST_COLUMNS)
       .order('created_at', { ascending: false });
 
     if (error) throw new Error(`Failed to fetch accessories: ${error.message}`);
@@ -129,7 +137,7 @@ export const accessoryService = {
   async getById(id: string): Promise<Accessory | null> {
     const { data, error } = await supabase
       .from('accessories')
-      .select('*')
+      .select('id, name, brand, description, price, category, stock_quantity, units_sold, is_featured, created_at, updated_at')
       .eq('id', id)
       .maybeSingle();
 
@@ -137,27 +145,33 @@ export const accessoryService = {
     return data;
   },
 
-  async getBrands(): Promise<string[]> {
-    const { data, error } = await supabase.from('accessories').select('brand');
-    if (error || !data) return [];
-    return [...new Set(data.filter(i => i && i.brand).map(item => item.brand!))].sort();
-  },
-
-  async getCategories(): Promise<string[]> {
-    const { data, error } = await supabase.from('accessories').select('category');
-    if (error || !data) return [];
-    return [...new Set(data.filter(i => i && i.category).map(item => item.category!))].sort();
+  async fetchImage(id: string, type: 'primary' | 'sub' = 'primary'): Promise<string | string[]> {
+    try {
+      const column = type === 'primary' ? 'primary_image' : 'sub_images';
+      const { data, error } = await supabase.from('accessories').select(column).eq('id', id).maybeSingle();
+      if (error) throw error;
+      return data ? (data as any)[column] : (type === 'primary' ? '' : []);
+    } catch (err) {
+      console.error('Error fetching accessory image:', err);
+      return type === 'primary' ? '' : [];
+    }
   }
 };
 
 // ---------------------------------------------------------------------------
 // Parts service
 // ---------------------------------------------------------------------------
+
+const PART_LIST_COLUMNS = `
+  id, name, brand, price, part_number, compatibility, 
+  stock_quantity, is_featured, created_at
+`.replace(/\s+/g, '');
+
 export const partService = {
   async getAll(): Promise<Part[]> {
     const { data, error } = await supabase
       .from('parts')
-      .select('*')
+      .select(PART_LIST_COLUMNS)
       .order('created_at', { ascending: false });
 
     if (error) throw new Error(`Failed to fetch parts: ${error.message}`);
@@ -167,7 +181,7 @@ export const partService = {
   async getById(id: string): Promise<Part | null> {
     const { data, error } = await supabase
       .from('parts')
-      .select('*')
+      .select('id, name, brand, description, price, part_number, compatibility, stock_quantity, units_sold, is_featured, created_at, updated_at')
       .eq('id', id)
       .maybeSingle();
 
@@ -175,27 +189,33 @@ export const partService = {
     return data;
   },
 
-  async getBrands(): Promise<string[]> {
-    const { data, error } = await supabase.from('parts').select('brand');
-    if (error) return [];
-    return [...new Set(data.map(item => item.brand))].sort();
-  },
-
-  async getCategories(): Promise<string[]> {
-    const { data, error } = await supabase.from('parts').select('compatibility');
-    if (error) return [];
-    return [...new Set(data.filter(i => i.compatibility).map(item => item.compatibility!))].sort();
+  async fetchImage(id: string, type: 'primary' | 'sub' = 'primary'): Promise<string | string[]> {
+    try {
+      const column = type === 'primary' ? 'primary_image' : 'sub_images';
+      const { data, error } = await supabase.from('parts').select(column).eq('id', id).maybeSingle();
+      if (error) throw error;
+      return data ? (data as any)[column] : (type === 'primary' ? '' : []);
+    } catch (err) {
+      console.error('Error fetching part image:', err);
+      return type === 'primary' ? '' : [];
+    }
   }
 };
 
 // ---------------------------------------------------------------------------
 // Oils service
 // ---------------------------------------------------------------------------
+
+const OIL_LIST_COLUMNS = `
+  id, name, brand, price, category, 
+  stock_quantity, is_featured, created_at
+`.replace(/\s+/g, '');
+
 export const oilService = {
   async getAll(): Promise<Oil[]> {
     const { data, error } = await supabase
       .from('oils_lubricants')
-      .select('*')
+      .select(OIL_LIST_COLUMNS)
       .order('created_at', { ascending: false });
 
     if (error) throw new Error(`Failed to fetch oils & lubricants: ${error.message}`);
@@ -205,7 +225,7 @@ export const oilService = {
   async getById(id: string): Promise<Oil | null> {
     const { data, error } = await supabase
       .from('oils_lubricants')
-      .select('*')
+      .select('id, name, brand, description, price, category, stock_quantity, units_sold, is_featured, created_at, updated_at')
       .eq('id', id)
       .maybeSingle();
 
@@ -213,16 +233,16 @@ export const oilService = {
     return data;
   },
 
-  async getBrands(): Promise<string[]> {
-    const { data, error } = await supabase.from('oils_lubricants').select('brand');
-    if (error) return [];
-    return [...new Set(data.map(item => item.brand))].sort();
-  },
-
-  async getCategories(): Promise<string[]> {
-    const { data, error } = await supabase.from('oils_lubricants').select('category');
-    if (error) return [];
-    return [...new Set(data.filter(i => i.category).map(item => item.category!))].sort();
+  async fetchImage(id: string, type: 'primary' | 'sub' = 'primary'): Promise<string | string[]> {
+    try {
+      const column = type === 'primary' ? 'primary_image' : 'sub_images';
+      const { data, error } = await supabase.from('oils_lubricants').select(column).eq('id', id).maybeSingle();
+      if (error) throw error;
+      return data ? (data as any)[column] : (type === 'primary' ? '' : []);
+    } catch (err) {
+      console.error('Error fetching oil image:', err);
+      return type === 'primary' ? '' : [];
+    }
   }
 };
 

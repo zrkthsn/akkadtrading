@@ -11,7 +11,9 @@ const AutomotiveDetailsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const [currentImageIndex, setCurrentImageIndex] = React.useState(0);
   const [vehicle, setVehicle] = React.useState<AutomotiveItem | null>(null);
+  const [images, setImages] = React.useState<{primary: string, sub: string[]}>({primary: '', sub: []});
   const [loading, setLoading] = React.useState(true);
+  const [imagesLoading, setImagesLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [isFullscreen, setIsFullscreen] = React.useState(false);
   const [isModalOpen, setIsModalOpen] = React.useState(false);
@@ -75,7 +77,35 @@ const AutomotiveDetailsPage: React.FC = () => {
     loadVehicle();
   }, [id]);
 
-  const allImages = vehicle ? [vehicle.primary_image, ...(vehicle.sub_images || [])] : [];
+  // Separate effect for images to prevent timeout blocking
+  React.useEffect(() => {
+    const loadImages = async () => {
+      if (!id || !vehicle) return;
+      
+      setImagesLoading(true);
+      try {
+        const [primary, sub] = await Promise.all([
+          automotiveService.fetchVehicleImage(id, 'primary'),
+          automotiveService.fetchVehicleImage(id, 'sub')
+        ]);
+        
+        setImages({
+          primary: primary as string,
+          sub: sub as string[]
+        });
+      } catch (err) {
+        console.error('Error loading vehicle images:', err);
+      } finally {
+        setImagesLoading(false);
+      }
+    };
+
+    if (vehicle) {
+      loadImages();
+    }
+  }, [id, vehicle]);
+
+  const allImages = images.primary ? [images.primary, ...images.sub] : [];
 
   const nextImage = React.useCallback(() => {
     setCurrentImageIndex((prev) => (prev + 1) % allImages.length);
@@ -145,7 +175,7 @@ const AutomotiveDetailsPage: React.FC = () => {
     "@context": "https://schema.org/",
     "@type": "Product",
     "name": `${vehicle.brand} ${vehicle.model} (${vehicle.year})`,
-    "image": [vehicle.primary_image, ...(vehicle.sub_images || [])],
+    "image": images.primary ? [images.primary, ...images.sub] : [],
     "description": vehicle.description,
     "brand": {
       "@type": "Brand",
@@ -193,7 +223,7 @@ const AutomotiveDetailsPage: React.FC = () => {
       <SEO
         title={`${vehicle.model} (${vehicle.brand})`}
         description={vehicle.description}
-        image={vehicle.primary_image}
+        image={images.primary || undefined}
         url={`/inventory/${vehicle.id}`}
         type="article"
       />
@@ -221,11 +251,17 @@ const AutomotiveDetailsPage: React.FC = () => {
                 <div className="absolute top-4 left-4 bg-brand-orange text-white px-4 py-1.5 font-heading italic font-extrabold tracking-widest text-xs md:text-sm z-10 skew-x-[-10deg] uppercase shadow-md">
                   <span className="block skew-x-[10deg]">{vehicle.brand}</span>
                 </div>
-                <img
-                  src={allImages[currentImageIndex]}
-                  alt={vehicle.model}
-                  className="w-full h-48 md:h-[400px] object-cover transition-all duration-700 hover:scale-105"
-                />
+                {imagesLoading && !allImages.length ? (
+                  <div className="w-full h-48 md:h-[400px] flex items-center justify-center bg-gray-100 animate-pulse">
+                    <LoadingLogo size="small" />
+                  </div>
+                ) : (
+                  <img
+                    src={allImages[currentImageIndex] || '/logo.jpg'}
+                    alt={vehicle.model}
+                    className="w-full h-48 md:h-[400px] object-cover transition-all duration-700 hover:scale-105"
+                  />
+                )}
                 
                 {/* Overlay Gradient */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
@@ -329,7 +365,7 @@ const AutomotiveDetailsPage: React.FC = () => {
                     {vehicle.style}
                   </span>
                 </div>
-                <p className="text-gray-600 text-xs md:text-sm leading-snug line-clamp-2 md:line-clamp-3">
+                <p className="text-gray-600 text-xs md:text-sm leading-snug">
                   {vehicle.description}
                 </p>
               </div>

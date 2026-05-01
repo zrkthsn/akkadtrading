@@ -34,6 +34,9 @@ const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'gri
           <h3 className="text-base md:text-lg font-bold mb-1 text-gray-900 leading-tight line-clamp-2 transition-colors group-hover:text-brand-orange">
             {vehicle.model}
           </h3>
+          <p className="text-gray-500 text-[10px] md:text-xs line-clamp-1 mb-2">
+            {vehicle.description}
+          </p>
           <div className="flex items-center justify-between mt-auto pt-2">
             <span className="font-medium text-gray-700 bg-gray-100 px-2 py-0.5 rounded text-xs">{vehicle.year}</span>
           </div>
@@ -64,9 +67,12 @@ const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'gri
           <div className="text-gray-500 font-bold italic uppercase tracking-wider text-[10px] md:text-xs mb-0.5 line-clamp-1">
             {vehicle.brand}
           </div>
-          <h3 className="text-black font-black italic uppercase text-base md:text-lg leading-tight mb-4 line-clamp-2 transition-colors group-hover:text-brand-orange">
+          <h3 className="text-black font-black italic uppercase text-base md:text-lg leading-tight mb-2 line-clamp-2 transition-colors group-hover:text-brand-orange">
             {vehicle.model}
           </h3>
+          <p className="text-gray-500 text-[10px] md:text-xs line-clamp-2 mb-4">
+            {vehicle.description}
+          </p>
         </div>
         <div className="flex items-center justify-between mt-auto">
           <span className="text-black font-bold italic text-sm md:text-base">{vehicle.year}</span>

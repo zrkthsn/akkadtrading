@@ -7,6 +7,7 @@ import InventorySidebar from '../components/InventorySidebar';
 import SEO from '../components/SEO';
 import { useLanguage } from '../contexts/LanguageContext';
 import LoadingLogo from '../components/LoadingLogo';
+import { LazyImage } from '../components/LazyImage';
 
 const PartsPage: React.FC = () => {
   const { t } = useLanguage();
@@ -25,7 +26,7 @@ const PartsPage: React.FC = () => {
   const [brands, setBrands] = useState<string[]>(['all']);
   const [compatibilities, setCompatibilities] = useState<string[]>(['all']);
   const [loading, setLoading] = useState(true);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
 
   const resultsRef = React.useRef<HTMLElement>(null);
@@ -35,8 +36,10 @@ const PartsPage: React.FC = () => {
       setLoading(true);
       try {
         const partsData = await partService.getAll();
-        const brandsData = await partService.getBrands();
-        const compatibilitiesData = await partService.getCategories(); // This returns compatibility set in service
+        
+        // Calculate brands and compatibilities locally from the full dataset
+        const brandsData = [...new Set(partsData.filter(i => i && i.brand).map(item => item.brand!))].sort();
+        const compatibilitiesData = [...new Set(partsData.filter(i => i && i.compatibility).map(item => item.compatibility!))].sort();
 
         setParts(partsData);
         setBrands(['all', ...brandsData]);
@@ -156,8 +159,10 @@ const PartsPage: React.FC = () => {
                           style={{ animationDelay: `${index * 100}ms` }}
                         >
                           <div className="relative overflow-hidden border-b border-gray-100 bg-white aspect-square flex-shrink-0">
-                            <img
-                              src={getImageUrl(part.primary_image)}
+                            <LazyImage
+                              id={part.id}
+                              fetcher={partService.fetchImage}
+                              src={part.primary_image || undefined}
                               alt={part.name}
                               className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                             />
@@ -198,8 +203,10 @@ const PartsPage: React.FC = () => {
                           style={{ animationDelay: `${index * 60}ms` }}
                         >
                           <div className="relative w-24 md:w-32 flex-shrink-0 overflow-hidden bg-white border-r border-gray-100 aspect-square">
-                            <img
-                              src={getImageUrl(part.primary_image)}
+                            <LazyImage
+                              id={part.id}
+                              fetcher={partService.fetchImage}
+                              src={part.primary_image || undefined}
                               alt={part.name}
                               className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                             />

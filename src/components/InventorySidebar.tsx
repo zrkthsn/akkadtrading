@@ -25,7 +25,7 @@ const InventorySidebar: React.FC<InventorySidebarProps> = ({
   onSearchChange,
   filters,
   onReset,
-  isOpen = true,
+  isOpen = false,
   onClose
 }) => {
   const { t } = useLanguage();

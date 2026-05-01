@@ -6,6 +6,7 @@ import { getImageUrl } from '../lib/imageUtils';
 import InventorySidebar from '../components/InventorySidebar';
 import SEO from '../components/SEO';
 import { useLanguage } from '../contexts/LanguageContext';
+import { LazyImage } from '../components/LazyImage';
 
 const OilsPage: React.FC = () => {
     const { t } = useLanguage();
@@ -24,7 +25,7 @@ const OilsPage: React.FC = () => {
     const [brands, setBrands] = useState<string[]>(['all']);
     const [categories, setCategories] = useState<string[]>(['all']);
     const [loading, setLoading] = useState(true);
-    const [sidebarOpen, setSidebarOpen] = useState(true);
+    const [sidebarOpen, setSidebarOpen] = useState(false);
     const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
 
     const resultsRef = React.useRef<HTMLElement>(null);
@@ -34,8 +35,10 @@ const OilsPage: React.FC = () => {
             setLoading(true);
             try {
                 const oilsData = await oilService.getAll();
-                const brandsData = await oilService.getBrands();
-                const categoriesData = await oilService.getCategories();
+                
+                // Calculate brands and categories locally from the full dataset
+                const brandsData = [...new Set(oilsData.filter(i => i && i.brand).map(item => item.brand!))].sort();
+                const categoriesData = [...new Set(oilsData.filter(i => i && i.category).map(item => item.category!))].sort();
 
                 setOils(oilsData);
                 setBrands(['all', ...brandsData]);
@@ -154,8 +157,10 @@ const OilsPage: React.FC = () => {
                                                     style={{ animationDelay: `${index * 100}ms` }}
                                                 >
                                                     <div className="relative overflow-hidden border-b border-gray-100 bg-white aspect-square flex-shrink-0">
-                                                        <img
-                                                            src={getImageUrl(oil.primary_image)}
+                                                        <LazyImage
+                                                            id={oil.id}
+                                                            fetcher={oilService.fetchImage}
+                                                            src={oil.primary_image || undefined}
                                                             alt={oil.name}
                                                             className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                                                         />
@@ -195,8 +200,10 @@ const OilsPage: React.FC = () => {
                                                     style={{ animationDelay: `${index * 60}ms` }}
                                                 >
                                                     <div className="relative w-24 md:w-32 flex-shrink-0 overflow-hidden bg-white border-r border-gray-100 aspect-square">
-                                                        <img
-                                                            src={getImageUrl(oil.primary_image)}
+                                                        <LazyImage
+                                                            id={oil.id}
+                                                            fetcher={oilService.fetchImage}
+                                                            src={oil.primary_image || undefined}
                                                             alt={oil.name}
                                                             className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                                                         />

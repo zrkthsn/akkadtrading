@@ -11,7 +11,9 @@ const AccessoryDetailsPage: React.FC = () => {
     const { id } = useParams<{ id: string }>();
     const [currentImageIndex, setCurrentImageIndex] = React.useState(0);
     const [accessory, setAccessory] = React.useState<Accessory | null>(null);
+    const [images, setImages] = React.useState<{primary: string, sub: string[]}>({primary: '', sub: []});
     const [loading, setLoading] = React.useState(true);
+    const [imagesLoading, setImagesLoading] = React.useState(false);
     const [error, setError] = React.useState<string | null>(null);
     const [isFullscreen, setIsFullscreen] = React.useState(false);
     const [isModalOpen, setIsModalOpen] = React.useState(false);
@@ -45,7 +47,35 @@ const AccessoryDetailsPage: React.FC = () => {
         loadAccessory();
     }, [id]);
 
-    const allImages = accessory ? [accessory.primary_image, ...(accessory.sub_images || [])] : [];
+    // Separate effect for images to prevent timeout blocking
+    React.useEffect(() => {
+        const loadImages = async () => {
+            if (!id || !accessory) return;
+            
+            setImagesLoading(true);
+            try {
+                const [primary, sub] = await Promise.all([
+                    accessoryService.fetchImage(id, 'primary'),
+                    accessoryService.fetchImage(id, 'sub')
+                ]);
+                
+                setImages({
+                    primary: primary as string,
+                    sub: sub as string[]
+                });
+            } catch (err) {
+                console.error('Error loading accessory images:', err);
+            } finally {
+                setImagesLoading(false);
+            }
+        };
+
+        if (accessory) {
+            loadImages();
+        }
+    }, [id, accessory]);
+
+    const allImages = images.primary ? [images.primary, ...images.sub] : [];
 
     const nextImage = () => {
         setCurrentImageIndex((prev) => (prev + 1) % allImages.length);
@@ -93,7 +123,7 @@ const AccessoryDetailsPage: React.FC = () => {
         "@context": "https://schema.org/",
         "@type": "Product",
         "name": `${accessory.name} (${accessory.brand})`,
-        "image": [accessory.primary_image, ...(accessory.sub_images || [])].map(img => getImageUrl(img)),
+        "image": images.primary ? [images.primary, ...images.sub].map(img => getImageUrl(img)) : [],
         "description": accessory.description,
         "brand": {
             "@type": "Brand",
@@ -121,7 +151,7 @@ const AccessoryDetailsPage: React.FC = () => {
             <SEO
                 title={`${accessory.name} (${accessory.brand})`}
                 description={accessory.description ?? undefined}
-                image={getImageUrl(accessory.primary_image ?? '')}
+                image={getImageUrl(images.primary || '')}
                 url={`/accessory/${accessory.id}`}
                 type="article"
             />
@@ -136,11 +166,17 @@ const AccessoryDetailsPage: React.FC = () => {
                     <div className="grid lg:grid-cols-2 gap-16 items-start">
                         <div className="space-y-6 animate-slide-left">
                             <div className="relative border border-gray-200 bg-gray-50 overflow-hidden group cursor-pointer rounded-sm" onClick={() => setIsFullscreen(true)}>
-                                <img
-                                    src={getImageUrl(allImages[currentImageIndex])}
-                                    alt={accessory.name}
-                                    className="w-full h-64 md:h-[500px] object-contain transition-all duration-500 p-4"
-                                />
+                                {imagesLoading && !allImages.length ? (
+                                    <div className="w-full h-64 md:h-[500px] flex items-center justify-center bg-gray-50 animate-pulse">
+                                        <div className="animate-spin border-2 border-gray-300 border-t-brand-orange h-8 w-8 rounded-full"></div>
+                                    </div>
+                                ) : (
+                                    <img
+                                        src={getImageUrl(allImages[currentImageIndex])}
+                                        alt={accessory.name}
+                                        className="w-full h-64 md:h-[500px] object-contain transition-all duration-500 p-4"
+                                    />
+                                )}
 
                                 {allImages.length > 1 && (
                                     <>

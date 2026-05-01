@@ -7,6 +7,7 @@ import InventorySidebar from '../components/InventorySidebar';
 import SEO from '../components/SEO';
 import { useLanguage } from '../contexts/LanguageContext';
 import LoadingLogo from '../components/LoadingLogo';
+import { LazyImage } from '../components/LazyImage';
 
 const AccessoriesPage: React.FC = () => {
   const { t } = useLanguage();
@@ -26,7 +27,7 @@ const AccessoriesPage: React.FC = () => {
   const [categories, setCategories] = useState<string[]>(['all']);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
 
   const resultsRef = React.useRef<HTMLElement>(null);
@@ -37,18 +38,17 @@ const AccessoriesPage: React.FC = () => {
       setLoadError(null);
       try {
         const accessoriesData = await accessoryService.getAll();
-        const brandsData = await accessoryService.getBrands();
-        const categoriesData = await accessoryService.getCategories();
+        
+        // Calculate brands and categories locally from the full dataset
+        const brandsData = [...new Set(accessoriesData.filter(i => i && i.brand).map(item => item.brand!))].sort();
+        const categoriesData = [...new Set(accessoriesData.filter(i => i && i.category).map(item => item.category!))].sort();
 
-        setAccessories(accessoriesData || []);
+        setAccessories(accessoriesData);
         setBrands(['all', ...brandsData]);
         setCategories(['all', ...categoriesData]);
       } catch (error) {
-        console.error('Error loading accessories:', error);
-        setLoadError('Failed to load accessories. Please refresh the page.');
-        setAccessories([]);
-        setBrands(['all']);
-        setCategories(['all']);
+        console.error('Unexpected error loading page data:', error);
+        setLoadError('An unexpected error occurred. Please refresh.');
       } finally {
         setLoading(false);
       }
@@ -186,8 +186,10 @@ const AccessoriesPage: React.FC = () => {
                           style={{ animationDelay: `${index * 100}ms` }}
                         >
                           <div className="relative overflow-hidden bg-white border-b border-gray-100 aspect-square flex-shrink-0">
-                            <img
-                              src={getImageUrl(accessory.primary_image)}
+                            <LazyImage
+                              id={accessory.id}
+                              fetcher={accessoryService.fetchImage}
+                              src={accessory.primary_image || undefined}
                               alt={accessory.name}
                               className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 p-4"
                             />
@@ -228,8 +230,10 @@ const AccessoriesPage: React.FC = () => {
                           style={{ animationDelay: `${index * 60}ms` }}
                         >
                           <div className="relative w-24 md:w-32 flex-shrink-0 overflow-hidden bg-white border-r border-gray-100 aspect-square">
-                            <img
-                              src={getImageUrl(accessory.primary_image)}
+                            <LazyImage
+                              id={accessory.id}
+                              fetcher={accessoryService.fetchImage}
+                              src={accessory.primary_image || undefined}
                               alt={accessory.name}
                               className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 p-2"
                             />

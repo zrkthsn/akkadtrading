@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Loader2, Camera } from 'lucide-react';
 
 interface LazyImageProps {
@@ -22,78 +22,97 @@ export const LazyImage: React.FC<LazyImageProps> = ({
     placeholderClassName = "",
     icon
 }) => {
-    const [imageUrl, setImageUrl] = useState<string | null>(null);
-    const [loading, setLoading] = useState(true);
+    const [imageUrl, setImageUrl] = useState<string | null>(src || null);
+    const [loading, setLoading] = useState(!src);
     const [error, setError] = useState(false);
+    const containerRef = useRef<HTMLDivElement>(null);
+    const hasFetched = useRef(false);
 
+    // Stable fetcher ref to avoid re-triggering effects
+    const fetcherRef = useRef(fetcher);
+    fetcherRef.current = fetcher;
+
+    // IntersectionObserver: triggers fetch when visible
     useEffect(() => {
-        // If a src is already provided, skip the DB fetch entirely
+        // Skip if we already have a src or already fetched
+        if (src || hasFetched.current) return;
+
+        const node = containerRef.current;
+        if (!node) return;
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    observer.disconnect();
+                    hasFetched.current = true;
+
+                    // Start fetching
+                    if (!id) {
+                        setLoading(false);
+                        return;
+                    }
+
+                    setLoading(true);
+                    setError(false);
+
+                    fetcherRef.current(id, type)
+                        .then((result) => {
+                            if (typeof result === 'string' && result) {
+                                setImageUrl(result);
+                            } else if (Array.isArray(result) && result.length > 0) {
+                                setImageUrl(result[0]);
+                            } else {
+                                setError(true);
+                            }
+                        })
+                        .catch(() => {
+                            setError(true);
+                        })
+                        .finally(() => {
+                            setLoading(false);
+                        });
+                }
+            },
+            { rootMargin: '300px' }
+        );
+
+        observer.observe(node);
+        return () => observer.disconnect();
+    }, [id, type, src]);
+
+    // If src changes externally (e.g. parent loads it), update
+    useEffect(() => {
         if (src) {
             setImageUrl(src);
             setLoading(false);
             setError(false);
-            return;
         }
+    }, [src]);
 
-        let mounted = true;
-
-        const loadImage = async () => {
-            if (!id) {
-                setLoading(false);
-                return;
-            }
-
-            try {
-                setLoading(true);
-                setError(false);
-                const result = await fetcher(id, type);
-                
-                if (mounted) {
-                    if (typeof result === 'string' && result) {
-                        setImageUrl(result);
-                    } else if (Array.isArray(result) && result.length > 0) {
-                        setImageUrl(result[0]);
-                    } else {
-                        setError(true);
-                    }
-                }
-            } catch (err) {
-                if (mounted) setError(true);
-            } finally {
-                if (mounted) setLoading(false);
-            }
-        };
-
-        loadImage();
-
-        return () => {
-            mounted = false;
-        };
-    }, [id, type, fetcher, src]);
-
-    if (loading) {
-        return (
-            <div className={`flex items-center justify-center bg-zinc-50 border border-zinc-100 rounded animate-pulse ${placeholderClassName}`}>
-                <Loader2 className="w-4 h-4 text-zinc-300 animate-spin" />
-            </div>
-        );
-    }
-
-    if (error || !imageUrl) {
-        return (
-            <div className={`flex items-center justify-center bg-zinc-50 border border-zinc-200 rounded text-zinc-300 ${placeholderClassName}`}>
-                {icon || <Camera className="w-6 h-6" />}
-            </div>
-        );
-    }
-
+    // Single persistent wrapper so IntersectionObserver always has a target
     return (
-        <img
-            src={imageUrl}
-            alt={alt}
-            className={className}
-            loading="lazy"
-            decoding="async"
-        />
+        <div ref={containerRef} className="w-full h-full">
+            {loading && (
+                <div className={`w-full h-full flex items-center justify-center bg-gray-50 animate-pulse ${placeholderClassName}`}>
+                    <Loader2 className="w-5 h-5 text-gray-300 animate-spin" />
+                </div>
+            )}
+
+            {!loading && (error || !imageUrl) && (
+                <div className={`w-full h-full flex items-center justify-center bg-gray-50 text-gray-300 ${placeholderClassName}`}>
+                    {icon || <Camera className="w-6 h-6" />}
+                </div>
+            )}
+
+            {!loading && imageUrl && !error && (
+                <img
+                    src={imageUrl}
+                    alt={alt}
+                    className={className}
+                    loading="lazy"
+                    decoding="async"
+                />
+            )}
+        </div>
     );
 };

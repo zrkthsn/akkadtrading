@@ -3,9 +3,10 @@ import { useLocation } from 'react-router-dom';
 import { X, Bot, User, RefreshCw, Send } from 'lucide-react';
 import { getChatResponse } from '../lib/openai';
 import toast from 'react-hot-toast';
+import { useLanguage, type Language } from '../contexts/LanguageContext';
 
 // --- Types ---
-type Language = 'en' | 'ar' | 'ja' | 'de';
+
 
 interface Message {
     id: string;
@@ -185,9 +186,10 @@ const LANG_FLAGS: Record<Language, string> = {
     ar: '🇸🇦',
     ja: '🇯🇵',
     de: '🇩🇪',
-}; export const AIChatbot: React.FC = () => {
-    const location = useLocation();
-    const [language, setLanguage] = useState<Language>('en');
+};
+
+export const AIChatbot: React.FC = () => {
+    const { t: translate, language, setLanguage, isRtl } = useLanguage();
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState<Message[]>([]);
     const [isTyping, setIsTyping] = useState(false);
@@ -205,11 +207,9 @@ const LANG_FLAGS: Record<Language, string> = {
         return val ?? key;
     };
 
-    // Only show on main pages
+    const location = useLocation();
     const mainPages = ['/', '/inventory', '/accessories', '/parts', '/oils', '/booking', '/about', '/contact'];
     const isMainPage = mainPages.includes(location.pathname);
-
-    if (!isMainPage) return null;
 
     const getInitialMessage = (lang: Language): Message => ({
         id: 'welcome',
@@ -219,12 +219,8 @@ const LANG_FLAGS: Record<Language, string> = {
     });
 
     // Initialize messages on mount and when language changes (reset to welcome)
-    const isFirstRender = useRef(true);
     useEffect(() => {
-        if (isFirstRender.current) {
-            setMessages([getInitialMessage(language)]);
-            isFirstRender.current = false;
-        }
+        setMessages([getInitialMessage(language)]);
     }, [language]);
 
     const scrollToBottom = () => {
@@ -317,9 +313,10 @@ const LANG_FLAGS: Record<Language, string> = {
         window.open(`https://wa.me/96170994538?text=${encodedMessage}`, '_blank');
     };
 
-    const isRtl = language === 'ar';
     const lastMessage = messages[messages.length - 1];
     const currentRequiresInput = lastMessage?.role === 'bot' && lastMessage?.requiresInput && !isTyping;
+
+    if (!isMainPage) return null;
 
     return (
         <div className="fixed bottom-6 right-6 z-50 pointer-events-none [&>*]:pointer-events-auto">

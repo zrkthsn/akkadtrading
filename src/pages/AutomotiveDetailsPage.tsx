@@ -252,14 +252,14 @@ const AutomotiveDetailsPage: React.FC = () => {
                   <span className="block skew-x-[10deg]">{vehicle.brand}</span>
                 </div>
                 {imagesLoading && !allImages.length ? (
-                  <div className="w-full h-48 md:h-[400px] flex items-center justify-center bg-gray-100 animate-pulse">
+                  <div className="w-full aspect-[4/3] md:h-[400px] md:aspect-auto flex items-center justify-center bg-gray-100 animate-pulse">
                     <LoadingLogo size="small" />
                   </div>
                 ) : (
                   <img
                     src={allImages[currentImageIndex] || '/logo.jpg'}
                     alt={vehicle.model}
-                    className="w-full h-48 md:h-[400px] object-cover transition-all duration-700 hover:scale-105"
+                    className="w-full aspect-[4/3] md:aspect-auto md:h-[400px] object-contain md:object-cover bg-gray-100 transition-all duration-700 hover:scale-105"
                   />
                 )}
                 
@@ -402,6 +402,30 @@ const AutomotiveDetailsPage: React.FC = () => {
                     <div className="text-sm md:text-base font-bold mb-0 text-gray-900">{vehicle.year}</div>
                     <div className="text-gray-500 text-[10px] uppercase tracking-widest mt-0.5">Model Year</div>
                   </div>
+
+                  {vehicle.mileage > 0 && (
+                    <div className="border border-gray-200 bg-gray-50 rounded-sm p-2 md:p-3 text-center group hover:bg-white hover:border-brand-orange hover:shadow-sm transition-all duration-300">
+                      <Gauge className="h-4 w-4 md:h-5 md:w-5 mx-auto mb-1 text-gray-400 group-hover:text-brand-orange group-hover:scale-110 transition-transform" />
+                      <div className="text-sm md:text-base font-bold mb-0 text-gray-900">{vehicle.mileage.toLocaleString()} km</div>
+                      <div className="text-gray-500 text-[10px] uppercase tracking-widest mt-0.5">Mileage</div>
+                    </div>
+                  )}
+
+                  {vehicle.transmission && (
+                    <div className="border border-gray-200 bg-gray-50 rounded-sm p-2 md:p-3 text-center group hover:bg-white hover:border-brand-orange hover:shadow-sm transition-all duration-300">
+                      <Gauge className="h-4 w-4 md:h-5 md:w-5 mx-auto mb-1 text-gray-400 group-hover:text-brand-orange group-hover:scale-110 transition-transform" />
+                      <div className="text-sm md:text-base font-bold mb-0 text-gray-900">{vehicle.transmission}</div>
+                      <div className="text-gray-500 text-[10px] uppercase tracking-widest mt-0.5">Transmission</div>
+                    </div>
+                  )}
+
+                  {vehicle.color && (
+                    <div className="border border-gray-200 bg-gray-50 rounded-sm p-2 md:p-3 text-center group hover:bg-white hover:border-brand-orange hover:shadow-sm transition-all duration-300">
+                      <div className="w-4 h-4 md:w-5 md:h-5 mx-auto mb-1 rounded-full border border-gray-300 bg-gray-200 group-hover:scale-110 transition-transform" />
+                      <div className="text-sm md:text-base font-bold mb-0 text-gray-900">{vehicle.color}</div>
+                      <div className="text-gray-500 text-[10px] uppercase tracking-widest mt-0.5">Color</div>
+                    </div>
+                  )}
                 </div>
 
               {/* Status & Warranty */}

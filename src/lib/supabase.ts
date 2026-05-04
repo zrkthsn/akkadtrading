@@ -13,8 +13,8 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 // ---------------------------------------------------------------------------
 
 const LIST_COLUMNS = `
-  id, model, brand, year, engine, style, availability, is_featured, 
-  mileage, price, created_at
+  id, model, brand, year, engine, style, description, availability, is_featured, 
+  mileage, price, color, transmission, created_at
 `.replace(/\s+/g, '');
 
 const DETAIL_COLUMNS = `

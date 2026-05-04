@@ -3,10 +3,13 @@ export * from './types';
 import type { AutomotiveItem, Accessory, Part, Oil, Lead, LeadInsert, NewsItem, Appointment, AppointmentInsert } from './types';
 
 // Supabase configuration
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || '';
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+// Create client only if credentials are available, otherwise create a mock client
+export const supabase = supabaseUrl && supabaseAnonKey
+  ? createClient(supabaseUrl, supabaseAnonKey)
+ : createClient('http://localhost:54321', 'dummy-key'); // Dummy client for dev without env
 
 // ---------------------------------------------------------------------------
 // Automotive service
@@ -178,6 +181,17 @@ export const partService = {
     return data || [];
   },
 
+  async getFeatured(): Promise<Part[]> {
+    const { data, error } = await supabase
+      .from('parts')
+      .select('*')
+      .eq('is_featured', true)
+      .order('created_at', { ascending: false });
+
+    if (error) throw new Error(`Failed to fetch featured parts: ${error.message}`);
+    return data || [];
+  },
+
   async getById(id: string): Promise<Part | null> {
     const { data, error } = await supabase
       .from('parts')
@@ -219,6 +233,17 @@ export const oilService = {
       .order('created_at', { ascending: false });
 
     if (error) throw new Error(`Failed to fetch oils & lubricants: ${error.message}`);
+    return data || [];
+  },
+
+  async getFeatured(): Promise<Oil[]> {
+    const { data, error } = await supabase
+      .from('oils_lubricants')
+      .select('*')
+      .eq('is_featured', true)
+      .order('created_at', { ascending: false });
+
+    if (error) throw new Error(`Failed to fetch featured oils: ${error.message}`);
     return data || [];
   },
 

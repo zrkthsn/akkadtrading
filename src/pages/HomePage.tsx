@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import { automotiveService, accessoryService, newsService, type AutomotiveItem, type Accessory, type NewsItem } from '../lib/supabase';
+import { automotiveService, accessoryService, partService, oilService, newsService, type AutomotiveItem, type Accessory, type Part, type Oil, type NewsItem } from '../lib/supabase';
 import { getImageUrl } from '../lib/imageUtils';
 import SEO from '../components/SEO';
 import LeadCaptureModal from '../components/LeadCaptureModal';
@@ -145,6 +145,8 @@ const HomePage: React.FC = () => {
     }
   };
   const [featuredAccessories, setFeaturedAccessories] = useState<Accessory[]>([]);
+  const [featuredParts, setFeaturedParts] = useState<Part[]>([]);
+  const [featuredOils, setFeaturedOils] = useState<Oil[]>([]);
   const [news, setNews] = useState<NewsItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
@@ -170,15 +172,19 @@ const HomePage: React.FC = () => {
       try {
         setLoading(true);
 
-        const [vehiclesData, accessoriesData, newsData] = await Promise.all([
+        const [vehiclesData, accessoriesData, partsData, oilsData, newsData] = await Promise.all([
           automotiveService.getFeatured(),
           accessoryService.getFeatured(),
+          partService.getFeatured(),
+          oilService.getFeatured(),
           newsService.getAll()
         ]);
 
         if (isMounted) {
           setFeaturedVehicles(vehiclesData.slice(0, 3));
           setFeaturedAccessories(accessoriesData.slice(0, 6));
+          setFeaturedParts(partsData.slice(0, 6));
+          setFeaturedOils(oilsData.slice(0, 6));
           setNews(newsData.slice(0, 3));
           setHasError(false);
           setLoading(false);
@@ -261,7 +267,7 @@ const HomePage: React.FC = () => {
               </Link>
               <Link
                 to="/booking"
-                className="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-md border border-white/30 text-white font-black px-4 md:px-8 py-3 md:py-5 text-xs md:text-base hover:bg-white hover:text-brand-orange hover:scale-105 transition-all duration-300 font-heading tracking-widest diagonal-cut flex-1 md:flex-none"
+                className="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-md border border-white/30 text-white font-black px-4 md:px-8 py-3 md:py-5 text-xs md:text-base hover:bg-white hover:text-brand-orange hover:scale-105 transition-all duration-300 font-heading tracking-widest diagonal-cut-reverse flex-1 md:flex-none"
               >
                 <span>{t('nav.bookService')}</span>
               </Link>
@@ -294,7 +300,7 @@ const HomePage: React.FC = () => {
               {/* Search Input */}
               <form
                 onSubmit={handleSearch}
-                className="flex w-full bg-white/10 backdrop-blur-md border border-white/20 diagonal-cut overflow-hidden group focus-within:border-brand-orange transition-all duration-300"
+                className="flex w-full bg-white/10 backdrop-blur-md border border-white/20 overflow-hidden group focus-within:border-brand-orange transition-all duration-300"
               >
                 <div className="relative flex-1 flex items-center">
                   <Search className="absolute left-4 h-5 w-5 text-white/50 group-focus-within:text-brand-orange transition-colors" />
@@ -589,6 +595,188 @@ const HomePage: React.FC = () => {
               className="bg-brand-orange text-white font-black px-12 py-5 text-xl hover:bg-white hover:text-black border-4 border-brand-orange hover:scale-105 transition-all duration-300 inline-flex items-center gap-4 font-heading tracking-widest diagonal-cut"
             >
               <span>{t('home.viewAllAccessories')}</span>
+              <ArrowRight className="h-6 w-6" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Parts */}
+      <section className="py-32 px-6 text-gray-900 bg-gray-50 geometric-bg">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12 md:mb-20">
+            <div className="w-24 md:w-48 h-1 bg-brand-orange mx-auto mb-6 md:mb-8"></div>
+            <h2 className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-4 md:mb-6 tracking-wider leading-tight text-gray-900">
+              Premium Parts
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {loading ? (
+              <div className="col-span-full py-12 flex justify-center">
+                <LoadingLogo size="large" />
+              </div>
+            ) : hasError ? (
+              <div className="col-span-full text-center py-20">
+                <p className="text-gray-600 text-xl">
+                  Unable to load parts. Please try again later.
+                </p>
+              </div>
+            ) : featuredParts.length > 0 ? (
+              featuredParts.map((part, index) => (
+                <div
+                  key={part.id}
+                  className="group p-8 card-hover bg-white transition-all duration-300 border-4 border-transparent hover:border-gray-200 diagonal-cut flex flex-col"
+                  style={{ animationDelay: `${index * 200}ms` }}
+                >
+                  <div className="relative overflow-hidden mb-4 md:mb-6">
+                    <img
+                      src={getImageUrl(part.primary_image)}
+                      alt={part.name}
+                      className="w-full h-40 md:h-64 object-contain group-hover:scale-110 transition-transform duration-500"
+                      loading="lazy"
+                    />
+                    <div className="absolute top-2 right-2 md:top-4 md:right-4">
+                      <div className="bg-brand-orange text-white px-3 py-1 md:px-4 md:py-2 text-[10px] md:text-sm font-black group-hover:bg-white group-hover:text-black transition-all duration-300 font-heading tracking-wider diagonal-cut">
+                        {part.compatibility || part.brand}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col flex-1 space-y-4">
+                    <div className="flex-1">
+                      <h3 className="text-3xl font-black mb-3 font-heading tracking-wide text-gray-900">
+                        {part.name}
+                      </h3>
+                      <div className="flex items-center gap-3 text-gray-600 group-hover:text-gray-600 mb-4">
+                        <span className="font-bold text-lg">{part.brand}</span>
+                      </div>
+                      <p className="text-gray-600 group-hover:text-gray-600 text-base leading-relaxed line-clamp-2 font-medium">
+                        {part.description || ''}
+                      </p>
+                    </div>
+
+                    <button
+                      onClick={() => {
+                        setSelectedProduct({
+                          id: part.id,
+                          name: part.name,
+                          type: 'part',
+                          brand: part.brand,
+                        });
+                        setIsModalOpen(true);
+                      }}
+                      className="btn-primary w-full text-center block hover:scale-105 transition-all duration-300 diagonal-cut"
+                    >
+                      {t('home.inquireNow')}
+                    </button>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <div className="col-span-full text-center py-20">
+                <p className="text-gray-600 text-xl">{t('home.comingSoon')}</p>
+              </div>
+            )}
+          </div>
+
+          <div className="text-center mt-16">
+            <Link
+              to="/parts"
+              className="bg-brand-orange text-white font-black px-12 py-5 text-xl hover:bg-white hover:text-black border-4 border-brand-orange hover:scale-105 transition-all duration-300 inline-flex items-center gap-4 font-heading tracking-widest diagonal-cut"
+            >
+              <span>View All Parts</span>
+              <ArrowRight className="h-6 w-6" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Oils */}
+      <section className="py-32 px-6 text-gray-900 bg-white geometric-bg">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12 md:mb-20">
+            <div className="w-24 md:w-48 h-1 bg-brand-orange mx-auto mb-6 md:mb-8"></div>
+            <h2 className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-4 md:mb-6 tracking-wider leading-tight text-gray-900">
+              Premium Oils & Lubricants
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {loading ? (
+              <div className="col-span-full py-12 flex justify-center">
+                <LoadingLogo size="large" />
+              </div>
+            ) : hasError ? (
+              <div className="col-span-full text-center py-20">
+                <p className="text-gray-600 text-xl">
+                  Unable to load oils. Please try again later.
+                </p>
+              </div>
+            ) : featuredOils.length > 0 ? (
+              featuredOils.map((oil, index) => (
+                <div
+                  key={oil.id}
+                  className="group p-8 card-hover bg-white transition-all duration-300 border-4 border-transparent hover:border-gray-200 diagonal-cut flex flex-col"
+                  style={{ animationDelay: `${index * 200}ms` }}
+                >
+                  <div className="relative overflow-hidden mb-4 md:mb-6">
+                    <img
+                      src={getImageUrl(oil.primary_image)}
+                      alt={oil.name}
+                      className="w-full h-40 md:h-64 object-contain group-hover:scale-110 transition-transform duration-500"
+                      loading="lazy"
+                    />
+                    <div className="absolute top-2 right-2 md:top-4 md:right-4">
+                      <div className="bg-brand-orange text-white px-3 py-1 md:px-4 md:py-2 text-[10px] md:text-sm font-black group-hover:bg-white group-hover:text-black transition-all duration-300 font-heading tracking-wider diagonal-cut">
+                        {oil.category || oil.brand}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col flex-1 space-y-4">
+                    <div className="flex-1">
+                      <h3 className="text-3xl font-black mb-3 font-heading tracking-wide text-gray-900">
+                        {oil.name}
+                      </h3>
+                      <div className="flex items-center gap-3 text-gray-600 group-hover:text-gray-600 mb-4">
+                        <span className="font-bold text-lg">{oil.brand}</span>
+                      </div>
+                      <p className="text-gray-600 group-hover:text-gray-600 text-base leading-relaxed line-clamp-2 font-medium">
+                        {oil.description || ''}
+                      </p>
+                    </div>
+
+                    <button
+                      onClick={() => {
+                        setSelectedProduct({
+                          id: oil.id,
+                          name: oil.name,
+                          type: 'part',
+                          brand: oil.brand,
+                        });
+                        setIsModalOpen(true);
+                      }}
+                      className="btn-primary w-full text-center block hover:scale-105 transition-all duration-300 diagonal-cut"
+                    >
+                      {t('home.inquireNow')}
+                    </button>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <div className="col-span-full text-center py-20">
+                <p className="text-gray-600 text-xl">{t('home.comingSoon')}</p>
+              </div>
+            )}
+          </div>
+
+          <div className="text-center mt-16">
+            <Link
+              to="/oils"
+              className="bg-brand-orange text-white font-black px-12 py-5 text-xl hover:bg-white hover:text-black border-4 border-brand-orange hover:scale-105 transition-all duration-300 inline-flex items-center gap-4 font-heading tracking-widest diagonal-cut"
+            >
+              <span>View All Oils</span>
               <ArrowRight className="h-6 w-6" />
             </Link>
           </div>

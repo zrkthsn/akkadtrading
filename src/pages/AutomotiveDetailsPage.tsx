@@ -147,7 +147,7 @@ const AutomotiveDetailsPage: React.FC = () => {
     "@context": "https://schema.org/",
     "@type": "Product",
     "name": `${vehicle.brand} ${vehicle.model} (${vehicle.year})`,
-    "image": images.primary ? [images.primary, ...images.sub] : [],
+    "image": allImages,
     "description": vehicle.description,
     "brand": {
       "@type": "Brand",
@@ -195,7 +195,7 @@ const AutomotiveDetailsPage: React.FC = () => {
       <SEO
         title={`${vehicle.model} (${vehicle.brand})`}
         description={vehicle.description}
-        image={images.primary || undefined}
+        image={allImages[0] || undefined}
         url={`/inventory/${vehicle.id}`}
         type="article"
       />

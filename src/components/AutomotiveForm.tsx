@@ -23,6 +23,7 @@ export const AutomotiveForm = ({ automotive, onSubmit, onCancel }: AutomotiveFor
     availability: automotive?.availability || 'In Stock',
     mileage: automotive?.mileage || 0,
     price: automotive?.price || 0,
+    style: automotive?.style || '',
   });
 
   const [subImages, setSubImages] = useState<string[]>(
@@ -124,6 +125,26 @@ export const AutomotiveForm = ({ automotive, onSubmit, onCancel }: AutomotiveFor
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:border-transparent"
               required
             />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Style / Type</label>
+            <select
+              value={formData.style}
+              onChange={(e) => setFormData({ ...formData, style: e.target.value })}
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:border-transparent bg-white"
+            >
+              <option value="">Select Style/Type</option>
+              <option value="Adventure/Offroad">Adventure / Offroad</option>
+              <option value="Cruiser">Cruiser</option>
+              <option value="Dirtbike/Motocross">Dirtbike / Motocross</option>
+              <option value="Scooter">Scooter</option>
+              <option value="Sports">Sports</option>
+              <option value="Standard/Naked">Standard / Naked</option>
+              <option value="Touring">Touring</option>
+              <option value="Cafe Racer">Cafe Racer</option>
+              <option value="Other">Other</option>
+            </select>
           </div>
 
           <div>

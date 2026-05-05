@@ -52,13 +52,13 @@ const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'gri
       className="group card-hover transition-all duration-300 flex flex-col bg-white border border-gray-200 rounded overflow-hidden shadow-sm hover:shadow-md"
       style={{ animationDelay: `${index * 80}ms` }}
     >
-      <div className="relative w-full aspect-[4/5] overflow-hidden bg-gray-50 flex items-center justify-center border-b border-gray-100">
+      <div className="relative w-full aspect-[4/3] sm:aspect-[3/2] md:h-64 md:aspect-auto overflow-hidden bg-gray-50 flex items-center justify-center border-b border-gray-100">
         <LazyImage
             id={vehicle.id}
             fetcher={automotiveService.fetchVehicleImage}
             src={vehicle.primary_image}
             alt={vehicle.model}
-            className="w-full h-full object-cover md:object-contain transition-transform duration-700 group-hover:scale-105"
+            className="w-full h-full object-contain p-4 transition-transform duration-700 group-hover:scale-105"
           />
       </div>
 

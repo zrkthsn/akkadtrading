@@ -23,7 +23,7 @@ const LIST_COLUMNS = `
 const DETAIL_COLUMNS = `
   id, model, brand, year, engine, style, description, specifications, features, 
   warranty, availability, is_featured, mileage, price, color, transmission, 
-  created_at, updated_at
+  primary_image, sub_images, created_at, updated_at
 `.replace(/\s+/g, '');
 
 export const automotiveService = {

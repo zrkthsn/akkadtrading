@@ -3,7 +3,6 @@ import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Calendar, Gauge, ChevronLeft, ChevronRight, X, Maximize2 } from 'lucide-react';
 import { automotiveService, type AutomotiveItem } from '../lib/supabase';
 import SEO from '../components/SEO';
-import LeadCaptureModal from '../components/LeadCaptureModal';
 import LoadingLogo from '../components/LoadingLogo';
 
 
@@ -11,16 +10,9 @@ const AutomotiveDetailsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const [currentImageIndex, setCurrentImageIndex] = React.useState(0);
   const [vehicle, setVehicle] = React.useState<AutomotiveItem | null>(null);
-  const [images, setImages] = React.useState<{primary: string, sub: string[]}>({primary: '', sub: []});
   const [loading, setLoading] = React.useState(true);
-  const [imagesLoading, setImagesLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [isFullscreen, setIsFullscreen] = React.useState(false);
-  const [isModalOpen, setIsModalOpen] = React.useState(false);
-  const [modalData, setModalData] = React.useState({
-    name: '',
-    message: ''
-  });
 
   const touchStartX = React.useRef<number | null>(null);
   const touchEndX = React.useRef<number | null>(null);
@@ -77,35 +69,15 @@ const AutomotiveDetailsPage: React.FC = () => {
     loadVehicle();
   }, [id]);
 
-  // Separate effect for images to prevent timeout blocking
-  React.useEffect(() => {
-    const loadImages = async () => {
-      if (!id || !vehicle) return;
-      
-      setImagesLoading(true);
-      try {
-        const [primary, sub] = await Promise.all([
-          automotiveService.fetchVehicleImage(id, 'primary'),
-          automotiveService.fetchVehicleImage(id, 'sub')
-        ]);
-        
-        setImages({
-          primary: primary as string,
-          sub: sub as string[]
-        });
-      } catch (err) {
-        console.error('Error loading vehicle images:', err);
-      } finally {
-        setImagesLoading(false);
-      }
-    };
-
-    if (vehicle) {
-      loadImages();
+  const allImages = React.useMemo(() => {
+    if (!vehicle) return [];
+    const arr: string[] = [];
+    if (vehicle.primary_image) arr.push(vehicle.primary_image);
+    if (Array.isArray(vehicle.sub_images)) {
+      arr.push(...vehicle.sub_images.filter(img => typeof img === 'string' && img.trim() !== ''));
     }
-  }, [id, vehicle]);
-
-  const allImages = images.primary ? [images.primary, ...images.sub] : [];
+    return arr;
+  }, [vehicle]);
 
   const nextImage = React.useCallback(() => {
     setCurrentImageIndex((prev) => (prev + 1) % allImages.length);
@@ -251,13 +223,13 @@ const AutomotiveDetailsPage: React.FC = () => {
                 <div className="absolute top-4 left-4 bg-brand-orange text-white px-4 py-1.5 font-heading italic font-extrabold tracking-widest text-xs md:text-sm z-10 skew-x-[-10deg] uppercase shadow-md">
                   <span className="block skew-x-[10deg]">{vehicle.brand}</span>
                 </div>
-                {imagesLoading && !allImages.length ? (
-                  <div className="w-full aspect-[4/3] md:h-[400px] md:aspect-auto flex items-center justify-center bg-gray-100 animate-pulse">
-                    <LoadingLogo size="small" />
+                {!allImages.length ? (
+                  <div className="w-full aspect-[4/3] md:h-[400px] md:aspect-auto flex items-center justify-center bg-gray-100">
+                    <img src="/logo.jpg" alt="No image available" className="w-1/2 max-w-[150px] object-contain mix-blend-multiply opacity-50" />
                   </div>
                 ) : (
                   <img
-                    src={allImages[currentImageIndex] || '/logo.jpg'}
+                    src={allImages[currentImageIndex]}
                     alt={vehicle.model}
                     className="w-full aspect-[4/3] md:aspect-auto md:h-[400px] object-contain md:object-cover bg-gray-100 transition-all duration-700 hover:scale-105"
                   />
@@ -336,11 +308,7 @@ const AutomotiveDetailsPage: React.FC = () => {
                   onClick={() => {
                     const currentUrl = window.location.href;
                     const message = `Hi! I'm interested in the ${vehicle.model} (${vehicle.brand} ${vehicle.year}). Could you please provide me with more details about this automotive, including pricing and availability?\n\nYou can view the vehicle here: ${currentUrl}`;
-                    setModalData({
-                      name: vehicle.model,
-                      message: message
-                    });
-                    setIsModalOpen(true);
+                    window.open(`https://wa.me/96170994538?text=${encodeURIComponent(message)}`, '_blank');
                   }}
                   className="btn-primary w-full text-base py-3.5 hover:scale-105 transition-all duration-300"
                 >
@@ -365,7 +333,7 @@ const AutomotiveDetailsPage: React.FC = () => {
                     {vehicle.style}
                   </span>
                 </div>
-                <p className="text-gray-600 text-xs md:text-sm leading-snug">
+                <p className="text-gray-600 text-xs md:text-sm leading-snug whitespace-pre-line">
                   {vehicle.description}
                 </p>
               </div>
@@ -376,11 +344,7 @@ const AutomotiveDetailsPage: React.FC = () => {
                   onClick={() => {
                     const currentUrl = window.location.href;
                     const message = `Hi! I'm interested in the ${vehicle.model} (${vehicle.brand} ${vehicle.year}). Could you please provide me with more details about this automotive, including pricing and availability?\n\nYou can view the vehicle here: ${currentUrl}`;
-                    setModalData({
-                      name: vehicle.model,
-                      message: message
-                    });
-                    setIsModalOpen(true);
+                    window.open(`https://wa.me/96170994538?text=${encodeURIComponent(message)}`, '_blank');
                   }}
                   className="btn-primary w-full text-lg py-4 hover:scale-105 transition-all duration-300 diagonal-cut"
                 >
@@ -428,16 +392,12 @@ const AutomotiveDetailsPage: React.FC = () => {
                   )}
                 </div>
 
-              {/* Status & Warranty */}
+              {/* Status & Availability */}
               <div className="border border-gray-200 bg-gray-50 rounded-sm p-3 md:p-4 mt-3">
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4">
                   <div>
                     <h3 className="text-[10px] font-semibold uppercase tracking-widest text-gray-500 mb-0.5">Availability</h3>
                     <p className="text-green-600 font-bold text-xs md:text-sm">{vehicle.availability}</p>
-                  </div>
-                  <div>
-                    <h3 className="text-[10px] font-semibold uppercase tracking-widest text-gray-500 mb-0.5">Warranty</h3>
-                    <p className="text-gray-900 font-bold text-xs md:text-sm">{vehicle.warranty}</p>
                   </div>
                 </div>
               </div>
@@ -539,11 +499,7 @@ const AutomotiveDetailsPage: React.FC = () => {
               onClick={() => {
                 const currentUrl = window.location.href;
                 const message = `Hi! I'm very interested in the ${vehicle.model} (${vehicle.brand} ${vehicle.year}). Can we schedule a test drive and discuss pricing?\n\nVehicle details: ${currentUrl}`;
-                setModalData({
-                  name: vehicle.model,
-                  message: message
-                });
-                setIsModalOpen(true);
+                window.open(`https://wa.me/96170994538?text=${encodeURIComponent(message)}`, '_blank');
               }}
               className="btn-secondary transition-all duration-300"
             >
@@ -645,16 +601,6 @@ const AutomotiveDetailsPage: React.FC = () => {
           </div>
         </div>
       )}
-
-      {/* Lead Capture Modal */}
-      <LeadCaptureModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        productName={modalData.name}
-        productId={vehicle.id}
-        productType="vehicle"
-        whatsappMessage={modalData.message}
-      />
     </div>
 
   );

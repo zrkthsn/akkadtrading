@@ -63,10 +63,10 @@ export const translations: Translations = {
     en: {
         // Navigation
         'nav.home': 'Home',
-        'nav.inventory': 'Inventory',
+        'nav.inventory': 'Motorcycles',
         'nav.accessories': 'Accessories',
         'nav.parts': 'Parts',
-        'nav.bookService': 'Book Service',
+        'nav.bookService': 'Book Appointment',
         'nav.news': 'News',
         'nav.about': 'About',
         'nav.contact': 'Contact',

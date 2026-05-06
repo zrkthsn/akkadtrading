@@ -39,6 +39,10 @@ const AccessoriesPage: React.FC = () => {
       try {
         const accessoriesData = await accessoryService.getAll();
         
+        if (!Array.isArray(accessoriesData)) {
+          throw new Error('Received invalid data format from server');
+        }
+
         // Calculate brands and categories locally from the full dataset
         const brandsData = [...new Set(accessoriesData.filter(i => i && i.brand).map(item => item.brand!))].sort();
         const categoriesData = [...new Set(accessoriesData.filter(i => i && i.category).map(item => item.category!))].sort();
@@ -48,7 +52,8 @@ const AccessoriesPage: React.FC = () => {
         setCategories(['all', ...categoriesData]);
       } catch (error) {
         console.error('Unexpected error loading page data:', error);
-        setLoadError('An unexpected error occurred. Please refresh.');
+        const errorMessage = error instanceof Error ? error.message : 'An unexpected error occurred. Please refresh.';
+        setLoadError(errorMessage);
       } finally {
         setLoading(false);
       }

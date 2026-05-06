@@ -192,7 +192,7 @@ const InventoryPage: React.FC = () => {
                   ) : (
                     <>
                       {/* MOBILE: Compact 2-column grid */}
-                      <div className="grid grid-cols-2 gap-4 auto-rows-fr md:hidden">
+                      <div className="grid grid-cols-2 gap-1.5 md:gap-4 auto-rows-fr md:hidden">
                         {filteredVehicles.map((vehicle, index) => (
                            <VehicleCard key={vehicle.id} vehicle={vehicle} index={index} layout="grid" />
                         ))}

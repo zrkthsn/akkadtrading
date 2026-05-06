@@ -139,6 +139,7 @@ export const AutomotiveForm = ({ automotive, onSubmit, onCancel }: AutomotiveFor
               <option value="Cruiser">Cruiser</option>
               <option value="Dirtbike/Motocross">Dirtbike / Motocross</option>
               <option value="Scooter">Scooter</option>
+              <option value="Maxi-Scooter">Maxi-Scooter</option>
               <option value="Sports">Sports</option>
               <option value="Standard/Naked">Standard / Naked</option>
               <option value="Touring">Touring</option>

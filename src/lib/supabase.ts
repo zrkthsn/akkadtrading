@@ -8,7 +8,14 @@ const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
 
 // Create client only if credentials are available, otherwise create a mock client
 export const supabase = supabaseUrl && supabaseAnonKey
-  ? createClient(supabaseUrl, supabaseAnonKey)
+  ? createClient(supabaseUrl, supabaseAnonKey, {
+      auth: {
+        persistSession: true,
+        storageKey: 'mantash-web-auth-session-v3',
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+      }
+    })
  : createClient('http://localhost:54321', 'dummy-key'); // Dummy client for dev without env
 
 // ---------------------------------------------------------------------------
@@ -111,8 +118,8 @@ export const automotiveService = {
 // ---------------------------------------------------------------------------
 
 const ACCESSORY_LIST_COLUMNS = `
-  id, name, brand, price, category, stock_quantity, 
-  is_featured, created_at
+  id, name, brand, description, price, category, primary_image, 
+  stock_quantity, is_featured, created_at
 `.replace(/\s+/g, '');
 
 export const accessoryService = {
@@ -120,21 +127,23 @@ export const accessoryService = {
     const { data, error } = await supabase
       .from('accessories')
       .select(ACCESSORY_LIST_COLUMNS)
+      .eq('is_public', true)
       .order('created_at', { ascending: false });
 
     if (error) throw new Error(`Failed to fetch accessories: ${error.message}`);
-    return data || [];
+    return (data as any) || [];
   },
 
   async getFeatured(): Promise<Accessory[]> {
     const { data, error } = await supabase
       .from('accessories')
-      .select('*')
+      .select(ACCESSORY_LIST_COLUMNS)
+      .eq('is_public', true)
       .eq('is_featured', true)
       .order('created_at', { ascending: false });
 
     if (error) throw new Error(`Failed to fetch featured accessories: ${error.message}`);
-    return data || [];
+    return (data as any) || [];
   },
 
   async getById(id: string): Promise<Accessory | null> {
@@ -166,7 +175,7 @@ export const accessoryService = {
 // ---------------------------------------------------------------------------
 
 const PART_LIST_COLUMNS = `
-  id, name, brand, price, part_number, compatibility, 
+  id, name, brand, price, part_number, compatibility, primary_image, 
   stock_quantity, is_featured, created_at
 `.replace(/\s+/g, '');
 
@@ -175,21 +184,23 @@ export const partService = {
     const { data, error } = await supabase
       .from('parts')
       .select(PART_LIST_COLUMNS)
+      .eq('is_public', true)
       .order('created_at', { ascending: false });
 
     if (error) throw new Error(`Failed to fetch parts: ${error.message}`);
-    return data || [];
+    return (data as any) || [];
   },
 
   async getFeatured(): Promise<Part[]> {
     const { data, error } = await supabase
       .from('parts')
-      .select('*')
+      .select(PART_LIST_COLUMNS)
+      .eq('is_public', true)
       .eq('is_featured', true)
       .order('created_at', { ascending: false });
 
     if (error) throw new Error(`Failed to fetch featured parts: ${error.message}`);
-    return data || [];
+    return (data as any) || [];
   },
 
   async getById(id: string): Promise<Part | null> {
@@ -221,7 +232,7 @@ export const partService = {
 // ---------------------------------------------------------------------------
 
 const OIL_LIST_COLUMNS = `
-  id, name, brand, price, category, 
+  id, name, brand, price, category, primary_image, 
   stock_quantity, is_featured, created_at
 `.replace(/\s+/g, '');
 
@@ -230,21 +241,23 @@ export const oilService = {
     const { data, error } = await supabase
       .from('oils_lubricants')
       .select(OIL_LIST_COLUMNS)
+      .eq('is_public', true)
       .order('created_at', { ascending: false });
 
     if (error) throw new Error(`Failed to fetch oils & lubricants: ${error.message}`);
-    return data || [];
+    return (data as any) || [];
   },
 
   async getFeatured(): Promise<Oil[]> {
     const { data, error } = await supabase
       .from('oils_lubricants')
-      .select('*')
+      .select(OIL_LIST_COLUMNS)
+      .eq('is_public', true)
       .eq('is_featured', true)
       .order('created_at', { ascending: false });
 
     if (error) throw new Error(`Failed to fetch featured oils: ${error.message}`);
-    return data || [];
+    return (data as any) || [];
   },
 
   async getById(id: string): Promise<Oil | null> {

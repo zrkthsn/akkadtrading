@@ -15,10 +15,10 @@ const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'gri
     return (
       <Link
         to={`/vehicle/${vehicle.id}`}
-        className="group flex flex-col sm:flex-row gap-4 bg-white border border-gray-200 rounded-lg overflow-hidden card-hover transition-all duration-300 shadow-sm hover:shadow-md"
+        className="group flex flex-row gap-3 bg-white border border-gray-200 rounded-lg overflow-hidden card-hover transition-all duration-300 shadow-sm hover:shadow-md"
         style={{ animationDelay: `${index * 80}ms` }}
       >
-        <div className="relative w-full sm:w-32 md:w-48 lg:w-56 h-32 md:h-40 flex-shrink-0 overflow-hidden bg-gray-50 border-r border-gray-100 flex items-center justify-center">
+        <div className="relative w-32 sm:w-48 md:w-64 flex-shrink-0 overflow-hidden bg-gray-50 border-r border-gray-100 flex items-center justify-center">
           <LazyImage
             id={vehicle.id}
             fetcher={automotiveService.fetchVehicleImage}
@@ -84,7 +84,7 @@ const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'gri
       className="group card-hover transition-all duration-300 flex flex-col bg-white border border-gray-200 rounded overflow-hidden shadow-sm hover:shadow-md"
       style={{ animationDelay: `${index * 80}ms` }}
     >
-      <div className="relative w-full aspect-[3/4] md:h-64 md:aspect-auto overflow-hidden bg-gray-50 flex items-center justify-center border-b border-gray-100">
+      <div className="relative w-full aspect-[4/3] md:h-64 md:aspect-auto overflow-hidden bg-gray-50 flex items-center justify-center border-b border-gray-100">
         <LazyImage
             id={vehicle.id}
             fetcher={automotiveService.fetchVehicleImage}

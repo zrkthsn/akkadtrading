@@ -347,14 +347,23 @@ export const leadService = {
 // ---------------------------------------------------------------------------
 export const newsService = {
   async getAll(): Promise<NewsItem[]> {
-    const { data, error } = await supabase
-      .from('news')
-      .select('*')
-      .eq('is_active', true)
-      .order('created_at', { ascending: false });
+    try {
+      const { data, error } = await supabase
+        .from('news')
+        .select('*')
+        .eq('is_active', true)
+        .order('display_order', { ascending: true })
+        .order('created_at', { ascending: false });
 
-    if (error) throw new Error(`Failed to fetch news: ${error.message}`);
-    return data || [];
+      if (error) {
+        console.error('Supabase news fetch error:', error);
+        return [];
+      }
+      return data || [];
+    } catch (err) {
+      console.error('Unexpected error fetching news:', err);
+      return [];
+    }
   },
 };
 

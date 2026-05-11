@@ -7,6 +7,7 @@ import InventorySidebar from '../components/InventorySidebar';
 import SEO from '../components/SEO';
 import { useLanguage } from '../contexts/LanguageContext';
 import { LazyImage } from '../components/LazyImage';
+import { openWhatsApp, getProductInquiryMessage } from '../lib/whatsapp';
 
 const OilsPage: React.FC = () => {
     const { t } = useLanguage();
@@ -181,12 +182,15 @@ const OilsPage: React.FC = () => {
                                                                 <span className="text-[10px] md:text-xs">{oil.category}</span>
                                                             </div>
                                                         </div>
-                                                        <Link
-                                                            to={`/contact`}
-                                                            className="btn-primary w-full py-1 md:py-2 text-center block text-[9px] md:text-xs hover:scale-105 transition-all duration-300 mt-auto rounded-sm"
-                                                        >
-                                                            {t('oils.inquireNow')}
-                                                        </Link>
+                                                        <button
+                                                             onClick={() => {
+                                                                 const message = getProductInquiryMessage(oil.name, oil.brand);
+                                                                 openWhatsApp(message);
+                                                             }}
+                                                             className="btn-primary w-full py-1 md:py-2 text-center block text-[9px] md:text-xs hover:scale-105 transition-all duration-300 mt-auto rounded-sm"
+                                                         >
+                                                             {t('oils.inquireNow')}
+                                                         </button>
                                                     </div>
                                                 </div>
                                             ))}
@@ -218,12 +222,15 @@ const OilsPage: React.FC = () => {
                                                         <h3 className="text-sm md:text-base font-bold line-clamp-1 text-gray-900 mb-1">{oil.name}</h3>
                                                         <p className="text-xs text-gray-500 mb-1">{oil.category}</p>
 
-                                                        <Link
-                                                            to={`/contact`}
-                                                            className="btn-primary w-full md:w-auto md:self-start py-2 px-4 text-center block text-xs font-black uppercase tracking-widest transition-all duration-300 rounded-sm"
-                                                        >
-                                                            {t('oils.inquireNow')}
-                                                        </Link>
+                                                        <button
+                                                             onClick={() => {
+                                                                 const message = getProductInquiryMessage(oil.name, oil.brand);
+                                                                 openWhatsApp(message);
+                                                             }}
+                                                             className="btn-primary w-full md:w-auto md:self-start py-2 px-4 text-center block text-xs font-black uppercase tracking-widest transition-all duration-300 rounded-sm"
+                                                         >
+                                                             {t('oils.inquireNow')}
+                                                         </button>
                                                     </div>
                                                 </div>
                                             ))}

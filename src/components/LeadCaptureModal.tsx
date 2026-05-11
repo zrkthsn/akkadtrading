@@ -3,6 +3,11 @@ import { X, Send, User, Phone, Mail, MapPin, Loader2 } from 'lucide-react';
 import { leadService } from '../lib/supabase';
 import toast from 'react-hot-toast';
 
+/**
+ * @deprecated This component is no longer used in the main inquiry flow.
+ * Inquiries now redirect directly to WhatsApp via the openWhatsApp utility in src/lib/whatsapp.ts.
+ */
+
 interface LeadCaptureModalProps {
     isOpen: boolean;
     onClose: () => void;

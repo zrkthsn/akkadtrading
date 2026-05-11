@@ -4,7 +4,7 @@ import { ArrowLeft, ChevronLeft, ChevronRight, X, Maximize2 } from 'lucide-react
 import { accessoryService, type Accessory } from '../lib/supabase';
 import { getImageUrl } from '../lib/imageUtils';
 import SEO from '../components/SEO';
-import LeadCaptureModal from '../components/LeadCaptureModal';
+import { openWhatsApp, getProductInquiryMessage } from '../lib/whatsapp';
 
 
 const AccessoryDetailsPage: React.FC = () => {
@@ -16,7 +16,7 @@ const AccessoryDetailsPage: React.FC = () => {
     const [imagesLoading, setImagesLoading] = React.useState(false);
     const [error, setError] = React.useState<string | null>(null);
     const [isFullscreen, setIsFullscreen] = React.useState(false);
-    const [isModalOpen, setIsModalOpen] = React.useState(false);
+    // const [isModalOpen, setIsModalOpen] = React.useState(false);
 
 
     React.useEffect(() => {
@@ -87,7 +87,8 @@ const AccessoryDetailsPage: React.FC = () => {
 
     const handleInquiry = () => {
         if (!accessory) return;
-        setIsModalOpen(true);
+        const message = getProductInquiryMessage(accessory.name, accessory.brand, window.location.href);
+        openWhatsApp(message);
     };
 
 
@@ -242,15 +243,7 @@ const AccessoryDetailsPage: React.FC = () => {
                     <img src={getImageUrl(allImages[currentImageIndex])} alt="" className="max-h-[85vh] max-w-[90vw] object-contain" onClick={(e) => e.stopPropagation()} />
                 </div>
             )}
-            {/* Lead Capture Modal */}
-            <LeadCaptureModal
-                isOpen={isModalOpen}
-                onClose={() => setIsModalOpen(false)}
-                productName={accessory.name}
-                productId={accessory.id}
-                productType="accessory"
-                whatsappMessage={`Hi! I'm interested in the ${accessory.name} by ${accessory.brand}. Could you please provide me with more details, including pricing and availability?\n\nYou can view it here: ${window.location.href}`}
-            />
+            {/* Lead Capture Modal removed in favor of direct WhatsApp redirection */}
         </div>
 
     );

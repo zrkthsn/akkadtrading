@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { automotiveService, accessoryService, partService, oilService, newsService, type AutomotiveItem, type Accessory, type Part, type Oil, type NewsItem } from '../lib/supabase';
 import { getImageUrl } from '../lib/imageUtils';
 import SEO from '../components/SEO';
-import LeadCaptureModal from '../components/LeadCaptureModal';
+import { openWhatsApp, getProductInquiryMessage } from '../lib/whatsapp';
 import LoadingLogo from '../components/LoadingLogo';
 import { useLanguage } from '../contexts/LanguageContext';
 import { supabase } from '../lib/supabase';
@@ -150,13 +150,15 @@ const HomePage: React.FC = () => {
   const [news, setNews] = useState<NewsItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  // const [isModalOpen, setIsModalOpen] = useState(false);
+  /* 
   const [selectedProduct, setSelectedProduct] = useState<{
     id: string;
     name: string;
     type: 'accessory' | 'vehicle' | 'part';
     brand: string;
   } | null>(null);
+  */
   const newsRef = useRef<HTMLElement>(null);
 
   const scrollToNews = () => {
@@ -213,19 +215,24 @@ const HomePage: React.FC = () => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center bg-black">
+      <section className="relative min-h-screen flex items-center justify-center bg-black overflow-hidden">
+        {/* Background Image with Slow Zoom */}
         <div className="absolute inset-0">
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="w-full h-full object-cover"
-            src="/videos/SIPERCARBIKE.mp4"
+          <img
+            src="/hero-bg.jpg"
+            alt="Mantash Motorcycles"
+            className="w-full h-full object-cover animate-slow-zoom opacity-90"
           />
+          {/* Advanced Overlays for Premium Look */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/60 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+          <div className="absolute inset-0 bg-industrial-noise pointer-events-none"></div>
+          
+          {/* Subtle Scanlines effect for industrial garage feel */}
+          <div className="absolute inset-0 opacity-[0.05] pointer-events-none" 
+               style={{backgroundImage: 'linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06))', backgroundSize: '100% 2px, 3px 100%'}}>
+          </div>
         </div>
-
-        <div className="absolute inset-0 bg-black/50"></div>
 
         <div className="relative z-20 text-left px-6 w-full max-w-6xl mx-auto md:ml-0 md:mr-auto mt-20 md:mt-48">
           <div className="animate-slide-up mb-6">
@@ -244,7 +251,7 @@ const HomePage: React.FC = () => {
 
           <div className="animate-slide-up">
             <h1 className="font-heading font-black mb-4 md:mb-8 leading-none">
-              <span className="text-white drop-shadow-lg font-heading text-4xl sm:text-5xl md:text-8xl lg:text-9xl font-black tracking-tighter block">
+              <span className="text-white drop-shadow-lg font-heading text-4xl sm:text-5xl md:text-8xl lg:text-9xl font-black tracking-tighter block text-glow">
                 {t('home.tagline')}
               </span>
             </h1>
@@ -567,13 +574,8 @@ const HomePage: React.FC = () => {
 
                     <button
                       onClick={() => {
-                        setSelectedProduct({
-                          id: accessory.id,
-                          name: accessory.name,
-                          type: 'accessory',
-                          brand: accessory.brand
-                        });
-                        setIsModalOpen(true);
+                        const message = getProductInquiryMessage(accessory.name, accessory.brand);
+                        openWhatsApp(message);
                       }}
                       className="btn-primary w-full text-center block hover:scale-105 transition-all duration-300 diagonal-cut"
                     >
@@ -658,13 +660,8 @@ const HomePage: React.FC = () => {
 
                     <button
                       onClick={() => {
-                        setSelectedProduct({
-                          id: part.id,
-                          name: part.name,
-                          type: 'part',
-                          brand: part.brand,
-                        });
-                        setIsModalOpen(true);
+                        const message = getProductInquiryMessage(part.name, part.brand);
+                        openWhatsApp(message);
                       }}
                       className="btn-primary w-full text-center block hover:scale-105 transition-all duration-300 diagonal-cut"
                     >
@@ -749,13 +746,8 @@ const HomePage: React.FC = () => {
 
                     <button
                       onClick={() => {
-                        setSelectedProduct({
-                          id: oil.id,
-                          name: oil.name,
-                          type: 'part',
-                          brand: oil.brand,
-                        });
-                        setIsModalOpen(true);
+                        const message = getProductInquiryMessage(oil.name, oil.brand);
+                        openWhatsApp(message);
                       }}
                       className="btn-primary w-full text-center block hover:scale-105 transition-all duration-300 diagonal-cut"
                     >
@@ -810,17 +802,7 @@ const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Lead Capture Modal */}
-      {selectedProduct && (
-        <LeadCaptureModal
-          isOpen={isModalOpen}
-          onClose={() => setIsModalOpen(false)}
-          productName={selectedProduct.name}
-          productId={selectedProduct.id}
-          productType={selectedProduct.type}
-          whatsappMessage={`Hi! I'm interested in ${selectedProduct.name} by ${selectedProduct.brand}. Can you provide more information?`}
-        />
-      )}
+      {/* Lead Capture Modal removed in favor of direct WhatsApp redirection */}
     </div>
   );
 };

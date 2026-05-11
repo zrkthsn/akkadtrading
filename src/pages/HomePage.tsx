@@ -388,51 +388,66 @@ const HomePage: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {news.length > 0 ? (
               news.map((item) => (
-                <div key={item.id} className="group flex flex-col bg-white border border-gray-100 hover:border-brand-orange hover:shadow-2xl transition-all duration-500 rounded-sm overflow-hidden text-black h-full">
-                  {/* Image Container - Only show if image exists */}
-                  {item.image_url && (
-                    <div className="relative h-56 overflow-hidden bg-gray-900 border-b border-gray-100">
+                <div key={item.id} className="group flex flex-col bg-white border border-gray-200 hover:border-brand-orange hover:shadow-xl transition-all duration-500 rounded overflow-hidden text-black h-full shadow-sm">
+                  {/* Image Container */}
+                  <div className="relative h-48 sm:h-56 overflow-hidden bg-gray-50 border-b border-gray-100 flex items-center justify-center">
+                    {item.image_url ? (
                       <img
                         src={getImageUrl(item.image_url)}
                         alt={item.title}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                         loading="lazy"
                       />
-                      <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                      <div className="absolute bottom-4 left-6 text-white font-bold text-[10px] tracking-[0.2em] uppercase opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">
+                    ) : (
+                      <div className="w-full h-full bg-brand-orange/5 flex items-center justify-center group-hover:bg-brand-orange/10 transition-colors duration-500">
+                        <span className="text-brand-orange/20 font-black italic text-6xl tracking-tighter select-none">M</span>
+                      </div>
+                    )}
+                    <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    {item.date && (
+                      <div className="absolute bottom-4 left-6 text-white font-bold text-[9px] tracking-[0.2em] uppercase opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">
                         {item.date}
                       </div>
-                    </div>
-                  )}
+                    )}
+                  </div>
 
-                  <div className="p-8 flex flex-col flex-1 border-t-4 border-brand-orange/0 group-hover:border-brand-orange transition-all duration-500">
-                    <div className="text-brand-orange font-bold text-[10px] tracking-[0.3em] uppercase mb-4">{item.date}</div>
-                    <h3 className="text-xl font-black text-gray-900 mb-4 group-hover:text-brand-orange transition-colors line-clamp-2">
+                  <div className="p-5 md:p-6 flex flex-col flex-1 border-t-4 border-transparent group-hover:border-brand-orange transition-all duration-500">
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="text-brand-orange font-bold italic uppercase tracking-widest text-[9px] md:text-[10px]">
+                        {item.type || 'Update'}
+                      </div>
+                      {item.date && (
+                        <div className="text-gray-400 font-bold text-[9px] uppercase tracking-wider">{item.date}</div>
+                      )}
+                    </div>
+                    
+                    <h3 className="text-lg md:text-xl font-black italic uppercase text-gray-900 mb-3 group-hover:text-brand-orange transition-colors line-clamp-2 leading-tight">
                       {item.title}
                     </h3>
-                    <p className="text-gray-600 mb-8 flex-1 leading-relaxed line-clamp-3 font-medium">
-                      {item.description}
-                    </p>
-
-                    {(item.cta_text || item.cta_link) && (
-                      <button
-                        onClick={() => {
-                          if (item.cta_link?.startsWith('http')) {
-                            window.open(item.cta_link, '_blank');
-                          } else {
-                            const message = `Hi! I'm interested in the news: ${item.title}`;
-                            window.open(`https://wa.me/96170994538?text=${encodeURIComponent(message)}`, '_blank');
-                          }
-                        }}
-                        className="inline-flex items-center gap-2 text-black font-black uppercase tracking-widest text-[10px] group/link hover:text-brand-orange transition-colors"
-                      >
-                        {item.cta_text || "Learn More"}
-                        <ArrowRight className="h-3 w-3 group-hover/link:translate-x-2 transition-transform" />
-                      </button>
+                    
+                    {item.description && (
+                      <p className="text-gray-500 mb-6 flex-1 leading-relaxed line-clamp-3 text-xs md:text-sm font-medium">
+                        {item.description}
+                      </p>
                     )}
+
+                    <button
+                      onClick={() => {
+                        if (item.cta_link?.startsWith('http')) {
+                          window.open(item.cta_link, '_blank');
+                        } else {
+                          const message = `Hi! I'm interested in the news: ${item.title}`;
+                          window.open(`https://wa.me/96170994538?text=${encodeURIComponent(message)}`, '_blank');
+                        }
+                      }}
+                      className="inline-flex items-center gap-2 text-black font-black italic uppercase tracking-widest text-[10px] group/link hover:text-brand-orange transition-colors mt-auto"
+                    >
+                      {item.cta_text || "Learn More"}
+                      <ArrowRight className="h-3 w-3 group-hover/link:translate-x-2 transition-transform" />
+                    </button>
                   </div>
                 </div>
               ))

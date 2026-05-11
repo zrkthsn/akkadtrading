@@ -105,6 +105,7 @@ const Navigation: React.FC = () => {
     { to: '/parts', label: t('nav.parts') },
     { to: '/oils', label: t('nav.oils') },
     { to: '/booking', label: t('nav.bookService' as any) },
+    { to: '/restoration', label: t('nav.restoration' as any) },
     { to: '/#news', label: t('nav.news') },
     { to: '/about', label: t('nav.about') },
     { to: '/contact', label: t('nav.contact') },

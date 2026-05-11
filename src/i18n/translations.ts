@@ -55,7 +55,12 @@ export type TranslationKey =
     // Oils
     | 'nav.oils' | 'oils.title' | 'oils.subtitle' | 'oils.allCategories' | 'oils.allBrands'
     | 'oils.inStock' | 'oils.outOfStock' | 'oils.inquireNow' | 'oils.noResults'
-    | 'oils.filterCategory' | 'oils.filterBrand' | 'oils.customRequestTitle' | 'oils.customRequestSubtitle' | 'oils.loading';
+    | 'oils.filterCategory' | 'oils.filterBrand' | 'oils.customRequestTitle' | 'oils.customRequestSubtitle' | 'oils.loading'
+    // Restoration
+    | 'nav.restoration' | 'restoration.hero.title' | 'restoration.hero.subtitle'
+    | 'restoration.concept.title' | 'restoration.concept.desc'
+    | 'restoration.parts.title' | 'restoration.parts.desc'
+    | 'restoration.cta.title' | 'restoration.cta.button';
 
 type Translations = Record<Language, Record<TranslationKey, string>>;
 
@@ -226,6 +231,16 @@ export const translations: Translations = {
         'oils.customRequestTitle': "Can't Find What You're Looking For?",
         'oils.customRequestSubtitle': 'Contact us for specific oils or special orders',
         'oils.loading': 'Loading oils & lubricants...',
+        // Restoration
+        'nav.restoration': 'Restoration',
+        'restoration.hero.title': 'Japanese Heritage, Restored',
+        'restoration.hero.subtitle': 'We take the old and make it legendary. Original Japanese parts for your machine.',
+        'restoration.concept.title': 'From Used to New',
+        'restoration.concept.desc': 'We believe every machine has a soul. Our restoration process keeps the original chassis (shese) and rebuilds everything around it with authentic Japanese imports.',
+        'restoration.parts.title': 'Original Japanese Imports',
+        'restoration.parts.desc': 'Directly sourced from Japan, our parts ensure your bike performs like it just left the factory floor.',
+        'restoration.cta.title': 'Start Your Restoration Journey',
+        'restoration.cta.button': 'WhatsApp Us Now',
     },
 
     ar: {
@@ -393,6 +408,16 @@ export const translations: Translations = {
         'oils.customRequestTitle': 'لا تجد الزيت الذي تحتاجه؟',
         'oils.customRequestSubtitle': 'تواصل معنا لطلبات خاصة',
         'oils.loading': 'جاري تحميل الزيوت...',
+        // Restoration
+        'nav.restoration': 'التجديد',
+        'restoration.hero.title': 'تراث ياباني، متجدد',
+        'restoration.hero.subtitle': 'نأخذ القديم ونحوله إلى أسطورة. قطع غيار يابانية أصلية لآلتك.',
+        'restoration.concept.title': 'من قديم إلى جديد',
+        'restoration.concept.desc': 'نؤمن أن لكل آلة روحاً. عملية التجديد لدينا تحافظ على الهيكل الأصلي (الشاسيه) وتعيد بناء كل شيء حوله بقطع مستوردة يابانية أصلية.',
+        'restoration.parts.title': 'قطع يابانية مستوردة أصلية',
+        'restoration.parts.desc': 'مصدرها اليابان مباشرة، تضمن قطعنا أداء دراجتك وكأنها خرجت للتو من المصنع.',
+        'restoration.cta.title': 'ابدأ رحلة تجديد دراجتك',
+        'restoration.cta.button': 'راسلنا عبر واتساب الآن',
     },
 
     ja: {
@@ -560,6 +585,16 @@ export const translations: Translations = {
         'oils.customRequestTitle': '必要なオイルが見つかりませんか？',
         'oils.customRequestSubtitle': '特別注文についてはお問い合わせください',
         'oils.loading': 'オイル＆潤滑油を読み込み中...',
+        // Restoration
+        'nav.restoration': 'レストア',
+        'restoration.hero.title': '日本の伝統、再興',
+        'restoration.hero.subtitle': '古いものを伝説へと変える。あなたのマシンのための純正日本パーツ。',
+        'restoration.concept.title': '「中古」から「新品」へ',
+        'restoration.concept.desc': '私たちはすべてのマシンに魂が宿っていると信じています。私たちのレストア工程では、オリジナルのシャーシ（シェセ）を保持し、その周りのすべてを本物の日本直輸入パーツで再構築します。',
+        'restoration.parts.title': '日本直輸入の純正パーツ',
+        'restoration.parts.desc': '日本から直接調達されたパーツは、あなたのバイクが工場から出荷されたばかりのようなパフォーマンスを発揮することを保証します。',
+        'restoration.cta.title': 'レストアの旅を始めましょう',
+        'restoration.cta.button': '今すぐWhatsAppで相談',
     },
 
     de: {
@@ -727,5 +762,15 @@ export const translations: Translations = {
         'oils.customRequestTitle': 'Öl nicht gefunden?',
         'oils.customRequestSubtitle': 'Kontaktieren Sie uns für spezielle Öle',
         'oils.loading': 'Öle und Schmierstoffe werden geladen...',
+        // Restoration
+        'nav.restoration': 'Restaurierung',
+        'restoration.hero.title': 'Japanisches Erbe, Restauriert',
+        'restoration.hero.subtitle': 'Wir nehmen das Alte und machen es legendär. Original japanische Teile für Ihre Maschine.',
+        'restoration.concept.title': 'Von Gebraucht zu Neu',
+        'restoration.concept.desc': 'Wir glauben, dass jede Maschine eine Seele hat. Unser Restaurierungsprozess bewahrt das originale Fahrgestell (Shese) und baut alles drumherum mit authentischen japanischen Importen neu auf.',
+        'restoration.parts.title': 'Original Japanische Importe',
+        'restoration.parts.desc': 'Direkt aus Japan bezogen, garantieren unsere Teile, dass Ihr Bike so performt, als hätte es gerade das Werk verlassen.',
+        'restoration.cta.title': 'Starten Sie Ihre Restaurierungsreise',
+        'restoration.cta.button': 'Jetzt per WhatsApp kontaktieren',
     },
 };

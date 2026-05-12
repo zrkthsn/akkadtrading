@@ -402,8 +402,8 @@ const HomePage: React.FC = () => {
                         loading="lazy"
                       />
                     ) : (
-                      <div className="w-full h-full bg-brand-orange/5 flex items-center justify-center group-hover:bg-brand-orange/10 transition-colors duration-500">
-                        <span className="text-brand-orange/20 font-black italic text-6xl tracking-tighter select-none">M</span>
+                      <div className="w-full h-full bg-brand-orange/5 flex items-center justify-center group-hover:bg-brand-orange/10 transition-colors duration-500 overflow-hidden">
+                        <span className="text-brand-orange/20 font-black italic text-6xl tracking-tighter select-none transition-transform duration-700 group-hover:scale-125">M</span>
                       </div>
                     )}
                     <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
@@ -414,22 +414,22 @@ const HomePage: React.FC = () => {
                     )}
                   </div>
 
-                  <div className="p-5 md:p-6 flex flex-col flex-1 border-t-4 border-transparent group-hover:border-brand-orange transition-all duration-500">
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="text-brand-orange font-bold italic uppercase tracking-widest text-[9px] md:text-[10px]">
+                  <div className="p-6 md:p-8 flex flex-col flex-1 border-t-4 border-transparent group-hover:border-brand-orange transition-all duration-500">
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="text-brand-orange font-bold italic uppercase tracking-widest text-[10px] md:text-xs">
                         {item.type || 'Update'}
                       </div>
                       {item.date && (
-                        <div className="text-gray-400 font-bold text-[9px] uppercase tracking-wider">{item.date}</div>
+                        <div className="text-gray-400 font-bold text-[10px] uppercase tracking-wider">{item.date}</div>
                       )}
                     </div>
                     
-                    <h3 className="text-lg md:text-xl font-black italic uppercase text-gray-900 mb-3 group-hover:text-brand-orange transition-colors line-clamp-2 leading-tight">
+                    <h3 className="text-base md:text-lg lg:text-xl font-black italic uppercase text-gray-900 mb-4 group-hover:text-brand-orange transition-colors leading-[1.1] tracking-tight">
                       {item.title}
                     </h3>
                     
                     {item.description && (
-                      <p className="text-gray-500 mb-6 flex-1 leading-relaxed line-clamp-3 text-xs md:text-sm font-medium">
+                      <p className="text-gray-500 mb-8 flex-1 leading-relaxed text-xs md:text-sm font-medium opacity-90">
                         {item.description}
                       </p>
                     )}
@@ -443,10 +443,10 @@ const HomePage: React.FC = () => {
                           window.open(`https://wa.me/96170994538?text=${encodeURIComponent(message)}`, '_blank');
                         }
                       }}
-                      className="inline-flex items-center gap-2 text-black font-black italic uppercase tracking-widest text-[10px] group/link hover:text-brand-orange transition-colors mt-auto"
+                      className="inline-flex items-center gap-3 text-black font-black italic uppercase tracking-[0.1em] text-[10px] md:text-xs group/link hover:text-brand-orange transition-colors mt-auto"
                     >
                       {item.cta_text || "Learn More"}
-                      <ArrowRight className="h-3 w-3 group-hover/link:translate-x-2 transition-transform" />
+                      <ArrowRight className="h-3.5 w-3.5 group-hover/link:translate-x-2 transition-transform" />
                     </button>
                   </div>
                 </div>

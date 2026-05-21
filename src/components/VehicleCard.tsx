@@ -18,15 +18,15 @@ const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'gri
         className="group flex flex-row gap-3 bg-white border border-gray-200 rounded-lg overflow-hidden card-hover transition-all duration-300 shadow-sm hover:shadow-md"
         style={{ animationDelay: `${index * 80}ms` }}
       >
-        <div className="relative w-32 sm:w-48 md:w-64 flex-shrink-0 overflow-hidden bg-gray-50 border-r border-gray-100 flex items-center justify-center">
+        <div className="relative w-32 sm:w-48 md:w-64 flex-shrink-0 overflow-hidden bg-white border-r border-gray-100 flex items-center justify-center p-2">
           <LazyImage
             id={vehicle.id}
             fetcher={automotiveService.fetchVehicleImage}
             src={vehicle.primary_image}
             alt={vehicle.model}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
           />
-          <div className="absolute top-2 left-2">
+          <div className="absolute top-2 left-2 z-10">
              <span className="bg-black/70 text-white px-1.5 py-0.5 rounded text-[8px] font-bold uppercase italic">{vehicle.year}</span>
           </div>
         </div>
@@ -81,16 +81,16 @@ const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'gri
   return (
     <Link
       to={`/vehicle/${vehicle.id}`}
-      className="group card-hover transition-all duration-300 flex flex-col bg-white border border-gray-200 rounded overflow-hidden shadow-sm hover:shadow-md"
+      className="group card-hover transition-all duration-300 flex flex-col w-full bg-white border border-gray-200 rounded overflow-hidden shadow-sm hover:shadow-md"
       style={{ animationDelay: `${index * 80}ms` }}
     >
-      <div className="relative w-full aspect-[4/3] md:h-64 md:aspect-auto overflow-hidden bg-gray-50 flex items-center justify-center border-b border-gray-100">
+      <div className="relative w-full aspect-square md:aspect-[4/3] overflow-hidden bg-white flex items-center justify-center border-b border-gray-100 p-4">
         <LazyImage
             id={vehicle.id}
             fetcher={automotiveService.fetchVehicleImage}
             src={vehicle.primary_image}
             alt={vehicle.model}
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
           />
       </div>
 

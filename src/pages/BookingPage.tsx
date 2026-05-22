@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Calendar, Clock, MapPin, User, Phone, Mail, FileText, CheckCircle, AlertCircle } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import SEO from '../components/SEO';
-import { appointmentService, leadService } from '../lib/supabase';
 import toast from 'react-hot-toast';
 import CustomSelect from '../components/CustomSelect';
 
@@ -38,50 +37,14 @@ const BookingPage: React.FC = () => {
         setError(null);
 
         try {
-            // 1. Construct start_time and end_time
+            // 1. Validate start_time
             const startTime = new Date(`${formData.date}T${formData.time}:00`);
             if (isNaN(startTime.getTime())) {
                 throw new Error("Invalid date or time selected.");
             }
 
-            const endTime = new Date(startTime.getTime() + 60 * 60 * 1000); // 1 hour later
-            const startTimeISO = startTime.toISOString();
-
-            // 2. Check for conflicts
-            const hasConflict = await appointmentService.checkConflict(startTimeISO);
-
-            if (hasConflict) {
-                setError("This time slot is already booked. Please select another time.");
-                toast.error("Time slot unavailable.");
-                setIsSubmitting(false);
-                return;
-            }
-
-            // 3. Create lead
-            const leadId = await leadService.submitLead({
-                full_name: formData.name,
-                email: formData.email,
-                phone: formData.phone,
-                product_id: null,
-                product_name: 'Service Appointment',
-                product_type: null,
-                notes: `Appointment Request: ${formData.serviceDetails}`,
-            });
-
-            // 4. Create appointment
-            await appointmentService.create({
-                lead_id: leadId,
-                customer_id: null,
-                title: `Service Appointment: ${formData.name}`,
-                description: formData.serviceDetails,
-                start_time: startTimeISO,
-                end_time: endTime.toISOString(),
-                location: 'Mantash Automotive Showroom',
-                status: 'scheduled'
-            });
-
-            // 5. Success -> redirect to WhatsApp
-            toast.success("Appointment Request Submitted!");
+            // 2. Redirect to WhatsApp
+            toast.success("Redirecting to WhatsApp...");
 
             const message = `Hi team! I'm ${formData.name} (${formData.phone}).\nI just scheduled a service appointment for ${formData.date} at ${formData.time}.\nService details: ${formData.serviceDetails}\nPlease confirm my appointment!`;
             const encodedMessage = encodeURIComponent(message);

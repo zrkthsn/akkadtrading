@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import { automotiveService, accessoryService, partService, oilService, newsService, type AutomotiveItem, type Accessory, type Part, type Oil, type NewsItem } from '../lib/supabase';
+import { automotiveService, accessoryService, partService, oilService, type AutomotiveItem, type Accessory, type Part, type Oil } from '../lib/supabase';
 import { getImageUrl } from '../lib/imageUtils';
 import SEO from '../components/SEO';
 import { openWhatsApp, getProductInquiryMessage } from '../lib/whatsapp';
@@ -58,7 +58,7 @@ const HomePage: React.FC = () => {
       }
     ],
     "sameAs": [
-      "https://www.instagram.com/mantash_motorcycles/"
+      "https://www.instagram.com/mantashmotorcycles/"
     ]
   };
 
@@ -147,25 +147,8 @@ const HomePage: React.FC = () => {
   const [featuredAccessories, setFeaturedAccessories] = useState<Accessory[]>([]);
   const [featuredParts, setFeaturedParts] = useState<Part[]>([]);
   const [featuredOils, setFeaturedOils] = useState<Oil[]>([]);
-  const [news, setNews] = useState<NewsItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
-  // const [isModalOpen, setIsModalOpen] = useState(false);
-  /* 
-  const [selectedProduct, setSelectedProduct] = useState<{
-    id: string;
-    name: string;
-    type: 'accessory' | 'vehicle' | 'part';
-    brand: string;
-  } | null>(null);
-  */
-  const newsRef = useRef<HTMLElement>(null);
-
-  const scrollToNews = () => {
-    newsRef.current?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-
 
   useEffect(() => {
     let isMounted = true;
@@ -174,12 +157,11 @@ const HomePage: React.FC = () => {
       try {
         setLoading(true);
 
-        const [vehiclesData, accessoriesData, partsData, oilsData, newsData] = await Promise.all([
+        const [vehiclesData, accessoriesData, partsData, oilsData] = await Promise.all([
           automotiveService.getFeatured(),
           accessoryService.getFeatured(),
           partService.getFeatured(),
-          oilService.getFeatured(),
-          newsService.getAll()
+          oilService.getFeatured()
         ]);
 
         if (isMounted) {
@@ -187,7 +169,6 @@ const HomePage: React.FC = () => {
           setFeaturedAccessories(accessoriesData.slice(0, 6));
           setFeaturedParts(partsData.slice(0, 6));
           setFeaturedOils(oilsData.slice(0, 6));
-          setNews(newsData.slice(0, 3));
           setHasError(false);
           setLoading(false);
         }
@@ -235,20 +216,6 @@ const HomePage: React.FC = () => {
         </div>
 
         <div className="relative z-20 text-left px-6 w-full max-w-6xl mx-auto md:ml-0 md:mr-auto mt-20 md:mt-48">
-          <div className="animate-slide-up mb-6">
-            <button
-              onClick={scrollToNews}
-              className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-2 rounded-full hover:bg-white/20 transition-all duration-300 group"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-orange opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-orange"></span>
-              </span>
-              <span className="text-white text-xs font-bold tracking-widest uppercase">{t('home.liveBadge')}</span>
-              <ArrowRight className="h-3 w-3 text-white group-hover:translate-x-1 transition-transform" />
-            </button>
-          </div>
-
           <div className="animate-slide-up">
             <h1 className="font-heading font-black mb-4 md:mb-8 leading-none">
               <span className="text-white drop-shadow-lg font-heading text-4xl sm:text-5xl md:text-8xl lg:text-9xl font-black tracking-tighter block text-glow">
@@ -370,102 +337,7 @@ const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Latest Updates Section */}
-      <section ref={newsRef} className="py-24 px-6 bg-white overflow-hidden" id="news">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-            <div>
-              <div className="flex items-center gap-3 text-brand-orange font-bold uppercase tracking-[0.3em] text-xs mb-4">
-                <span className="w-8 h-[2px] bg-brand-orange"></span>
-                {t('home.latestLabel')}
-              </div>
-              <h2 className="font-display text-2xl sm:text-3xl md:text-5xl font-black text-gray-900 tracking-tight">
-                {t('home.latestUpdates')}
-              </h2>
-            </div>
-            <p className="text-gray-500 font-medium max-w-md md:text-right">
-              {t('home.newsSubtitle')}
-            </p>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-            {news.length > 0 ? (
-              news.map((item) => (
-                <div key={item.id} className="group flex flex-col bg-white border border-gray-200 hover:border-brand-orange hover:shadow-xl transition-all duration-500 rounded overflow-hidden text-black h-full shadow-sm">
-                  {/* Image Container */}
-                  <div className="relative h-48 sm:h-56 overflow-hidden bg-gray-50 border-b border-gray-100 flex items-center justify-center">
-                    {item.image_url ? (
-                      <img
-                        src={getImageUrl(item.image_url)}
-                        alt={item.title}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <div className="w-full h-full bg-brand-orange/5 flex items-center justify-center group-hover:bg-brand-orange/10 transition-colors duration-500 overflow-hidden">
-                        <span className="text-brand-orange/20 font-black italic text-6xl tracking-tighter select-none transition-transform duration-700 group-hover:scale-125">M</span>
-                      </div>
-                    )}
-                    <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                    {item.date && (
-                      <div className="absolute bottom-4 left-6 text-white font-bold text-[9px] tracking-[0.2em] uppercase opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">
-                        {item.date}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="p-6 md:p-8 flex flex-col flex-1 border-t-4 border-transparent group-hover:border-brand-orange transition-all duration-500">
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="text-brand-orange font-bold italic uppercase tracking-widest text-[10px] md:text-xs">
-                        {item.type || 'Update'}
-                      </div>
-                      {item.date && (
-                        <div className="text-gray-400 font-bold text-[10px] uppercase tracking-wider">{item.date}</div>
-                      )}
-                    </div>
-                    
-                    <h3 className="text-base md:text-lg lg:text-xl font-black italic uppercase text-gray-900 mb-4 group-hover:text-brand-orange transition-colors leading-[1.1] tracking-tight">
-                      {item.title}
-                    </h3>
-                    
-                    {item.description && (
-                      <p className="text-gray-500 mb-8 flex-1 leading-relaxed text-xs md:text-sm font-medium opacity-90">
-                        {item.description}
-                      </p>
-                    )}
-
-                    <button
-                      onClick={() => {
-                        if (item.cta_link?.startsWith('http')) {
-                          window.open(item.cta_link, '_blank');
-                        } else {
-                          const message = `Hi! I'm interested in the news: ${item.title}`;
-                          window.open(`https://wa.me/96170994538?text=${encodeURIComponent(message)}`, '_blank');
-                        }
-                      }}
-                      className="inline-flex items-center gap-3 text-black font-black italic uppercase tracking-[0.1em] text-[10px] md:text-xs group/link hover:text-brand-orange transition-colors mt-auto"
-                    >
-                      {item.cta_text || "Learn More"}
-                      <ArrowRight className="h-3.5 w-3.5 group-hover/link:translate-x-2 transition-transform" />
-                    </button>
-                  </div>
-                </div>
-              ))
-            ) : (
-              <div className="col-span-full text-center py-12 bg-gray-50 border border-dashed border-gray-200 rounded-sm">
-                <p className="text-gray-500">{t('home.newsSubtitle')}</p>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* Section Separator */}
-      <div className="py-8 bg-white">
-        <div className="w-full h-px bg-gray-100 relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-gray-200 to-transparent opacity-50 animate-pulse"></div>
-        </div>
-      </div>
 
       {/* Stats / Trust Strip */}
       <section className="py-16 md:py-20 px-6 bg-white">

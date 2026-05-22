@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { X, Send, User, Phone, Mail, FileText, Loader2, Bike } from 'lucide-react';
-import { leadService } from '../lib/supabase';
 import toast from 'react-hot-toast';
 
 interface RequestVehicleModalProps {
@@ -32,17 +31,6 @@ const RequestVehicleModal: React.FC<RequestVehicleModalProps> = ({
         const productName = `Requested: ${formData.brand} ${formData.model}`.trim() || 'Requested: Specific Vehicle';
 
         try {
-            // Save lead to database
-            await leadService.submitLead({
-                full_name: formData.fullName,
-                phone: formData.phone,
-                email: formData.email || null,
-                product_id: null,
-                product_name: productName,
-                product_type: 'vehicle',
-                notes: `Specific Vehicle Request. Brand: ${formData.brand}. Model: ${formData.model}. Additional Notes: ${formData.notes}`
-            });
-
             toast.success('Your request has been received!');
             setSuccess(true);
 

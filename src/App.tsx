@@ -130,9 +130,9 @@ const FooterContent: React.FC = () => {
               </li>
               <li className="text-sm md:text-base">Haret Hreik, Beirut</li>
               <li className="pt-1 md:pt-2 text-sm md:text-base">
-                <a href="https://www.instagram.com/mantash_motorcycles/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center space-x-2 hover:text-brand-orange transition-colors group font-medium">
+                <a href="https://www.instagram.com/mantashmotorcycles/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center space-x-2 hover:text-brand-orange transition-colors group font-medium">
                   <Instagram className="h-4 w-4 md:h-5 md:w-5 group-hover:scale-110 transition-transform text-brand-orange" />
-                  <span>@mantash_motorcycles</span>
+                  <span>@mantashmotorcycles</span>
                 </a>
               </li>
             </ul>

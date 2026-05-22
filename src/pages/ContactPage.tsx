@@ -25,8 +25,8 @@ const ContactPage: React.FC = () => {
     {
       icon: Instagram,
       title: t('contact.instagram'),
-      details: '@mantash_motorcycles',
-      action: () => window.open('https://www.instagram.com/mantash_motorcycles/', '_blank')
+      details: '@mantashmotorcycles',
+      action: () => window.open('https://www.instagram.com/mantashmotorcycles/', '_blank')
     },
     {
       icon: MapPin,

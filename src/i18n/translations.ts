@@ -37,6 +37,9 @@ export type TranslationKey =
     | 'parts.title' | 'parts.subtitle' | 'parts.allCategories' | 'parts.allBrands'
     | 'parts.inStock' | 'parts.outOfStock' | 'parts.inquireNow' | 'parts.noResults'
     | 'parts.filterCategory' | 'parts.filterBrand' | 'parts.customRequestTitle' | 'parts.customRequestSubtitle' | 'parts.loading'
+    | 'parts.form.title' | 'parts.form.name' | 'parts.form.phone' | 'parts.form.bike' | 'parts.form.partDetails' | 'parts.form.submit'
+    | 'parts.form.placeholder.name' | 'parts.form.placeholder.phone' | 'parts.form.placeholder.bike' | 'parts.form.placeholder.partDetails'
+    | 'parts.features.newParts' | 'parts.features.allBikes' | 'parts.features.fastSourcing'
     // About
     | 'about.heroTitle1' | 'about.heroTitle2' | 'about.heroSubtitle'
     | 'about.journeyTitle' | 'about.journey1' | 'about.journey2' | 'about.journey3'
@@ -162,7 +165,7 @@ export const translations: Translations = {
         'accessories.contactUs': 'Contact Us',
         // Parts
         'parts.title': 'Parts',
-        'parts.subtitle': 'Genuine and performance parts for your machine.',
+        'parts.subtitle': 'We source new and premium performance parts for all motorcycle makes and models.',
         'parts.allCategories': 'All Categories',
         'parts.allBrands': 'All Brands',
         'parts.inStock': 'In Stock',
@@ -174,6 +177,19 @@ export const translations: Translations = {
         'parts.customRequestTitle': "Can't Find the Part You Need?",
         'parts.customRequestSubtitle': 'Our team can help source any automotive part you need',
         'parts.loading': 'Loading parts...',
+        'parts.form.title': 'Request a Part',
+        'parts.form.name': 'Full Name',
+        'parts.form.phone': 'WhatsApp Number',
+        'parts.form.bike': 'Motorcycle Model & Year',
+        'parts.form.partDetails': 'Part Description & Details',
+        'parts.form.submit': 'Send Inquiry via WhatsApp',
+        'parts.form.placeholder.name': 'e.g. John Doe',
+        'parts.form.placeholder.phone': 'e.g. +961 70 994 538',
+        'parts.form.placeholder.bike': 'e.g. Honda SH300 2022',
+        'parts.form.placeholder.partDetails': 'Describe the part(s) you are looking for...',
+        'parts.features.newParts': 'Brand New Parts',
+        'parts.features.allBikes': 'All Motorcycles',
+        'parts.features.fastSourcing': 'Fast Sourcing',
         // About
         'about.heroTitle1': 'Passion Meets',
         'about.heroTitle2': 'Precision',
@@ -340,7 +356,7 @@ export const translations: Translations = {
         'accessories.contactUs': 'تواصل معنا',
         // Parts
         'parts.title': 'قطع الغيار',
-        'parts.subtitle': 'قطع غيار أصلية وعالية الأداء لسيارتك.',
+        'parts.subtitle': 'نوفر قطع غيار جديدة ومميزة لجميع أنواع وموديلات الدراجات النارية.',
         'parts.allCategories': 'جميع الفئات',
         'parts.allBrands': 'جميع الماركات',
         'parts.inStock': 'متوفر',
@@ -352,6 +368,19 @@ export const translations: Translations = {
         'parts.customRequestTitle': 'لا تجد القطعة التي تحتاجها؟',
         'parts.customRequestSubtitle': 'يمكن لفريقنا مساعدتك في تأمين أي قطعة غيار تحتاجها',
         'parts.loading': 'جاري تحميل قطع الغيار...',
+        'parts.form.title': 'اطلب قطعة غيار',
+        'parts.form.name': 'الاسم الكامل',
+        'parts.form.phone': 'رقم الواتساب',
+        'parts.form.bike': 'موديل وسنة الدراجة النارية',
+        'parts.form.partDetails': 'تفاصيل ووصف قطعة الغيار',
+        'parts.form.submit': 'إرسال الطلب عبر واتساب',
+        'parts.form.placeholder.name': 'مثال: جون دو',
+        'parts.form.placeholder.phone': 'مثال: 538 994 70 961+',
+        'parts.form.placeholder.bike': 'مثال: هوندا SH300 2022',
+        'parts.form.placeholder.partDetails': 'صف قطعة (أو قطع) الغيار التي تبحث عنها...',
+        'parts.features.newParts': 'قطع غيار جديدة تماماً',
+        'parts.features.allBikes': 'جميع الدراجات النارية',
+        'parts.features.fastSourcing': 'تأمين سريع',
         // About
         'about.heroTitle1': 'الشغف يلتقي',
         'about.heroTitle2': 'بالإتقان',
@@ -517,7 +546,7 @@ export const translations: Translations = {
         'accessories.contactUs': 'お問い合わせ',
         // Parts
         'parts.title': 'パーツ',
-        'parts.subtitle': 'あなたの愛車のための純正・パフォーマンスパーツ。',
+        'parts.subtitle': 'すべての二輪車メーカーおよびモデルの新しくプレミアムなパフォーマンスパーツを調達します。',
         'parts.allCategories': 'すべてのカテゴリー',
         'parts.allBrands': 'すべてのブランド',
         'parts.inStock': '在庫あり',
@@ -529,6 +558,19 @@ export const translations: Translations = {
         'parts.customRequestTitle': '必要なパーツが見つかりませんか？',
         'parts.customRequestSubtitle': '私たちのチームがあらゆるパーツの調達をお手伝いします',
         'parts.loading': 'パーツを読み込み中...',
+        'parts.form.title': 'パーツをリクエストする',
+        'parts.form.name': 'お名前（フルネーム）',
+        'parts.form.phone': 'WhatsApp番号',
+        'parts.form.bike': 'バイクのモデルと年式',
+        'parts.form.partDetails': 'パーツの説明と詳細',
+        'parts.form.submit': 'WhatsAppで問い合わせを送る',
+        'parts.form.placeholder.name': '例：山田太郎',
+        'parts.form.placeholder.phone': '例：+961 70 994 538',
+        'parts.form.placeholder.bike': '例：ホンダ SH300 2022',
+        'parts.form.placeholder.partDetails': 'お探しのパーツの名称や詳細を入力してください...',
+        'parts.features.newParts': '新品パーツ',
+        'parts.features.allBikes': '全二輪車対応',
+        'parts.features.fastSourcing': 'スピーディな調達',
         // About
         'about.heroTitle1': '情熱が',
         'about.heroTitle2': '精密さと出会う',
@@ -694,7 +736,7 @@ export const translations: Translations = {
         'accessories.contactUs': 'Kontaktieren Sie uns',
         // Parts
         'parts.title': 'Teile',
-        'parts.subtitle': 'Original- und Leistungsteile für Ihre Maschine.',
+        'parts.subtitle': 'Wir beschaffen neue und hochwertige Performance-Teile für alle Motorradmarken und -modelle.',
         'parts.allCategories': 'Alle Kategorien',
         'parts.allBrands': 'Alle Marken',
         'parts.inStock': 'Auf Lager',
@@ -706,6 +748,19 @@ export const translations: Translations = {
         'parts.customRequestTitle': 'Teil nicht gefunden?',
         'parts.customRequestSubtitle': 'Unser Team hilft Ihnen gerne bei der Beschaffung jedes benötigten Teils',
         'parts.loading': 'Teile werden geladen...',
+        'parts.form.title': 'Teil anfragen',
+        'parts.form.name': 'Vollständiger Name',
+        'parts.form.phone': 'WhatsApp-Nummer',
+        'parts.form.bike': 'Motorradmodell & Baujahr',
+        'parts.form.partDetails': 'Teilebeschreibung & Details',
+        'parts.form.submit': 'Anfrage per WhatsApp senden',
+        'parts.form.placeholder.name': 'z.B. Max Mustermann',
+        'parts.form.placeholder.phone': 'z.B. +961 70 994 538',
+        'parts.form.placeholder.bike': 'z.B. Honda SH300 2022',
+        'parts.form.placeholder.partDetails': 'Beschreiben Sie die benötigten Teile...',
+        'parts.features.newParts': 'Brandnew Teile',
+        'parts.features.allBikes': 'Alle Motorräder',
+        'parts.features.fastSourcing': 'Schnelle Beschaffung',
         // About
         'about.heroTitle1': 'Leidenschaft trifft',
         'about.heroTitle2': 'Präzision',

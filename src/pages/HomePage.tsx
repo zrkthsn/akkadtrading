@@ -218,14 +218,14 @@ const HomePage: React.FC = () => {
         <div className="relative z-20 text-left px-6 w-full max-w-6xl mx-auto md:ml-0 md:mr-auto mt-20 md:mt-48">
           <div className="animate-slide-up">
             <h1 className="font-heading font-black mb-4 md:mb-8 leading-none">
-              <span className="text-white drop-shadow-lg font-heading text-4xl sm:text-5xl md:text-8xl lg:text-9xl font-black tracking-tighter block text-glow">
+              <span className="text-white font-heading text-4xl sm:text-5xl md:text-8xl lg:text-9xl font-black tracking-tighter block">
                 {t('home.tagline')}
               </span>
             </h1>
           </div>
 
           <div className="animate-slide-up delay-300">
-            <p className="text-base sm:text-lg md:text-2xl lg:text-3xl mb-6 md:mb-12 text-gray-200 drop-shadow-md font-bold max-w-2xl leading-relaxed tracking-wide font-heading">
+            <p className="text-base sm:text-lg md:text-2xl lg:text-3xl mb-6 md:mb-12 text-gray-200 font-bold max-w-2xl leading-relaxed tracking-wide font-heading">
               {t('home.subtagline')}
             </p>
           </div>
@@ -253,7 +253,6 @@ const HomePage: React.FC = () => {
                 {[
                   { value: 'inventory', label: t('nav.inventory') },
                   { value: 'accessories', label: t('nav.accessories') },
-                  { value: 'parts', label: t('nav.parts') },
                   { value: 'oils', label: t('nav.oils') },
                 ].map(cat => (
                   <button
@@ -610,7 +609,7 @@ const HomePage: React.FC = () => {
               to="/parts"
               className="bg-brand-orange text-white font-black px-12 py-5 text-xl hover:bg-white hover:text-black border-4 border-brand-orange hover:scale-105 transition-all duration-300 inline-flex items-center gap-4 font-heading tracking-widest diagonal-cut"
             >
-              <span>View All Parts</span>
+              <span>{t('parts.form.title')}</span>
               <ArrowRight className="h-6 w-6" />
             </Link>
           </div>

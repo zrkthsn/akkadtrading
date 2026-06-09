@@ -90,7 +90,7 @@ Please check availability and get back to me. Thank you!`;
           <span className="inline-block bg-brand-orange text-white text-[10px] md:text-xs font-black uppercase tracking-widest px-4 py-1.5 mb-6 diagonal-cut">
             {isRtl ? 'قسم قطع الغيار' : 'PARTS DEPARTMENT'}
           </span>
-          <h1 className="font-heading font-black text-3xl sm:text-5xl md:text-7xl tracking-tighter uppercase mb-6 text-glow leading-none">
+          <h1 className="font-heading font-black text-3xl sm:text-5xl md:text-7xl tracking-tighter uppercase mb-6 leading-none">
             {t('parts.title')}
           </h1>
           <p className="max-w-3xl mx-auto text-base sm:text-lg md:text-xl text-gray-300 font-medium leading-relaxed">

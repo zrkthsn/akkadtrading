@@ -91,7 +91,7 @@ export const translations: Translations = {
         // Homepage
         'home.liveBadge': 'Live Update: New 2024 Collection Arrived',
         'home.tagline': 'MANTASH MOTORCYCLES',
-        'home.subtagline': 'Premium imported motorcycles and accessories, curated for riders in Lebanon.',
+        'home.subtagline': 'Premium motorcycles, accessories & parts — imported and exported worldwide.',
         'home.exploreCta': 'Explore Our Collection',
         'home.latestUpdates': 'Latest Updates & News',
         'home.latestLabel': 'Mantash Live',
@@ -282,7 +282,7 @@ export const translations: Translations = {
         // Homepage
         'home.liveBadge': 'تحديث مباشر: وصلت مجموعة 2024 الجديدة',
         'home.tagline': 'منتش للدراجات النارية',
-        'home.subtagline': 'دراجات نارية وملحقات مستوردة بجودة عالية، مختارة بعناية للدراجين في لبنان.',
+        'home.subtagline': 'دراجات نارية وملحقات وقطع غيار متميزة — استيراد وتصدير حول العالم.',
         'home.exploreCta': 'استكشف مجموعتنا',
         'home.latestUpdates': 'آخر التحديثات والأخبار',
         'home.latestLabel': 'منتش مباشر',
@@ -472,7 +472,7 @@ export const translations: Translations = {
         // Homepage
         'home.liveBadge': 'ライブ更新: 2024年新コレクション入荷',
         'home.tagline': 'MANTASH AUTOMOTIVES',
-        'home.subtagline': 'レバノンのドライバーのために厳選されたプレミアム輸入自動車・アクセサリー。',
+        'home.subtagline': 'プレミアムバイク、アクセサリー＆パーツ — 世界中に輸出入。',
         'home.exploreCta': 'コレクションを見る',
         'home.latestUpdates': '最新情報 & ニュース',
         'home.latestLabel': 'Mantash ライブ',
@@ -662,7 +662,7 @@ export const translations: Translations = {
         // Homepage
         'home.liveBadge': 'Live-Update: Neue 2024-Kollektion eingetroffen',
         'home.tagline': 'MANTASH AUTOMOTIVES',
-        'home.subtagline': 'Premium-Importfahrzeuge und Zubehör, kuratiert für Fahrer im Libanon.',
+        'home.subtagline': 'Premium-Motorräder, Zubehör & Teile — weltweit importiert und exportiert.',
         'home.exploreCta': 'Kollektion entdecken',
         'home.latestUpdates': 'Neueste Updates & Nachrichten',
         'home.latestLabel': 'Mantash Live',

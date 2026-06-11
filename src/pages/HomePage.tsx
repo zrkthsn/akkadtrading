@@ -153,31 +153,32 @@ const HomePage: React.FC = () => {
   useEffect(() => {
     let isMounted = true;
 
-    const loadData = async () => {
+    const safeFetch = async <T,>(fetcher: () => Promise<T[]>, label: string): Promise<T[]> => {
       try {
-        setLoading(true);
+        return await fetcher();
+      } catch (err) {
+        console.warn(`Failed to fetch ${label}:`, err);
+        return [];
+      }
+    };
 
-        const [vehiclesData, accessoriesData, partsData, oilsData] = await Promise.all([
-          automotiveService.getFeatured(),
-          accessoryService.getFeatured(),
-          partService.getFeatured(),
-          oilService.getFeatured()
-        ]);
+    const loadData = async () => {
+      setLoading(true);
 
-        if (isMounted) {
-          setFeaturedVehicles(vehiclesData.slice(0, 3));
-          setFeaturedAccessories(accessoriesData.slice(0, 6));
-          setFeaturedParts(partsData.slice(0, 6));
-          setFeaturedOils(oilsData.slice(0, 6));
-          setHasError(false);
-          setLoading(false);
-        }
-      } catch (error) {
-        console.error('Error loading data:', error);
-        if (isMounted) {
-          setHasError(true);
-          setLoading(false);
-        }
+      const [vehiclesData, accessoriesData, partsData, oilsData] = await Promise.all([
+        safeFetch(() => automotiveService.getFeatured(), 'featured vehicles'),
+        safeFetch(() => accessoryService.getFeatured(), 'featured accessories'),
+        safeFetch(() => partService.getFeatured(), 'featured parts'),
+        safeFetch(() => oilService.getFeatured(), 'featured oils')
+      ]);
+
+      if (isMounted) {
+        setFeaturedVehicles(vehiclesData.slice(0, 3));
+        setFeaturedAccessories(accessoriesData.slice(0, 6));
+        setFeaturedParts(partsData.slice(0, 6));
+        setFeaturedOils(oilsData.slice(0, 6));
+        setHasError(false);
+        setLoading(false);
       }
     };
 

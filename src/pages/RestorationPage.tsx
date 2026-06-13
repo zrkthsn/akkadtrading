@@ -20,11 +20,10 @@ const RestorationPage: React.FC = () => {
       />
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,100,0,0.08)_0%,transparent_70%)]"></div>
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-white">
         
         <div className="relative z-10 text-center px-6 max-w-5xl mx-auto py-20">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-orange/20 border border-brand-orange/30 text-brand-orange text-xs font-bold tracking-[0.2em] uppercase mb-10 animate-fade-in">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-orange/10 border border-brand-orange/30 text-brand-orange text-xs font-bold tracking-[0.2em] uppercase mb-10 animate-fade-in">
             <History className="w-4 h-4" />
             <span>Japanese Heritage</span>
           </div>
@@ -33,20 +32,20 @@ const RestorationPage: React.FC = () => {
             <img 
               src="/restoration-hero.png" 
               alt="Made in Japan" 
-              className="w-64 sm:w-80 md:w-96 object-contain drop-shadow-2xl"
+              className="w-64 sm:w-80 md:w-96 object-contain"
             />
           </div>
 
-          <h1 className="font-display text-4xl sm:text-5xl md:text-7xl font-black mb-6 leading-tight animate-slide-up delay-200">
+          <h1 className="font-display text-4xl sm:text-5xl md:text-7xl font-black mb-6 leading-tight animate-slide-up delay-200 text-gray-900">
             {t('restoration.hero.title' as any)}
           </h1>
-          <p className="text-lg md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed mb-10 animate-slide-up delay-300">
+          <p className="text-lg md:text-2xl text-gray-500 max-w-3xl mx-auto leading-relaxed mb-10 animate-slide-up delay-300">
             {t('restoration.hero.subtitle' as any)}
           </p>
           <div className="animate-slide-up delay-500">
             <button 
               onClick={openWhatsApp}
-              className="group relative px-8 py-4 bg-brand-orange text-black font-black uppercase tracking-widest text-sm hover:bg-white transition-all duration-500 rounded-sm flex items-center gap-3 mx-auto"
+              className="group relative px-8 py-4 bg-brand-orange text-white font-black uppercase tracking-widest text-sm hover:bg-black transition-all duration-500 rounded-sm flex items-center gap-3 mx-auto"
             >
               <span>{t('restoration.cta.button' as any)}</span>
               <Phone className="w-4 h-4 group-hover:rotate-12 transition-transform" />
@@ -56,47 +55,6 @@ const RestorationPage: React.FC = () => {
         
       </section>
 
-      {/* The Concept Section */}
-      <section className="py-24 md:py-32 px-6 bg-white text-black relative">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-20 items-center">
-            <div className="order-2 lg:order-1">
-              <div className="relative rounded-sm overflow-hidden shadow-2xl group">
-                <img 
-                  src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=2070&auto=format&fit=crop" 
-                  alt="Motorcycle Restoration" 
-                  className="w-full h-[500px] object-cover group-hover:scale-110 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-brand-orange/10 mix-blend-multiply"></div>
-              </div>
-            </div>
-            
-            <div className="order-1 lg:order-2 space-y-8">
-              <h2 className="font-display text-4xl md:text-6xl font-black uppercase leading-tight italic">
-                {t('restoration.concept.title' as any)}
-              </h2>
-              <div className="w-20 h-2 bg-brand-orange"></div>
-              <p className="text-xl text-gray-600 leading-relaxed">
-                {t('restoration.concept.desc' as any)}
-              </p>
-              
-              <ul className="space-y-4">
-                {[
-                  "Chassis (Shese) structural integrity check",
-                  "Original engine complete rebuild",
-                  "Authentic bodywork & paint",
-                  "Premium Japanese performance upgrades"
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <CheckCircle2 className="w-6 h-6 text-brand-orange shrink-0 mt-1" />
-                    <span className="text-lg font-bold text-gray-800">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Video Section */}
       <section className="py-24 bg-black relative overflow-hidden">
@@ -168,23 +126,6 @@ const RestorationPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Gallery Section */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-             {[
-               "https://images.unsplash.com/photo-1591495143384-cd64f32923b0?q=80&w=2070&auto=format&fit=crop",
-               "https://images.unsplash.com/photo-1629807569199-afbb3987da4a?q=80&w=2070&auto=format&fit=crop",
-               "https://images.unsplash.com/photo-1558981359-219d6364c9c8?q=80&w=2070&auto=format&fit=crop",
-               "https://images.unsplash.com/photo-1558981285-6f0c94958bb6?q=80&w=2070&auto=format&fit=crop"
-             ].map((url, i) => (
-               <div key={i} className="aspect-square rounded-sm overflow-hidden grayscale hover:grayscale-0 transition-all duration-700 cursor-pointer">
-                 <img src={url} alt={`Restoration gallery ${i}`} className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
-               </div>
-             ))}
-          </div>
-        </div>
-      </section>
 
       {/* CTA Section */}
       <section className="py-24 md:py-32 px-6 bg-brand-orange text-black relative overflow-hidden">

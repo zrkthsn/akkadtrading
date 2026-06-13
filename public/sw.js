@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mantash-v4'; // Incremented to bust v3 cache
+const CACHE_NAME = 'mantash-v5'; // Bumped to force cache clear
 const ASSETS = [
     '/',
     '/index.html',
@@ -35,7 +35,7 @@ self.addEventListener('activate', (event) => {
     );
 });
 
-// Fetch Event: Optimized strategies
+// Fetch Event: Network-First for everything to ensure updates are seen immediately
 self.addEventListener('fetch', (event) => {
     const url = new URL(event.request.url);
 
@@ -44,34 +44,23 @@ self.addEventListener('fetch', (event) => {
         return; // Let matching requests go to network as usual
     }
 
-    const isNavigation = event.request.mode === 'navigate';
-    const isHtml = url.pathname.endsWith('.html') || url.pathname === '/';
-
-    if (isNavigation || isHtml) {
-        // Network-First strategy for main pages to ensure updates are seen
-        event.respondWith(
-            fetch(event.request)
-                .then((response) => {
-                    return caches.open(CACHE_NAME).then((cache) => {
-                        cache.put(event.request, response.clone());
-                        return response;
-                    });
-                })
-                .catch(() => caches.match(event.request))
-        );
-    } else {
-        // Cache-First for static assets (but only if they are on our origin)
-        if (url.origin === self.location.origin) {
-            event.respondWith(
-                caches.match(event.request).then((response) => {
-                    return response || fetch(event.request).then((networkResponse) => {
-                        return caches.open(CACHE_NAME).then((cache) => {
-                            cache.put(event.request, networkResponse.clone());
-                            return networkResponse;
-                        });
-                    });
-                })
-            );
-        }
+    // 2. Only handle requests from our own origin
+    if (url.origin !== self.location.origin) {
+        return;
     }
+
+    // 3. Network-First for ALL requests (pages + static assets like JS/CSS)
+    // Always try the network first so deployments are picked up immediately.
+    // Cache is only used as an offline fallback.
+    event.respondWith(
+        fetch(event.request)
+            .then((response) => {
+                // Cache the fresh response for offline fallback
+                return caches.open(CACHE_NAME).then((cache) => {
+                    cache.put(event.request, response.clone());
+                    return response;
+                });
+            })
+            .catch(() => caches.match(event.request))
+    );
 });

@@ -174,7 +174,7 @@ const HomePage: React.FC = () => {
       if (isMounted) {
         setFeaturedVehicles(vehiclesData.slice(0, 3));
         setFeaturedAccessories(accessoriesData.slice(0, 6));
-        setFeaturedOils(oilsData.slice(0, 6));
+        setFeaturedOils(oilsData.slice(0, 3));
         setHasError(false);
         setLoading(false);
       }

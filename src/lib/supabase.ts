@@ -249,6 +249,7 @@ export const oilService = {
   },
 
   async getFeatured(): Promise<Oil[]> {
+    // First try to get oils marked as featured
     const { data, error } = await supabase
       .from('oils_lubricants')
       .select(OIL_LIST_COLUMNS)
@@ -257,7 +258,20 @@ export const oilService = {
       .order('created_at', { ascending: false });
 
     if (error) throw new Error(`Failed to fetch featured oils: ${error.message}`);
-    return (data as any) || [];
+    
+    // If we have featured oils, return them
+    if (data && data.length > 0) return (data as any);
+    
+    // Fallback: fetch the 3 most recent public oils if none are marked featured
+    const { data: fallbackData, error: fallbackError } = await supabase
+      .from('oils_lubricants')
+      .select(OIL_LIST_COLUMNS)
+      .eq('is_public', true)
+      .order('created_at', { ascending: false })
+      .limit(3);
+
+    if (fallbackError) throw new Error(`Failed to fetch oils: ${fallbackError.message}`);
+    return (fallbackData as any) || [];
   },
 
   async getById(id: string): Promise<Oil | null> {

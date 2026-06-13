@@ -11,6 +11,7 @@ interface VehicleCardProps {
 }
 
 const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'grid' }) => {
+  const isSold = vehicle.availability?.toLowerCase() === 'sold' || !!vehicle.sold_at;
   if (layout === 'list') {
     return (
       <Link
@@ -24,11 +25,16 @@ const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'gri
             fetcher={automotiveService.fetchVehicleImage}
             src={vehicle.primary_image}
             alt={vehicle.model}
-            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+            className={`w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 ${isSold ? 'opacity-75' : ''}`}
           />
           <div className="absolute top-2 left-2 z-10">
              <span className="bg-black/70 text-white px-1.5 py-0.5 rounded text-[8px] font-bold uppercase italic">{vehicle.year}</span>
           </div>
+          {isSold && (
+            <div className="absolute inset-0 flex items-center justify-center z-10">
+              <span className="bg-brand-orange text-white font-black text-xs md:text-sm px-4 py-1.5 uppercase tracking-widest rotate-[-15deg] shadow-lg">SOLD</span>
+            </div>
+          )}
         </div>
         <div className="flex flex-col p-2 md:p-4 flex-1 min-w-0 justify-center">
           <div className="flex items-start justify-between gap-4">
@@ -90,8 +96,13 @@ const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'gri
             fetcher={automotiveService.fetchVehicleImage}
             src={vehicle.primary_image}
             alt={vehicle.model}
-            className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
+            className={`w-full h-full object-contain transition-transform duration-700 group-hover:scale-105 ${isSold ? 'opacity-75' : ''}`}
           />
+        {isSold && (
+          <div className="absolute inset-0 flex items-center justify-center z-10">
+            <span className="bg-brand-orange text-white font-black text-sm md:text-lg px-6 py-2 uppercase tracking-widest rotate-[-15deg] shadow-lg">SOLD</span>
+          </div>
+        )}
       </div>
 
       <div className="px-3 py-3 md:px-4 md:py-4 flex flex-col flex-1 bg-white">

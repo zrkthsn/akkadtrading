@@ -50,6 +50,7 @@ export const automotiveService = {
       .from('automotive')
       .select(LIST_COLUMNS)
       .eq('is_public', true)
+      .is('sold_at', null)
       .order('created_at', { ascending: false });
 
     if (error) throw new Error(`Failed to fetch automotive items: ${error.message}`);
@@ -62,6 +63,7 @@ export const automotiveService = {
       .select(LIST_COLUMNS)
       .eq('is_public', true)
       .eq('is_featured', true)
+      .is('sold_at', null)
       .order('created_at', { ascending: false });
 
     if (error) throw new Error(`Failed to fetch featured automotive items: ${error.message}`);

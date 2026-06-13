@@ -385,7 +385,9 @@ const HomePage: React.FC = () => {
                 </p>
               </div>
             ) : featuredVehicles.length > 0 ? (
-              featuredVehicles.map((vehicle, index) => (
+              featuredVehicles.map((vehicle, index) => {
+                const isSold = vehicle.availability?.toLowerCase() === 'sold' || !!vehicle.sold_at;
+                return (
                 <div
                   key={vehicle.id}
                   className="group card-hover bg-white transition-all duration-300 border-2 md:border-4 border-transparent hover:border-gray-200 diagonal-cut flex flex-col min-w-[75vw] sm:min-w-[300px] md:min-w-0 snap-center shrink-0 overflow-hidden"
@@ -396,10 +398,15 @@ const HomePage: React.FC = () => {
                       <img
                         src={getImageUrl(vehicle.primary_image)}
                         alt={vehicle.model}
-                        className="w-full h-64 sm:h-72 md:h-80 object-cover group-hover:scale-110 transition-transform duration-500"
+                        className={`w-full h-64 sm:h-72 md:h-80 object-cover group-hover:scale-110 transition-transform duration-500 ${isSold ? 'opacity-75' : ''}`}
                         loading="lazy"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
+                      {isSold && (
+                        <div className="absolute inset-0 flex items-center justify-center z-10">
+                          <span className="bg-brand-orange text-white font-black text-lg md:text-2xl px-8 py-3 uppercase tracking-widest rotate-[-15deg] shadow-lg">SOLD</span>
+                        </div>
+                      )}
                       <div className="absolute top-2 right-2 md:top-4 md:right-4">
                         <div className="bg-brand-orange text-white px-2 py-1 md:px-4 md:py-2 text-[10px] md:text-sm font-black group-hover:bg-white group-hover:text-black transition-all duration-300 font-heading tracking-wider diagonal-cut">
                           {vehicle.year}
@@ -429,7 +436,7 @@ const HomePage: React.FC = () => {
                     </button>
                   </div>
                 </div>
-              ))
+              )})
             ) : (
               <div className="w-full md:col-span-full text-center py-20 shrink-0">
                 <p className="text-gray-600 text-xl">{t('home.comingSoon')}</p>

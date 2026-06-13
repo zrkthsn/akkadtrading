@@ -20,28 +20,30 @@ const RestorationPage: React.FC = () => {
       />
 
       {/* Hero Section */}
-      <section className="relative h-[80vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img 
-            src="/restoration-hero.png" 
-            alt="Japanese Restoration Hero" 
-            className="w-full h-full object-cover opacity-60 scale-105 animate-slow-zoom"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
-        </div>
-
-        <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-orange/20 border border-brand-orange/30 text-brand-orange text-xs font-bold tracking-[0.2em] uppercase mb-8 animate-fade-in">
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,100,0,0.08)_0%,transparent_70%)]"></div>
+        
+        <div className="relative z-10 text-center px-6 max-w-5xl mx-auto py-20">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-orange/20 border border-brand-orange/30 text-brand-orange text-xs font-bold tracking-[0.2em] uppercase mb-10 animate-fade-in">
             <History className="w-4 h-4" />
             <span>Japanese Heritage</span>
           </div>
-          <h1 className="font-display text-5xl sm:text-6xl md:text-8xl font-black mb-8 leading-tight animate-slide-up">
+
+          <div className="mb-10 animate-slide-up flex justify-center">
+            <img 
+              src="/restoration-hero.png" 
+              alt="Made in Japan" 
+              className="w-64 sm:w-80 md:w-96 object-contain drop-shadow-2xl"
+            />
+          </div>
+
+          <h1 className="font-display text-4xl sm:text-5xl md:text-7xl font-black mb-6 leading-tight animate-slide-up delay-200">
             {t('restoration.hero.title' as any)}
           </h1>
-          <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed mb-10 animate-slide-up delay-200">
+          <p className="text-lg md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed mb-10 animate-slide-up delay-300">
             {t('restoration.hero.subtitle' as any)}
           </p>
-          <div className="animate-slide-up delay-300">
+          <div className="animate-slide-up delay-500">
             <button 
               onClick={openWhatsApp}
               className="group relative px-8 py-4 bg-brand-orange text-black font-black uppercase tracking-widest text-sm hover:bg-white transition-all duration-500 rounded-sm flex items-center gap-3 mx-auto"
@@ -52,11 +54,6 @@ const RestorationPage: React.FC = () => {
           </div>
         </div>
         
-        {/* Scroll Indicator */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-500 animate-bounce">
-            <span className="text-[10px] uppercase tracking-[0.3em] font-bold">Scroll</span>
-            <div className="w-px h-10 bg-gradient-to-b from-brand-orange to-transparent"></div>
-        </div>
       </section>
 
       {/* The Concept Section */}
@@ -113,18 +110,17 @@ const RestorationPage: React.FC = () => {
             </p>
           </div>
           
-          <div className="relative aspect-video rounded-sm overflow-hidden border border-white/10 shadow-2xl bg-gray-900 group">
-             {/* Placeholder for Video */}
-             <video 
-                className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500" 
-                controls 
-                poster="/restoration-hero.png"
-                src="/videos/SIPERCARBIKE.mp4"
-             >
-               Your browser does not support the video tag.
-             </video>
-             
-             <div className="absolute inset-0 pointer-events-none border-[20px] border-black/20"></div>
+          <div className="flex justify-center">
+            <div className="relative w-full max-w-[500px] rounded-sm overflow-hidden border border-white/10 shadow-2xl bg-gray-900">
+              <iframe
+                src="https://www.instagram.com/reel/DYQC-TXCech/embed/"
+                className="w-full border-0"
+                style={{ minHeight: '700px' }}
+                allowFullScreen
+                scrolling="no"
+                title="Mantash Restoration Video"
+              ></iframe>
+            </div>
           </div>
         </div>
       </section>

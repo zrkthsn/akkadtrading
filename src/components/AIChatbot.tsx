@@ -323,118 +323,42 @@ export const AIChatbot: React.FC = () => {
             {isOpen && (
                 <div
                     className="absolute bottom-0 right-0 w-80 sm:w-96 bg-white border border-gray-200 shadow-2xl rounded-2xl overflow-hidden animate-slide-up flex flex-col h-[520px]"
-                    dir={isRtl ? 'rtl' : 'ltr'}
                 >
                     {/* Header */}
                     <div className="flex items-center justify-between p-3 bg-black text-white relative overflow-hidden flex-shrink-0">
                         <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
-                        <div className={`flex items-center space-x-3 relative z-10 ${isRtl ? 'flex-row-reverse space-x-reverse' : ''}`}>
+                        <div className="flex items-center space-x-3 relative z-10">
                             <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center p-1 border-2 border-brand-orange flex-shrink-0">
                                 <img src="/logo.jpg" alt="Logo" className="w-full h-full object-contain mix-blend-multiply" />
                             </div>
                             <div>
-                                <h3 className="font-bold text-xs tracking-wide">{t('headerTitle') as string}</h3>
+                                <h3 className="font-bold text-xs tracking-wide">MANTASH CONCIERGE</h3>
                                 <div className="flex items-center gap-1.5 text-[9px] text-gray-400 font-bold tracking-tighter uppercase">
-                                    <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></div>
-                                    {t('headerStatus') as string}
+                                    <div className="w-1.5 h-1.5 bg-yellow-500 rounded-full animate-pulse"></div>
+                                    In Development
                                 </div>
                             </div>
                         </div>
-                        <div className={`flex items-center gap-1 relative z-10 ${isRtl ? 'flex-row-reverse' : ''}`}>
-                            {/* Dropdown Language Switcher */}
-                            <div className="relative" ref={langMenuRef}>
-                                <button
-                                    onClick={() => setIsLangMenuOpen(!isLangMenuOpen)}
-                                    title={language.toUpperCase()}
-                                    className="flex items-center justify-center w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 transition-all border border-white/10 text-lg mr-1 shadow-inner relative z-20"
-                                >
-                                    <span>{LANG_FLAGS[language]}</span>
-                                </button>
-
-                                {isLangMenuOpen && (
-                                    <div className={`absolute top-full mt-2 w-32 bg-white rounded-xl shadow-2xl border border-gray-100 overflow-hidden z-30 animate-scale-in origin-top-right ${isRtl ? 'left-0' : 'right-0'}`}>
-                                        {(Object.keys(LANG_FLAGS) as Language[]).map((lang) => (
-                                            <button
-                                                key={lang}
-                                                onClick={() => handleLanguageChange(lang)}
-                                                className={`w-full flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 transition-colors text-sm font-bold ${language === lang ? 'text-brand-orange bg-orange-50/50' : 'text-gray-700'}`}
-                                            >
-                                                <span className="text-base">{LANG_FLAGS[lang]}</span>
-                                                <span className="uppercase">{lang}</span>
-                                            </button>
-                                        ))}
-                                    </div>
-                                )}
-                            </div>
-                            <button onClick={handleReset} className="p-1.5 hover:bg-white/10 rounded-full transition-colors"><RefreshCw className="w-3.5 h-3.5" /></button>
-                            <button onClick={() => setIsOpen(false)} className="p-1.5 hover:bg-white/10 rounded-full transition-colors"><X className="w-4 h-4" /></button>
-                        </div>
+                        <button onClick={() => setIsOpen(false)} className="p-1.5 hover:bg-white/10 rounded-full transition-colors relative z-10">
+                            <X className="w-4 h-4" />
+                        </button>
                     </div>
 
-                    {/* Messages */}
-                    <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50/50">
-                        {messages.map((msg) => (
-                            <div key={msg.id} className={`flex ${msg.role === 'user' ? (isRtl ? 'justify-start' : 'justify-end') : (isRtl ? 'justify-end' : 'justify-start')} animate-fade-in`}>
-                                <div className={`flex max-w-[85%] ${msg.role === 'user' ? (isRtl ? 'flex-row' : 'flex-row-reverse') : (isRtl ? 'flex-row-reverse' : 'flex-row')} items-end gap-2`}>
-                                    <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 ${msg.role === 'bot' ? 'bg-black text-white border border-gray-800' : 'bg-brand-orange text-white'}`}>
-                                        {msg.role === 'bot' ? <Bot className="w-3.5 h-3.5" /> : <User className="w-3.5 h-3.5" />}
-                                    </div>
-                                    <div className={`px-3 py-2.5 rounded-2xl text-sm shadow-sm leading-relaxed ${msg.role === 'user' ? 'bg-brand-orange text-white rounded-br-sm' : 'bg-white border border-gray-100 text-gray-800 rounded-bl-sm'}`}>
-                                        {msg.text.split('\n').map((line, i) => <div key={i}>{line}</div>)}
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-
-                        {lastMessage?.role === 'bot' && lastMessage?.options && !isTyping && (
-                            <div className={`flex flex-wrap gap-2 mt-2 ${isRtl ? 'pr-9 justify-end' : 'pl-9'}`}>
-                                {lastMessage.options.map((opt, i) => (
-                                    <button key={i} onClick={() => handleUserInput(opt)} className="px-3 py-1.5 bg-white text-xs font-bold border-2 border-gray-100 text-gray-700 rounded-lg hover:border-brand-orange hover:text-brand-orange transition-all duration-200 uppercase tracking-wider">{opt}</button>
-                                ))}
-                            </div>
-                        )}
-
-                        {isTyping && (
-                            <div className={`flex justify-start animate-fade-in ${isRtl ? 'pr-9' : 'pl-9'}`}>
-                                <div className="bg-gray-200/50 px-4 py-2 rounded-full flex items-center gap-1">
-                                    <div className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce"></div>
-                                    <div className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
-                                    <div className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></div>
-                                </div>
-                            </div>
-                        )}
-                        <div ref={messagesEndRef} />
+                    {/* Coming Soon Content */}
+                    <div className="flex-1 flex flex-col items-center justify-center p-8 bg-gray-50/50 text-center">
+                        <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mb-6 shadow-lg">
+                            <Bot className="w-8 h-8 text-white" />
+                        </div>
+                        <h3 className="text-2xl font-black text-gray-900 tracking-wide mb-3 font-heading">Coming Soon</h3>
+                        <p className="text-sm text-gray-500 leading-relaxed max-w-[250px]">
+                            Our AI concierge is being fine-tuned to give you the best experience. Stay tuned!
+                        </p>
+                        <div className="mt-8 flex items-center gap-2">
+                            <div className="w-2 h-2 bg-brand-orange rounded-full animate-bounce"></div>
+                            <div className="w-2 h-2 bg-brand-orange rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                            <div className="w-2 h-2 bg-brand-orange rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></div>
+                        </div>
                     </div>
-
-                    {/* Input */}
-                    {currentRequiresInput && (
-                        <div className="p-3 bg-white border-t border-gray-200 flex-shrink-0">
-                            <form onSubmit={handleSubmit} className={`flex items-center gap-2 ${isRtl ? 'flex-row-reverse' : ''}`}>
-                                <input
-                                    type="text"
-                                    value={inputText}
-                                    onChange={(e) => setInputText(e.target.value)}
-                                    placeholder={t('inputPlaceholder') as string}
-                                    className="flex-1 bg-gray-50 border border-gray-200 text-gray-800 text-sm rounded-lg px-3 py-2.5 outline-none focus:border-brand-orange"
-                                    dir={isRtl ? 'rtl' : 'ltr'}
-                                    autoFocus
-                                />
-                                <button type="submit" disabled={!inputText.trim()} className="w-10 h-10 bg-black text-white rounded-lg flex items-center justify-center hover:bg-brand-orange transition-colors disabled:opacity-50">
-                                    <Send className="w-4 h-4" />
-                                </button>
-                            </form>
-                        </div>
-                    )}
-
-                    {/* WhatsApp Button */}
-                    {step === 100 && !isTyping && (
-                        <div className="p-3 bg-white border-t border-gray-100 flex-shrink-0">
-                            <button onClick={connectWhatsApp} className="w-full bg-black text-white font-bold py-3 rounded-lg flex items-center justify-center gap-3 hover:bg-brand-orange transition-all text-sm">
-                                <span className="bg-white/20 p-1 rounded-full"><Bot className="w-4 h-4" /></span>
-                                {t('connectBtn') as string}
-                            </button>
-                        </div>
-                    )}
                 </div>
             )}
 

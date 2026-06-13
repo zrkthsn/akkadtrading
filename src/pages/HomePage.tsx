@@ -244,6 +244,12 @@ const HomePage: React.FC = () => {
               >
                 <span>{t('nav.bookService')}</span>
               </Link>
+              <Link
+                to="/parts"
+                className="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-md border border-white/30 text-white font-black px-4 md:px-8 py-3 md:py-5 text-xs md:text-base hover:bg-white hover:text-brand-orange hover:scale-105 transition-all duration-300 font-heading tracking-widest flex-1 md:flex-none"
+              >
+                <span>{t('nav.parts')}</span>
+              </Link>
             </div>
 
             <div className="relative flex flex-col flex-1 max-w-2xl gap-3">
@@ -382,39 +388,42 @@ const HomePage: React.FC = () => {
               featuredVehicles.map((vehicle, index) => (
                 <div
                   key={vehicle.id}
-                  className="group p-5 md:p-8 card-hover bg-white transition-all duration-300 border-2 md:border-4 border-transparent hover:border-gray-200 diagonal-cut flex flex-col min-w-[75vw] sm:min-w-[300px] md:min-w-0 snap-center shrink-0"
+                  className="group card-hover bg-white transition-all duration-300 border-2 md:border-4 border-transparent hover:border-gray-200 diagonal-cut flex flex-col min-w-[75vw] sm:min-w-[300px] md:min-w-0 snap-center shrink-0 overflow-hidden"
                   style={{ animationDelay: `${index * 200}ms` }}
                 >
-                  <div className="relative overflow-hidden mb-4 md:mb-6">
-                    <img
-                      src={getImageUrl(vehicle.primary_image)}
-                      alt={vehicle.model}
-                      className="w-full h-32 sm:h-40 md:h-64 object-contain group-hover:scale-110 transition-transform duration-500"
-                      loading="lazy"
-                    />
-                    <div className="absolute top-1 right-1 md:top-4 md:right-4">
-                      <div className="bg-brand-orange text-white px-2 py-1 md:px-4 md:py-2 text-[10px] md:text-sm font-black group-hover:bg-white group-hover:text-black transition-all duration-300 font-heading tracking-wider diagonal-cut">
-                        {vehicle.year}
+                  <Link to={`/vehicle/${vehicle.id}`} className="block cursor-pointer">
+                    <div className="relative overflow-hidden">
+                      <img
+                        src={getImageUrl(vehicle.primary_image)}
+                        alt={vehicle.model}
+                        className="w-full h-64 sm:h-72 md:h-80 object-cover group-hover:scale-110 transition-transform duration-500"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
+                      <div className="absolute top-2 right-2 md:top-4 md:right-4">
+                        <div className="bg-brand-orange text-white px-2 py-1 md:px-4 md:py-2 text-[10px] md:text-sm font-black group-hover:bg-white group-hover:text-black transition-all duration-300 font-heading tracking-wider diagonal-cut">
+                          {vehicle.year}
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <div className="flex flex-col flex-1 space-y-3 md:space-y-4">
-                    <div className="flex-1">
-                      <h3 className="text-xl md:text-3xl font-black mb-2 md:mb-3 font-heading tracking-wide text-gray-900 line-clamp-1 md:line-clamp-none">
+                    <div className="p-4 md:p-6">
+                      <h3 className="text-xl md:text-3xl font-black mb-1 md:mb-2 font-heading tracking-wide text-gray-900 line-clamp-1 md:line-clamp-none">
                         {vehicle.model}
                       </h3>
-                      <div className="flex items-center gap-3 text-gray-600 group-hover:text-gray-600 mb-2 md:mb-4">
+                      <div className="flex items-center gap-3 text-gray-600 group-hover:text-gray-600">
                         <span className="font-bold text-sm md:text-lg">{vehicle.brand}</span>
                       </div>
                     </div>
+                  </Link>
 
+                  <div className="px-4 pb-4 md:px-6 md:pb-6 mt-auto">
                     <button
                       onClick={() => {
                         const message = getProductInquiryMessage(vehicle.model, vehicle.brand);
                         openWhatsApp(message);
                       }}
-                      className="btn-primary w-full text-center block hover:scale-105 transition-all duration-300 diagonal-cut text-sm md:text-base py-2 md:py-3 mt-auto"
+                      className="btn-primary w-full text-center block hover:scale-105 transition-all duration-300 diagonal-cut text-sm md:text-base py-2 md:py-3"
                     >
                       {t('home.inquireNow')}
                     </button>
@@ -465,39 +474,41 @@ const HomePage: React.FC = () => {
               featuredAccessories.map((accessory, index) => (
                 <div
                   key={accessory.id}
-                  className="group p-5 md:p-8 card-hover bg-white transition-all duration-300 border-2 md:border-4 border-transparent hover:border-gray-200 diagonal-cut flex flex-col min-w-[75vw] sm:min-w-[300px] md:min-w-0 snap-center shrink-0"
+                  className="group card-hover bg-white transition-all duration-300 border-2 md:border-4 border-transparent hover:border-gray-200 diagonal-cut flex flex-col min-w-[75vw] sm:min-w-[300px] md:min-w-0 snap-center shrink-0 overflow-hidden"
                   style={{ animationDelay: `${index * 200}ms` }}
                 >
-                  <div className="relative overflow-hidden mb-4 md:mb-6">
-                    <img
-                      src={getImageUrl(accessory.primary_image)}
-                      alt={accessory.name}
-                      className="w-full h-32 sm:h-40 md:h-64 object-contain group-hover:scale-110 transition-transform duration-500"
-                      loading="lazy"
-                    />
-                    <div className="absolute top-1 right-1 md:top-4 md:right-4">
-                      <div className="bg-brand-orange text-white px-2 py-1 md:px-4 md:py-2 text-[10px] md:text-sm font-black group-hover:bg-white group-hover:text-black transition-all duration-300 font-heading tracking-wider diagonal-cut">
-                        {accessory.category}
+                  <Link to={`/accessory/${accessory.id}`} className="block cursor-pointer">
+                    <div className="relative overflow-hidden bg-gray-100">
+                      <img
+                        src={getImageUrl(accessory.primary_image)}
+                        alt={accessory.name}
+                        className="w-full h-52 sm:h-60 md:h-72 object-contain p-4 group-hover:scale-110 transition-transform duration-500"
+                        loading="lazy"
+                      />
+                      <div className="absolute top-2 right-2 md:top-4 md:right-4">
+                        <div className="bg-brand-orange text-white px-2 py-1 md:px-4 md:py-2 text-[10px] md:text-sm font-black group-hover:bg-white group-hover:text-black transition-all duration-300 font-heading tracking-wider diagonal-cut">
+                          {accessory.category}
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <div className="flex flex-col flex-1 space-y-3 md:space-y-4">
-                    <div className="flex-1">
-                      <h3 className="text-xl md:text-3xl font-black mb-2 md:mb-3 font-heading tracking-wide text-gray-900 line-clamp-1 md:line-clamp-none">
+                    <div className="p-4 md:p-6">
+                      <h3 className="text-xl md:text-3xl font-black mb-1 md:mb-2 font-heading tracking-wide text-gray-900 line-clamp-1 md:line-clamp-none">
                         {accessory.name}
                       </h3>
-                      <div className="flex items-center gap-3 text-gray-600 group-hover:text-gray-600 mb-2 md:mb-4">
+                      <div className="flex items-center gap-3 text-gray-600 group-hover:text-gray-600">
                         <span className="font-bold text-sm md:text-lg">{accessory.brand}</span>
                       </div>
                     </div>
+                  </Link>
 
+                  <div className="px-4 pb-4 md:px-6 md:pb-6 mt-auto">
                     <button
                       onClick={() => {
                         const message = getProductInquiryMessage(accessory.name, accessory.brand);
                         openWhatsApp(message);
                       }}
-                      className="btn-primary w-full text-center block hover:scale-105 transition-all duration-300 diagonal-cut text-sm md:text-base py-2 md:py-3 mt-auto"
+                      className="btn-primary w-full text-center block hover:scale-105 transition-all duration-300 diagonal-cut text-sm md:text-base py-2 md:py-3"
                     >
                       {t('home.inquireNow')}
                     </button>

@@ -364,7 +364,7 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* Featured Automotive */}
-      <section className="py-32 px-6 text-gray-900 bg-gray-50 geometric-bg border-y border-gray-100">
+      <section className="py-12 md:py-32 px-4 md:px-6 text-gray-900 bg-gray-50 geometric-bg border-y border-gray-100">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12 md:mb-20">
             <div className="w-24 md:w-48 h-1 bg-brand-orange mx-auto mb-6 md:mb-8"></div>
@@ -373,7 +373,7 @@ const HomePage: React.FC = () => {
             </h2>
           </div>
 
-          <div className="flex overflow-x-auto pb-8 snap-x snap-mandatory gap-4 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-8 md:pb-0 -mx-6 px-6 md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+          <div className="flex overflow-x-auto pb-6 snap-x snap-mandatory gap-3 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-8 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
             {loading ? (
               <div className="w-full md:col-span-full py-12 flex justify-center shrink-0">
                 <LoadingLogo size="large" />
@@ -390,7 +390,7 @@ const HomePage: React.FC = () => {
                 return (
                 <div
                   key={vehicle.id}
-                  className="group card-hover bg-white transition-all duration-300 border-2 md:border-4 border-transparent hover:border-gray-200 diagonal-cut flex flex-col min-w-[60vw] sm:min-w-[280px] md:min-w-0 snap-center shrink-0 overflow-hidden"
+                  className="group card-hover bg-white transition-all duration-300 border-2 md:border-4 border-transparent hover:border-gray-200 diagonal-cut flex flex-col min-w-[55vw] sm:min-w-[240px] md:min-w-0 snap-center shrink-0 overflow-hidden"
                   style={{ animationDelay: `${index * 200}ms` }}
                 >
                   <Link to={`/vehicle/${vehicle.id}`} className="block cursor-pointer">
@@ -398,7 +398,7 @@ const HomePage: React.FC = () => {
                       <img
                         src={getImageUrl(vehicle.primary_image)}
                         alt={vehicle.model}
-                        className={`w-full h-48 sm:h-60 md:h-80 object-cover group-hover:scale-110 transition-transform duration-500 ${isSold ? 'opacity-75' : ''}`}
+                        className={`w-full h-36 sm:h-48 md:h-80 object-cover group-hover:scale-110 transition-transform duration-500 ${isSold ? 'opacity-75' : ''}`}
                         loading="lazy"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
@@ -414,8 +414,8 @@ const HomePage: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="p-4 md:p-6">
-                      <h3 className="text-xl md:text-3xl font-black mb-1 md:mb-2 font-heading tracking-wide text-gray-900 line-clamp-1 md:line-clamp-none">
+                    <div className="p-3 md:p-6">
+                      <h3 className="text-base md:text-3xl font-black mb-1 md:mb-2 font-heading tracking-wide text-gray-900 line-clamp-1 md:line-clamp-none">
                         {vehicle.model}
                       </h3>
                       <div className="flex items-center gap-3 text-gray-600 group-hover:text-gray-600">
@@ -424,7 +424,7 @@ const HomePage: React.FC = () => {
                     </div>
                   </Link>
 
-                  <div className="px-4 pb-4 md:px-6 md:pb-6 mt-auto">
+                  <div className="px-3 pb-3 md:px-6 md:pb-6 mt-auto">
                     <button
                       onClick={() => {
                         const message = getProductInquiryMessage(vehicle.model, vehicle.brand);
@@ -444,10 +444,10 @@ const HomePage: React.FC = () => {
             )}
           </div>
 
-          <div className="text-center mt-16">
+          <div className="text-center mt-8 md:mt-16">
             <Link
               to="/inventory"
-              className="bg-brand-orange text-white font-black px-12 py-5 text-xl hover:bg-white hover:text-black border-4 border-brand-orange hover:scale-105 transition-all duration-300 inline-flex items-center gap-4 font-heading tracking-widest diagonal-cut"
+              className="bg-brand-orange text-white font-black px-6 py-3 md:px-12 md:py-5 text-sm md:text-xl hover:bg-white hover:text-black border-2 md:border-4 border-brand-orange hover:scale-105 transition-all duration-300 inline-flex items-center gap-2 md:gap-4 font-heading tracking-widest diagonal-cut"
             >
               <span>{t('home.viewFullCollection')}</span>
               <ArrowRight className="h-6 w-6" />
@@ -457,7 +457,7 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* Featured Accessories */}
-      <section className="py-32 px-6 text-gray-900 bg-white geometric-bg">
+      <section className="py-12 md:py-32 px-4 md:px-6 text-gray-900 bg-white geometric-bg">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12 md:mb-20">
             <div className="w-24 md:w-48 h-1 bg-brand-orange mx-auto mb-6 md:mb-8"></div>
@@ -466,7 +466,7 @@ const HomePage: React.FC = () => {
             </h2>
           </div>
 
-          <div className="flex overflow-x-auto pb-8 snap-x snap-mandatory gap-4 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-8 md:pb-0 -mx-6 px-6 md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+          <div className="flex overflow-x-auto pb-6 snap-x snap-mandatory gap-3 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-8 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
             {loading ? (
               <div className="w-full md:col-span-full py-12 flex justify-center shrink-0">
                 <LoadingLogo size="large" />
@@ -481,7 +481,7 @@ const HomePage: React.FC = () => {
               featuredAccessories.map((accessory, index) => (
                 <div
                   key={accessory.id}
-                  className="group card-hover bg-white transition-all duration-300 border-2 md:border-4 border-transparent hover:border-gray-200 diagonal-cut flex flex-col min-w-[60vw] sm:min-w-[280px] md:min-w-0 snap-center shrink-0 overflow-hidden"
+                  className="group card-hover bg-white transition-all duration-300 border-2 md:border-4 border-transparent hover:border-gray-200 diagonal-cut flex flex-col min-w-[55vw] sm:min-w-[240px] md:min-w-0 snap-center shrink-0 overflow-hidden"
                   style={{ animationDelay: `${index * 200}ms` }}
                 >
                   <Link to={`/accessory/${accessory.id}`} className="block cursor-pointer">
@@ -489,7 +489,7 @@ const HomePage: React.FC = () => {
                       <img
                         src={getImageUrl(accessory.primary_image)}
                         alt={accessory.name}
-                        className="w-full h-40 sm:h-52 md:h-72 object-contain p-4 group-hover:scale-110 transition-transform duration-500"
+                        className="w-full h-32 sm:h-40 md:h-72 object-contain p-3 md:p-4 group-hover:scale-110 transition-transform duration-500"
                         loading="lazy"
                       />
                       <div className="absolute top-2 right-2 md:top-4 md:right-4">
@@ -499,8 +499,8 @@ const HomePage: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="p-4 md:p-6">
-                      <h3 className="text-xl md:text-3xl font-black mb-1 md:mb-2 font-heading tracking-wide text-gray-900 line-clamp-1 md:line-clamp-none">
+                    <div className="p-3 md:p-6">
+                      <h3 className="text-base md:text-3xl font-black mb-1 md:mb-2 font-heading tracking-wide text-gray-900 line-clamp-1 md:line-clamp-none">
                         {accessory.name}
                       </h3>
                       <div className="flex items-center gap-3 text-gray-600 group-hover:text-gray-600">
@@ -509,7 +509,7 @@ const HomePage: React.FC = () => {
                     </div>
                   </Link>
 
-                  <div className="px-4 pb-4 md:px-6 md:pb-6 mt-auto">
+                  <div className="px-3 pb-3 md:px-6 md:pb-6 mt-auto">
                     <button
                       onClick={() => {
                         const message = getProductInquiryMessage(accessory.name, accessory.brand);
@@ -529,10 +529,10 @@ const HomePage: React.FC = () => {
             )}
           </div>
 
-          <div className="text-center mt-16">
+          <div className="text-center mt-8 md:mt-16">
             <Link
               to="/accessories"
-              className="bg-brand-orange text-white font-black px-12 py-5 text-xl hover:bg-white hover:text-black border-4 border-brand-orange hover:scale-105 transition-all duration-300 inline-flex items-center gap-4 font-heading tracking-widest diagonal-cut"
+              className="bg-brand-orange text-white font-black px-6 py-3 md:px-12 md:py-5 text-sm md:text-xl hover:bg-white hover:text-black border-2 md:border-4 border-brand-orange hover:scale-105 transition-all duration-300 inline-flex items-center gap-2 md:gap-4 font-heading tracking-widest diagonal-cut"
             >
               <span>{t('home.viewAllAccessories')}</span>
               <ArrowRight className="h-6 w-6" />
@@ -543,7 +543,7 @@ const HomePage: React.FC = () => {
 
 
       {/* Featured Oils */}
-      <section className="py-32 px-6 text-gray-900 bg-white geometric-bg">
+      <section className="py-12 md:py-32 px-4 md:px-6 text-gray-900 bg-white geometric-bg">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12 md:mb-20">
             <div className="w-24 md:w-48 h-1 bg-brand-orange mx-auto mb-6 md:mb-8"></div>
@@ -552,7 +552,7 @@ const HomePage: React.FC = () => {
             </h2>
           </div>
 
-          <div className="flex overflow-x-auto pb-8 snap-x snap-mandatory gap-4 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-8 md:pb-0 -mx-6 px-6 md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+          <div className="flex overflow-x-auto pb-6 snap-x snap-mandatory gap-3 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-8 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
             {loading ? (
               <div className="w-full md:col-span-full py-12 flex justify-center shrink-0">
                 <LoadingLogo size="large" />
@@ -567,14 +567,14 @@ const HomePage: React.FC = () => {
               featuredOils.map((oil, index) => (
                 <div
                   key={oil.id}
-                  className="group p-5 md:p-8 card-hover bg-white transition-all duration-300 border-2 md:border-4 border-transparent hover:border-gray-200 diagonal-cut flex flex-col min-w-[60vw] sm:min-w-[280px] md:min-w-0 snap-center shrink-0"
+                  className="group p-3 md:p-8 card-hover bg-white transition-all duration-300 border-2 md:border-4 border-transparent hover:border-gray-200 diagonal-cut flex flex-col min-w-[55vw] sm:min-w-[240px] md:min-w-0 snap-center shrink-0"
                   style={{ animationDelay: `${index * 200}ms` }}
                 >
-                  <div className="relative overflow-hidden mb-4 md:mb-6">
+                  <div className="relative overflow-hidden mb-3 md:mb-6">
                     <img
                       src={getImageUrl(oil.primary_image)}
                       alt={oil.name}
-                      className="w-full h-32 sm:h-40 md:h-64 object-contain group-hover:scale-110 transition-transform duration-500"
+                      className="w-full h-24 sm:h-32 md:h-64 object-contain group-hover:scale-110 transition-transform duration-500"
                       loading="lazy"
                     />
                     <div className="absolute top-1 right-1 md:top-4 md:right-4">
@@ -586,7 +586,7 @@ const HomePage: React.FC = () => {
 
                   <div className="flex flex-col flex-1 space-y-3 md:space-y-4">
                     <div className="flex-1">
-                      <h3 className="text-xl md:text-3xl font-black mb-2 md:mb-3 font-heading tracking-wide text-gray-900 line-clamp-1 md:line-clamp-none">
+                      <h3 className="text-base md:text-3xl font-black mb-1 md:mb-3 font-heading tracking-wide text-gray-900 line-clamp-1 md:line-clamp-none">
                         {oil.name}
                       </h3>
                       <div className="flex items-center gap-3 text-gray-600 group-hover:text-gray-600 mb-2 md:mb-4">
@@ -613,10 +613,10 @@ const HomePage: React.FC = () => {
             )}
           </div>
 
-          <div className="text-center mt-16">
+          <div className="text-center mt-8 md:mt-16">
             <Link
               to="/oils"
-              className="bg-brand-orange text-white font-black px-12 py-5 text-xl hover:bg-white hover:text-black border-4 border-brand-orange hover:scale-105 transition-all duration-300 inline-flex items-center gap-4 font-heading tracking-widest diagonal-cut"
+              className="bg-brand-orange text-white font-black px-6 py-3 md:px-12 md:py-5 text-sm md:text-xl hover:bg-white hover:text-black border-2 md:border-4 border-brand-orange hover:scale-105 transition-all duration-300 inline-flex items-center gap-2 md:gap-4 font-heading tracking-widest diagonal-cut"
             >
               <span>View All Oils</span>
               <ArrowRight className="h-6 w-6" />

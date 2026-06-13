@@ -481,7 +481,7 @@ const HomePage: React.FC = () => {
               featuredAccessories.map((accessory, index) => (
                 <div
                   key={accessory.id}
-                  className="group card-hover bg-white transition-all duration-300 border-2 md:border-4 border-transparent hover:border-gray-200 diagonal-cut flex flex-col min-w-[55vw] sm:min-w-[240px] md:min-w-0 snap-center shrink-0 overflow-hidden"
+                  className="group card-hover bg-white transition-all duration-300 border-2 md:border-4 border-transparent hover:border-gray-200 diagonal-cut flex flex-col min-w-[42vw] sm:min-w-[200px] md:min-w-0 snap-center shrink-0 overflow-hidden"
                   style={{ animationDelay: `${index * 200}ms` }}
                 >
                   <Link to={`/accessory/${accessory.id}`} className="block cursor-pointer">
@@ -567,7 +567,7 @@ const HomePage: React.FC = () => {
               featuredOils.map((oil, index) => (
                 <div
                   key={oil.id}
-                  className="group p-3 md:p-8 card-hover bg-white transition-all duration-300 border-2 md:border-4 border-transparent hover:border-gray-200 diagonal-cut flex flex-col min-w-[55vw] sm:min-w-[240px] md:min-w-0 snap-center shrink-0"
+                  className="group p-3 md:p-8 card-hover bg-white transition-all duration-300 border-2 md:border-4 border-transparent hover:border-gray-200 diagonal-cut flex flex-col min-w-[42vw] sm:min-w-[200px] md:min-w-0 snap-center shrink-0"
                   style={{ animationDelay: `${index * 200}ms` }}
                 >
                   <div className="relative overflow-hidden mb-3 md:mb-6">

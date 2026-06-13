@@ -390,7 +390,7 @@ const HomePage: React.FC = () => {
                 return (
                 <div
                   key={vehicle.id}
-                  className="group card-hover bg-white transition-all duration-300 border-2 md:border-4 border-transparent hover:border-gray-200 diagonal-cut flex flex-col min-w-[75vw] sm:min-w-[300px] md:min-w-0 snap-center shrink-0 overflow-hidden"
+                  className="group card-hover bg-white transition-all duration-300 border-2 md:border-4 border-transparent hover:border-gray-200 diagonal-cut flex flex-col min-w-[60vw] sm:min-w-[280px] md:min-w-0 snap-center shrink-0 overflow-hidden"
                   style={{ animationDelay: `${index * 200}ms` }}
                 >
                   <Link to={`/vehicle/${vehicle.id}`} className="block cursor-pointer">
@@ -398,7 +398,7 @@ const HomePage: React.FC = () => {
                       <img
                         src={getImageUrl(vehicle.primary_image)}
                         alt={vehicle.model}
-                        className={`w-full h-64 sm:h-72 md:h-80 object-cover group-hover:scale-110 transition-transform duration-500 ${isSold ? 'opacity-75' : ''}`}
+                        className={`w-full h-48 sm:h-60 md:h-80 object-cover group-hover:scale-110 transition-transform duration-500 ${isSold ? 'opacity-75' : ''}`}
                         loading="lazy"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
@@ -481,7 +481,7 @@ const HomePage: React.FC = () => {
               featuredAccessories.map((accessory, index) => (
                 <div
                   key={accessory.id}
-                  className="group card-hover bg-white transition-all duration-300 border-2 md:border-4 border-transparent hover:border-gray-200 diagonal-cut flex flex-col min-w-[75vw] sm:min-w-[300px] md:min-w-0 snap-center shrink-0 overflow-hidden"
+                  className="group card-hover bg-white transition-all duration-300 border-2 md:border-4 border-transparent hover:border-gray-200 diagonal-cut flex flex-col min-w-[60vw] sm:min-w-[280px] md:min-w-0 snap-center shrink-0 overflow-hidden"
                   style={{ animationDelay: `${index * 200}ms` }}
                 >
                   <Link to={`/accessory/${accessory.id}`} className="block cursor-pointer">
@@ -489,7 +489,7 @@ const HomePage: React.FC = () => {
                       <img
                         src={getImageUrl(accessory.primary_image)}
                         alt={accessory.name}
-                        className="w-full h-52 sm:h-60 md:h-72 object-contain p-4 group-hover:scale-110 transition-transform duration-500"
+                        className="w-full h-40 sm:h-52 md:h-72 object-contain p-4 group-hover:scale-110 transition-transform duration-500"
                         loading="lazy"
                       />
                       <div className="absolute top-2 right-2 md:top-4 md:right-4">
@@ -567,7 +567,7 @@ const HomePage: React.FC = () => {
               featuredOils.map((oil, index) => (
                 <div
                   key={oil.id}
-                  className="group p-5 md:p-8 card-hover bg-white transition-all duration-300 border-2 md:border-4 border-transparent hover:border-gray-200 diagonal-cut flex flex-col min-w-[75vw] sm:min-w-[300px] md:min-w-0 snap-center shrink-0"
+                  className="group p-5 md:p-8 card-hover bg-white transition-all duration-300 border-2 md:border-4 border-transparent hover:border-gray-200 diagonal-cut flex flex-col min-w-[60vw] sm:min-w-[280px] md:min-w-0 snap-center shrink-0"
                   style={{ animationDelay: `${index * 200}ms` }}
                 >
                   <div className="relative overflow-hidden mb-4 md:mb-6">

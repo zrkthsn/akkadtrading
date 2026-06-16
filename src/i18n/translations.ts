@@ -86,7 +86,7 @@ export const translations: Translations = {
         'nav.emailUs': 'Email Us',
         'nav.visitShowroom': 'Visit Our Showroom',
         'nav.hours.monFri': 'Mon-Fri: 9AM-8PM',
-        'nav.hours.saturday': 'Saturday: 9AM-9PM',
+        'nav.hours.saturday': 'Saturday: 9AM-6PM',
         'nav.hours.sunday': 'Sunday: Closed',
         // Homepage
         'home.liveBadge': 'Live Update: New 2024 Collection Arrived',
@@ -277,7 +277,7 @@ export const translations: Translations = {
         'nav.emailUs': 'راسلنا عبر البريد',
         'nav.visitShowroom': 'زر صالة العرض',
         'nav.hours.monFri': 'الاثنين-الجمعة: 9ص-8م',
-        'nav.hours.saturday': 'السبت: 9ص-9م',
+        'nav.hours.saturday': 'السبت: 9ص-6م',
         'nav.hours.sunday': 'الأحد: مغلق',
         // Homepage
         'home.liveBadge': 'تحديث مباشر: وصلت مجموعة 2024 الجديدة',
@@ -467,7 +467,7 @@ export const translations: Translations = {
         'nav.emailUs': 'メールする',
         'nav.visitShowroom': 'ショールームへ',
         'nav.hours.monFri': '月～金: 9AM-8PM',
-        'nav.hours.saturday': '土曜: 9AM-9PM',
+        'nav.hours.saturday': '土曜: 9AM-6PM',
         'nav.hours.sunday': '日曜: 定休日',
         // Homepage
         'home.liveBadge': 'ライブ更新: 2024年新コレクション入荷',
@@ -657,7 +657,7 @@ export const translations: Translations = {
         'nav.emailUs': 'E-Mail senden',
         'nav.visitShowroom': 'Showroom besuchen',
         'nav.hours.monFri': 'Mo-Fr: 9-20 Uhr',
-        'nav.hours.saturday': 'Samstag: 9-21 Uhr',
+        'nav.hours.saturday': 'Samstag: 9-18 Uhr',
         'nav.hours.sunday': 'Sonntag: Geschlossen',
         // Homepage
         'home.liveBadge': 'Live-Update: Neue 2024-Kollektion eingetroffen',

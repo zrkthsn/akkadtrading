@@ -219,7 +219,13 @@ const AccessoryDetailsPage: React.FC = () => {
                                     <span className="font-semibold text-xs md:text-base">{accessory.category}</span>
                                 </div>
                                 <p className="text-gray-600 text-sm md:text-lg leading-relaxed">{accessory.description}</p>
-
+                                {accessory.show_price && accessory.price > 0 && (
+                                    <div className="mt-3 md:mt-4">
+                                        <div className="text-2xl md:text-3xl font-black italic text-brand-orange">
+                                            ${accessory.price.toLocaleString()}
+                                        </div>
+                                    </div>
+                                )}
 
                             </div>
 

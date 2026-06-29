@@ -181,6 +181,11 @@ const OilsPage: React.FC = () => {
                                                                 <span className="text-[10px] md:text-sm hidden md:inline">•</span>
                                                                 <span className="text-[10px] md:text-xs">{oil.category}</span>
                                                             </div>
+                                                            {oil.show_price && oil.price > 0 && (
+                                                                <div className="text-brand-orange font-black italic text-sm md:text-lg">
+                                                                    ${oil.price.toLocaleString()}
+                                                                </div>
+                                                            )}
                                                         </div>
                                                         <button
                                                              onClick={() => {
@@ -221,6 +226,11 @@ const OilsPage: React.FC = () => {
                                                         <span className="text-[10px] font-bold uppercase tracking-widest text-brand-orange">{oil.brand}</span>
                                                         <h3 className="text-sm md:text-base font-bold line-clamp-1 text-gray-900 mb-1">{oil.name}</h3>
                                                         <p className="text-xs text-gray-500 mb-1">{oil.category}</p>
+                                                        {oil.show_price && oil.price > 0 && (
+                                                            <div className="text-brand-orange font-black italic text-sm mb-2">
+                                                                ${oil.price.toLocaleString()}
+                                                            </div>
+                                                        )}
 
                                                         <button
                                                              onClick={() => {

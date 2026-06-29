@@ -24,12 +24,12 @@ export const supabase = supabaseUrl && supabaseAnonKey
 
 const LIST_COLUMNS = `
   id, model, brand, year, engine, style, description, availability, is_featured, 
-  mileage, price, color, transmission, primary_image, created_at
+  mileage, price, show_price, badge, color, transmission, primary_image, created_at
 `.replace(/\s+/g, '');
 
 const DETAIL_COLUMNS = `
   id, model, brand, year, engine, style, description, specifications, features, 
-  warranty, availability, is_featured, mileage, price, color, transmission, 
+  warranty, availability, is_featured, mileage, price, show_price, badge, color, transmission, 
   primary_image, sub_images, created_at, updated_at
 `.replace(/\s+/g, '');
 
@@ -120,7 +120,7 @@ export const automotiveService = {
 // ---------------------------------------------------------------------------
 
 const ACCESSORY_LIST_COLUMNS = `
-  id, name, brand, description, price, category, primary_image, 
+  id, name, brand, description, price, show_price, category, primary_image, 
   stock_quantity, is_featured, created_at
 `.replace(/\s+/g, '');
 
@@ -151,7 +151,7 @@ export const accessoryService = {
   async getById(id: string): Promise<Accessory | null> {
     const { data, error } = await supabase
       .from('accessories')
-      .select('id, name, brand, description, price, category, stock_quantity, units_sold, is_featured, created_at, updated_at')
+      .select('id, name, brand, description, price, show_price, category, stock_quantity, units_sold, is_featured, created_at, updated_at')
       .eq('id', id)
       .maybeSingle();
 
@@ -234,7 +234,7 @@ export const partService = {
 // ---------------------------------------------------------------------------
 
 const OIL_LIST_COLUMNS = `
-  id, name, brand, price, category, primary_image, 
+  id, name, brand, price, show_price, category, primary_image, 
   stock_quantity, is_featured, created_at
 `.replace(/\s+/g, '');
 
@@ -279,7 +279,7 @@ export const oilService = {
   async getById(id: string): Promise<Oil | null> {
     const { data, error } = await supabase
       .from('oils_lubricants')
-      .select('id, name, brand, description, price, category, stock_quantity, units_sold, is_featured, created_at, updated_at')
+      .select('id, name, brand, description, price, show_price, category, stock_quantity, units_sold, is_featured, created_at, updated_at')
       .eq('id', id)
       .maybeSingle();
 

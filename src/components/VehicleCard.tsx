@@ -27,8 +27,13 @@ const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'gri
             alt={vehicle.model}
             className={`w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 ${isSold ? 'opacity-75' : ''}`}
           />
-          <div className="absolute top-2 left-2 z-10">
+          <div className="absolute top-2 left-2 z-10 flex gap-1">
              <span className="bg-black/70 text-white px-1.5 py-0.5 rounded text-[8px] font-bold uppercase italic">{vehicle.year}</span>
+             {vehicle.badge && (
+               <span className="bg-amber-500 text-black px-1.5 py-0.5 rounded text-[8px] font-extrabold uppercase italic tracking-wider shadow-sm">
+                 {vehicle.badge}
+               </span>
+             )}
           </div>
           {isSold && (
             <div className="absolute inset-0 flex items-center justify-center z-10">
@@ -50,7 +55,7 @@ const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'gri
               </p>
             </div>
             
-            {vehicle.price > 0 && (
+            {vehicle.show_price && vehicle.price > 0 && (
               <div className="text-right">
                 <div className="text-base md:text-lg font-black italic text-brand-orange">
                   ${vehicle.price.toLocaleString()}
@@ -98,6 +103,13 @@ const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'gri
             alt={vehicle.model}
             className={`w-full h-full object-contain transition-transform duration-700 group-hover:scale-105 ${isSold ? 'opacity-75' : ''}`}
           />
+        <div className="absolute top-2 left-2 z-10 flex gap-1">
+          {vehicle.badge && (
+            <span className="bg-amber-500 text-black px-1.5 py-0.5 rounded text-[8px] font-extrabold uppercase italic tracking-wider shadow-sm">
+              {vehicle.badge}
+            </span>
+          )}
+        </div>
         {isSold && (
           <div className="absolute inset-0 flex items-center justify-center z-10">
             <span className="bg-brand-orange text-white font-black text-sm md:text-lg px-6 py-2 uppercase tracking-widest rotate-[-15deg] shadow-lg">SOLD</span>
@@ -116,6 +128,11 @@ const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'gri
           <p className="text-gray-500 text-[9px] md:text-xs line-clamp-2 mb-2 md:mb-4">
             {vehicle.description}
           </p>
+          {vehicle.show_price && vehicle.price > 0 && (
+            <div className="text-brand-orange font-black italic text-sm md:text-lg mb-2">
+              ${vehicle.price.toLocaleString()}
+            </div>
+          )}
         </div>
         <div className="flex items-center justify-between mt-auto">
           <span className="text-black font-bold italic text-sm md:text-base">{vehicle.year}</span>

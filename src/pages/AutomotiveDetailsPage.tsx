@@ -336,6 +336,13 @@ const AutomotiveDetailsPage: React.FC = () => {
                 <p className="text-gray-600 text-xs md:text-sm leading-snug whitespace-pre-line">
                   {vehicle.description}
                 </p>
+                {vehicle.show_price && vehicle.price > 0 && (
+                  <div className="mt-3 md:mt-4">
+                    <div className="text-2xl md:text-3xl font-black italic text-brand-orange">
+                      ${vehicle.price.toLocaleString()}
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Desktop CTA – WhatsApp for Pricing */}
@@ -343,14 +350,15 @@ const AutomotiveDetailsPage: React.FC = () => {
                 <button
                   onClick={() => {
                     const currentUrl = window.location.href;
-                    const message = `Hi! I'm interested in the ${vehicle.model} (${vehicle.brand} ${vehicle.year}). Could you please provide me with more details about this automotive, including pricing and availability?\n\nYou can view the vehicle here: ${currentUrl}`;
+                    const message = vehicle.show_price && vehicle.price > 0
+                      ? `Hi! I'm interested in the ${vehicle.model} (${vehicle.brand} ${vehicle.year}) listed for $${vehicle.price.toLocaleString()}. Could you please confirm its availability and provide more details?\n\nYou can view the vehicle here: ${currentUrl}`
+                      : `Hi! I'm interested in the ${vehicle.model} (${vehicle.brand} ${vehicle.year}). Could you please provide me with more details about this automotive, including pricing and availability?\n\nYou can view the vehicle here: ${currentUrl}`;
                     window.open(`https://wa.me/96170994538?text=${encodeURIComponent(message)}`, '_blank');
                   }}
                   className="btn-primary w-full text-lg py-4 hover:scale-105 transition-all duration-300 diagonal-cut"
                 >
-                  💬 WhatsApp for Details & Pricing
+                  💬 {vehicle.show_price && vehicle.price > 0 ? 'WhatsApp for Availability & Details' : 'WhatsApp for Details & Pricing'}
                 </button>
-
               </div>
 
               {/* Quick Stats */}

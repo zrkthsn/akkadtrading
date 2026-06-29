@@ -22,6 +22,8 @@ export interface AutomotiveItem {
     transmission: string | null;
     color: string | null;
     style: string | null;
+    show_price: boolean;
+    badge?: string | null;
     created_at: string;
     updated_at: string;
 }
@@ -39,6 +41,7 @@ export interface Accessory {
     stock_quantity: number;
     units_sold: number;
     is_featured: boolean;
+    show_price: boolean;
     created_at: string;
     updated_at: string;
 }
@@ -74,6 +77,7 @@ export interface Oil {
     stock_quantity: number;
     units_sold: number;
     is_featured: boolean;
+    show_price: boolean;
     created_at: string;
     updated_at: string;
 }

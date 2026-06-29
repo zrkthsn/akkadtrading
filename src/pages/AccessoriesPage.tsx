@@ -214,7 +214,11 @@ const AccessoriesPage: React.FC = () => {
                                 <span className="text-[10px] md:text-sm hidden md:inline">•</span>
                                 <span className="text-[10px] md:text-xs">{accessory.category || ''}</span>
                               </div>
-
+                              {accessory.show_price && accessory.price > 0 && (
+                                <div className="text-brand-orange font-black italic text-sm md:text-lg mt-1">
+                                  ${accessory.price.toLocaleString()}
+                                </div>
+                              )}
                             </div>
                             <Link
                               to={`/accessory/${accessory.id}`}
@@ -247,7 +251,11 @@ const AccessoriesPage: React.FC = () => {
                             <span className="text-[10px] font-bold uppercase tracking-widest text-brand-orange">{accessory.brand}</span>
                             <h3 className="text-sm md:text-base font-bold line-clamp-1 text-gray-900 mb-1">{accessory.name}</h3>
                             <p className="text-xs text-gray-500 mb-1">{accessory.category}</p>
-
+                            {accessory.show_price && accessory.price > 0 && (
+                              <div className="text-brand-orange font-black italic text-sm mb-2">
+                                ${accessory.price.toLocaleString()}
+                              </div>
+                            )}
                             <Link
                               to={`/accessory/${accessory.id}`}
                               className="btn-primary w-full md:w-auto md:self-start py-2 px-4 text-center block text-xs font-black uppercase tracking-widest transition-all duration-300 rounded-sm"

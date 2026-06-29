@@ -23,6 +23,8 @@ export const AutomotiveForm = ({ automotive, onSubmit, onCancel }: AutomotiveFor
     availability: automotive?.availability || 'In Stock',
     mileage: automotive?.mileage || 0,
     price: automotive?.price || 0,
+    show_price: automotive?.show_price ?? false,
+    badge: automotive?.badge || '',
     style: automotive?.style || '',
   });
 
@@ -185,6 +187,28 @@ export const AutomotiveForm = ({ automotive, onSubmit, onCancel }: AutomotiveFor
                 onChange={(e) => setFormData({ ...formData, price: parseFloat(e.target.value) || 0 })}
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:border-transparent"
               />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Badge (e.g. VINTAGE, RARE, LIMITED)</label>
+              <input
+                type="text"
+                value={formData.badge}
+                onChange={(e) => setFormData({ ...formData, badge: e.target.value })}
+                placeholder="Leave empty if none"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-600 focus:border-transparent"
+              />
+            </div>
+            <div className="flex items-center gap-3 mt-4 md:mt-0">
+              <label className="relative inline-flex items-center cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={formData.show_price}
+                  onChange={(e) => setFormData({ ...formData, show_price: e.target.checked })}
+                  className="sr-only peer"
+                />
+                <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-red-600 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
+                <span className="ml-3 text-sm font-medium text-gray-700">Show Price on Website</span>
+              </label>
             </div>
           </div>
         </div>

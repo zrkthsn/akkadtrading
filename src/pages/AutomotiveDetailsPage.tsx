@@ -415,76 +415,115 @@ const AutomotiveDetailsPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Specifications & Features Side-by-Side */}
-      <section className="py-8 md:py-16 px-6 text-gray-900 bg-gray-50 border-y border-gray-100 geometric-bg">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-8 md:gap-12">
-            {/* Specifications Column */}
-            <div className="md:bg-white md:border md:border-gray-200 md:shadow-sm rounded-sm md:p-8">
-              <h2 className="font-display text-lg md:text-2xl font-bold mb-4 md:mb-6 text-gray-900 border-b border-gray-200 md:border-none pb-3 md:pb-0">
-                Specifications
-              </h2>
+      {/* Description Details Table */}
+      {vehicle.description && (() => {
+        // Smart parser: turn description text into structured table rows
+        const lines = vehicle.description.split('\n').map(l => l.trim()).filter(Boolean);
 
-              <div className="overflow-x-auto">
-                <table className="w-full border-t md:border border-gray-200">
-                  <thead>
-                    <tr className="border-b border-gray-200 bg-gray-50">
-                      <th className="text-left p-2 md:p-3 font-bold text-[10px] md:text-xs text-gray-500 uppercase tracking-wider border-r border-gray-200">
-                        Item
-                      </th>
-                      <th className="text-left p-2 md:p-3 font-bold text-[10px] md:text-xs text-gray-500 uppercase tracking-wider">
-                        Value
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {Object.entries(vehicle.specifications || {}).map(([key, value], index) => (
-                      <tr
-                        key={key}
-                        className={`border-b border-gray-100 hover:bg-orange-50 transition-colors duration-300 ${index % 2 === 0 ? 'bg-white' : 'bg-gray-50/50'
-                          }`}
-                      >
-                        <td className="p-2 md:p-3 font-medium text-xs md:text-sm text-gray-600 border-r border-gray-200">
-                          {key.replace(/([A-Z])/g, ' $1').trim()}
-                        </td>
-                        <td className="p-2 md:p-3 text-xs md:text-sm font-semibold text-gray-900">
-                          {value}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+        type TableRow =
+          | { type: 'kv'; key: string; value: string }
+          | { type: 'bullet'; text: string }
+          | { type: 'prose'; text: string };
+
+        const rows: TableRow[] = lines.map(line => {
+          // Key: Value pattern
+          const kvMatch = line.match(/^([^:\n]{1,60}):\s*(.+)$/);
+          if (kvMatch) return { type: 'kv', key: kvMatch[1].trim(), value: kvMatch[2].trim() };
+          // Bullet point pattern
+          const bulletMatch = line.match(/^[-•*]\s*(.+)$/);
+          if (bulletMatch) return { type: 'bullet', text: bulletMatch[1].trim() };
+          // Plain prose
+          return { type: 'prose', text: line };
+        });
+
+        const hasKv = rows.some(r => r.type === 'kv');
+
+        return (
+          <section className="py-8 md:py-16 px-6 text-gray-900 bg-gray-50 border-y border-gray-100 geometric-bg">
+            <div className="max-w-7xl mx-auto">
+              {/* Section Header */}
+              <div className="flex items-center gap-4 mb-6 md:mb-10">
+                <div className="h-px flex-1 bg-gray-200" />
+                <h2 className="font-display text-lg md:text-2xl font-bold text-gray-900 uppercase tracking-widest shrink-0 px-2">
+                  Details
+                </h2>
+                <div className="h-px flex-1 bg-gray-200" />
+              </div>
+
+              <div className="bg-white border border-gray-200 shadow-sm rounded-sm overflow-hidden">
+                {/* Accent bar */}
+                <div className="h-1 bg-brand-orange w-full" />
+
+                <div className="overflow-x-auto">
+                  <table className="w-full">
+                    {hasKv && (
+                      <thead>
+                        <tr className="bg-gray-50 border-b border-gray-200">
+                          <th className="text-left px-4 md:px-6 py-3 font-bold text-[10px] md:text-xs text-gray-400 uppercase tracking-widest w-1/3 border-r border-gray-200">
+                            Item
+                          </th>
+                          <th className="text-left px-4 md:px-6 py-3 font-bold text-[10px] md:text-xs text-gray-400 uppercase tracking-widest">
+                            Detail
+                          </th>
+                        </tr>
+                      </thead>
+                    )}
+                    <tbody>
+                      {rows.map((row, index) => {
+                        const stripe = index % 2 === 0 ? 'bg-white' : 'bg-gray-50/60';
+                        if (row.type === 'kv') {
+                          return (
+                            <tr
+                              key={index}
+                              className={`border-b border-gray-100 hover:bg-orange-50 transition-colors duration-200 group ${stripe}`}
+                            >
+                              <td className="px-4 md:px-6 py-3 md:py-4 font-semibold text-xs md:text-sm text-gray-500 border-r border-gray-200 uppercase tracking-wide align-top whitespace-nowrap">
+                                <span className="flex items-center gap-2">
+                                  <span className="w-1 h-3 bg-brand-orange rounded-full shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                  {row.key}
+                                </span>
+                              </td>
+                              <td className="px-4 md:px-6 py-3 md:py-4 text-xs md:text-sm font-medium text-gray-900">
+                                {row.value}
+                              </td>
+                            </tr>
+                          );
+                        }
+                        if (row.type === 'bullet') {
+                          return (
+                            <tr
+                              key={index}
+                              className={`border-b border-gray-100 hover:bg-orange-50 transition-colors duration-200 ${stripe}`}
+                            >
+                              <td colSpan={hasKv ? 2 : 1} className="px-4 md:px-6 py-3 md:py-4 text-xs md:text-sm text-gray-800">
+                                <span className="flex items-start gap-3">
+                                  <span className="mt-1.5 w-1.5 h-1.5 bg-brand-orange rounded-full shrink-0" />
+                                  <span className="font-medium leading-relaxed">{row.text}</span>
+                                </span>
+                              </td>
+                            </tr>
+                          );
+                        }
+                        // prose
+                        return (
+                          <tr
+                            key={index}
+                            className={`border-b border-gray-100 ${stripe}`}
+                          >
+                            <td colSpan={hasKv ? 2 : 1} className="px-4 md:px-6 py-3 md:py-4 text-xs md:text-sm text-gray-700 leading-relaxed italic">
+                              {row.text}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
-
-            {/* Features Column */}
-            <div className="md:bg-white md:border md:border-gray-200 md:shadow-sm rounded-sm md:p-8">
-              <h2 className="font-display text-xl md:text-2xl font-bold mb-4 md:mb-6 text-gray-900 border-b border-gray-200 md:border-none pb-4 md:pb-0">
-                Features
-              </h2>
-
-              <div className="overflow-x-auto">
-                <table className="w-full border-t md:border border-gray-200">
-                  <tbody>
-                    {(vehicle.features || []).map((feature, index) => (
-                      <tr
-                        key={index}
-                        className={`border-b border-gray-100 hover:bg-orange-50 transition-colors duration-300 ${index % 2 === 0 ? 'bg-white' : 'bg-gray-50/50'
-                          }`}
-                      >
-                        <td className="p-2 md:p-3 flex items-center gap-2 md:gap-3">
-                          <span className="w-1.5 h-1.5 bg-brand-orange rounded-full shrink-0"></span>
-                          <span className="font-medium text-xs md:text-sm lg:text-base leading-snug text-gray-800">{feature}</span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+          </section>
+        );
+      })()}
 
       {/* Contact CTA */}
       <section className="py-16 md:py-24 px-6 text-gray-900 relative overflow-hidden bg-white geometric-bg">

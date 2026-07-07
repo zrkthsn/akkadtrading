@@ -10,6 +10,17 @@ interface VehicleCardProps {
   layout?: 'grid' | 'list'; // list could be used for the single-column view
 }
 
+const getBadgeStyle = (badge: string) => {
+  const lower = badge.toLowerCase();
+  if (lower.includes('limited')) {
+    return 'bg-violet-600 text-white shadow-violet-300/60';
+  }
+  if (lower.includes('vintage')) {
+    return 'bg-amber-800 text-amber-100 shadow-amber-900/40';
+  }
+  return 'bg-amber-500 text-black shadow-sm';
+};
+
 const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'grid' }) => {
   const isSold = vehicle.availability?.toLowerCase() === 'sold' || !!vehicle.sold_at;
   if (layout === 'list') {
@@ -30,7 +41,7 @@ const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'gri
           <div className="absolute top-2 left-2 z-10 flex gap-1">
              <span className="bg-black/70 text-white px-1.5 py-0.5 rounded text-[8px] font-bold uppercase italic">{vehicle.year}</span>
              {vehicle.badge && (
-               <span className="bg-amber-500 text-black px-1.5 py-0.5 rounded text-[8px] font-extrabold uppercase italic tracking-wider shadow-sm">
+               <span className={`px-1.5 py-0.5 rounded text-[8px] font-extrabold uppercase italic tracking-wider shadow-sm ${getBadgeStyle(vehicle.badge)}`}>
                  {vehicle.badge}
                </span>
              )}
@@ -105,7 +116,7 @@ const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'gri
           />
         <div className="absolute top-2 left-2 z-10 flex gap-1">
           {vehicle.badge && (
-            <span className="bg-amber-500 text-black px-1.5 py-0.5 rounded text-[8px] font-extrabold uppercase italic tracking-wider shadow-sm">
+            <span className={`px-1.5 py-0.5 rounded text-[8px] font-extrabold uppercase italic tracking-wider shadow-sm ${getBadgeStyle(vehicle.badge)}`}>
               {vehicle.badge}
             </span>
           )}

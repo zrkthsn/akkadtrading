@@ -61,9 +61,7 @@ const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'gri
               <h3 className="text-base md:text-xl font-black italic uppercase mb-0.5 text-gray-900 leading-tight transition-colors group-hover:text-brand-orange">
                 {vehicle.model}
               </h3>
-              <p className="text-gray-500 text-[10px] md:text-xs line-clamp-1 mb-2">
-                {vehicle.description || "Premium performance motorcycle."}
-              </p>
+
             </div>
             
             {vehicle.show_price && vehicle.price > 0 && (
@@ -136,9 +134,7 @@ const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'gri
           <h3 className="text-black font-black italic uppercase text-sm md:text-lg leading-tight mb-1 line-clamp-2 transition-colors group-hover:text-brand-orange">
             {vehicle.model}
           </h3>
-          <p className="text-gray-500 text-[9px] md:text-xs line-clamp-2 mb-2 md:mb-4">
-            {vehicle.description}
-          </p>
+
           {vehicle.show_price && vehicle.price > 0 && (
             <div className="text-brand-orange font-black italic text-sm md:text-lg mb-2">
               ${vehicle.price.toLocaleString()}

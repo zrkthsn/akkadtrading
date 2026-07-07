@@ -5,6 +5,12 @@ import { automotiveService, type AutomotiveItem } from '../lib/supabase';
 import SEO from '../components/SEO';
 import LoadingLogo from '../components/LoadingLogo';
 
+const getBadgeStyle = (badge: string) => {
+  const lower = badge.toLowerCase();
+  if (lower.includes('limited')) return 'bg-violet-600 text-white';
+  if (lower.includes('vintage')) return 'bg-amber-800 text-amber-100';
+  return 'bg-amber-500 text-black';
+};
 
 const AutomotiveDetailsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -324,7 +330,7 @@ const AutomotiveDetailsPage: React.FC = () => {
                 <h1 className="font-display text-base md:text-2xl lg:text-3xl font-bold mb-1 leading-tight text-gray-900">
                   {vehicle.model}
                 </h1>
-                <div className="flex items-center gap-2 text-gray-500 mb-3 text-xs md:text-sm">
+                <div className="flex flex-wrap items-center gap-2 text-gray-500 mb-3 text-xs md:text-sm">
                   <span className="font-semibold text-sm md:text-base text-gray-900">{vehicle.brand}</span>
                   <span>•</span>
                   <span>{vehicle.year}</span>
@@ -332,6 +338,11 @@ const AutomotiveDetailsPage: React.FC = () => {
                   <span className="bg-brand-orange/10 text-brand-orange px-1.5 py-0.5 uppercase tracking-wider text-[10px] font-bold rounded-sm border border-brand-orange/20">
                     {vehicle.style}
                   </span>
+                  {vehicle.badge && (
+                    <span className={`px-2 py-0.5 uppercase tracking-wider text-[10px] font-extrabold rounded-sm italic ${getBadgeStyle(vehicle.badge)}`}>
+                      ✦ {vehicle.badge}
+                    </span>
+                  )}
                 </div>
                 <p className="text-gray-600 text-xs md:text-sm leading-snug whitespace-pre-line">
                   {vehicle.description}

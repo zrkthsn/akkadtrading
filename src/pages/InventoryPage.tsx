@@ -19,9 +19,13 @@ const InventoryPage: React.FC = () => {
     if (query !== null) {
       setSearchTerm(query);
     }
+    const typeQuery = searchParams.get('type') || searchParams.get('style');
+    if (typeQuery !== null) {
+      setSelectedStyle(typeQuery);
+    }
   }, [searchParams]);
   const [selectedBrand, setSelectedBrand] = useState('all');
-  const [selectedStyle, setSelectedStyle] = useState('all');
+  const [selectedStyle, setSelectedStyle] = useState(searchParams.get('type') || searchParams.get('style') || 'all');
   const [viewMode, setViewMode] = useState<'compact' | 'grid'>('compact');
   const [vehicles, setVehicles] = useState<AutomotiveItem[]>([]);
   const [brands, setBrands] = useState<string[]>(['all']);

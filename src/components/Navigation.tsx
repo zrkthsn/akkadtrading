@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { Menu, X, Phone, ChevronDown } from 'lucide-react';
 import { useLanguage, type Language } from '../contexts/LanguageContext';
+import { automotiveService } from '../lib/supabase';
 
 const LANG_FLAGS: Record<Language, string> = { en: '🇬🇧', ar: '🇸🇦', ja: '🇯🇵', de: '🇩🇪' };
 const LANG_LABELS: Record<Language, string> = { en: 'EN', ar: 'AR', ja: 'JA', de: 'DE' };
@@ -70,11 +71,27 @@ const Navigation: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [isMobileInventoryOpen, setIsMobileInventoryOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const [types, setTypes] = useState<string[]>([]);
+
+  useEffect(() => {
+    const fetchTypes = async () => {
+      try {
+        const vehiclesData = await automotiveService.getAll();
+        const uniqueTypes = [...new Set(vehiclesData.filter(v => v.style).map(v => v.style!).filter(Boolean).map(String))].sort();
+        setTypes(uniqueTypes);
+      } catch (err) {
+        console.error('Error loading inventory types for navigation:', err);
+      }
+    };
+    fetchTypes();
   }, []);
 
   const toggleMobileMenu = () => {
@@ -125,16 +142,49 @@ const Navigation: React.FC = () => {
           {/* Desktop Navigation */}
           <div className={`hidden lg:flex items-center gap-x-3 gap-y-1 flex-wrap justify-end ms-4`}>
             {navItems.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) =>
-                  `relative px-2 py-2 font-bold transition-all duration-300 font-heading tracking-tight whitespace-nowrap ${language === 'ja' ? 'text-xs' : 'text-sm'
-                  } ${isActive ? 'text-brand-orange' : 'text-gray-600 hover:text-brand-orange'}`
-                }
-              >
-                {item.label}
-              </NavLink>
+              item.to === '/inventory' ? (
+                <div key={item.to} className="relative group nav-dropdown">
+                  <NavLink
+                    to={item.to}
+                    className={({ isActive }) =>
+                      `relative px-2 py-2 font-bold transition-all duration-300 font-heading tracking-tight whitespace-nowrap flex items-center gap-1 ${language === 'ja' ? 'text-xs' : 'text-sm'} ${isActive ? 'text-brand-orange' : 'text-gray-600 hover:text-brand-orange'}`
+                    }
+                  >
+                    {item.label}
+                    <ChevronDown className="h-3 w-3 text-gray-400 group-hover:rotate-180 transition-transform duration-300" />
+                  </NavLink>
+                  <div className="absolute top-full left-0 mt-2 w-48 bg-white border border-gray-100 shadow-xl rounded-xl overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                    <div className="p-1.5 grid gap-1">
+                      <NavLink
+                        to="/inventory"
+                        className="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 hover:text-brand-orange font-bold rounded-lg"
+                      >
+                        All Types
+                      </NavLink>
+                      {types.map(type => (
+                        <NavLink
+                          key={type}
+                          to={`/inventory?type=${type}`}
+                          className="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 hover:text-brand-orange font-medium rounded-lg"
+                        >
+                          {type}
+                        </NavLink>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  className={({ isActive }) =>
+                    `relative px-2 py-2 font-bold transition-all duration-300 font-heading tracking-tight whitespace-nowrap ${language === 'ja' ? 'text-xs' : 'text-sm'
+                    } ${isActive ? 'text-brand-orange' : 'text-gray-600 hover:text-brand-orange'}`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              )
             ))}
             {/* Language Switcher */}
             <div className="ms-2 border-s border-gray-200 ps-4">
@@ -207,19 +257,56 @@ const Navigation: React.FC = () => {
               {/* Navigation Items */}
               <div className="space-y-1.5 mb-8 flex-shrink-0">
                 {navItems.map((item) => (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    onClick={closeMobileMenu}
-                    className={({ isActive }) =>
-                      `block px-6 py-2.5 font-bold text-lg transition-all duration-300 border-s-4 font-heading tracking-wide ${isActive
-                        ? 'text-brand-orange bg-brand-orange/5 border-brand-orange'
-                        : 'text-gray-700 hover:text-brand-orange hover:bg-gray-50 border-transparent'
-                      }`
-                    }
-                  >
-                    {item.label}
-                  </NavLink>
+                  item.to === '/inventory' ? (
+                    <div key={item.to} className="space-y-1">
+                      <button
+                        onClick={() => setIsMobileInventoryOpen(!isMobileInventoryOpen)}
+                        className={`w-full flex items-center justify-between px-6 py-2.5 font-bold text-lg transition-all duration-300 border-s-4 font-heading tracking-wide ${isMobileInventoryOpen
+                          ? 'text-brand-orange bg-brand-orange/5 border-brand-orange'
+                          : 'text-gray-700 hover:text-brand-orange hover:bg-gray-50 border-transparent'
+                        }`}
+                      >
+                        {item.label}
+                        <ChevronDown className={`h-5 w-5 transition-transform duration-300 ${isMobileInventoryOpen ? 'rotate-180' : ''}`} />
+                      </button>
+                      
+                      {isMobileInventoryOpen && (
+                        <div className="pl-10 pr-6 space-y-1 py-2 bg-gray-50/50 rounded-r-lg border-l-2 border-brand-orange/20 ml-6">
+                          <NavLink
+                            to="/inventory"
+                            onClick={closeMobileMenu}
+                            className="block px-4 py-2 text-sm text-gray-800 hover:text-brand-orange font-bold transition-colors"
+                          >
+                            All Types
+                          </NavLink>
+                          {types.map(type => (
+                            <NavLink
+                              key={type}
+                              to={`/inventory?type=${type}`}
+                              onClick={closeMobileMenu}
+                              className="block px-4 py-2 text-sm text-gray-600 hover:text-brand-orange font-medium transition-colors"
+                            >
+                              {type}
+                            </NavLink>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      onClick={closeMobileMenu}
+                      className={({ isActive }) =>
+                        `block px-6 py-2.5 font-bold text-lg transition-all duration-300 border-s-4 font-heading tracking-wide ${isActive
+                          ? 'text-brand-orange bg-brand-orange/5 border-brand-orange'
+                          : 'text-gray-700 hover:text-brand-orange hover:bg-gray-50 border-transparent'
+                        }`
+                      }
+                    >
+                      {item.label}
+                    </NavLink>
+                  )
                 ))}
               </div>
 

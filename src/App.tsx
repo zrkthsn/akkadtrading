@@ -26,6 +26,7 @@ const AdminLoginPage = React.lazy(() => import('./pages/AdminLoginPage').then(m 
 const AdminDashboardPage = React.lazy(() => import('./pages/AdminDashboardPage').then(m => ({ default: m.AdminDashboardPage })));
 const AdminLeadsPage = React.lazy(() => import('./pages/AdminLeadsPage').then(m => ({ default: m.AdminLeadsPage })));
 const RestorationPage = React.lazy(() => import('./pages/RestorationPage'));
+const ShexPage = React.lazy(() => import('./pages/ShexPage'));
 
 import { AIChatbot } from './components/AIChatbot';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -51,41 +52,52 @@ function App() {
             <LanguageProvider>
               <Analytics />
               <Toaster position="top-right" />
-              <div className="min-h-screen bg-black text-white">
-                <ScrollToTop />
-                <Navigation />
-                <React.Suspense fallback={
-                  <div className="min-h-screen flex items-center justify-center bg-white">
-                    <LoadingLogo size="large" />
-                  </div>
-                }>
-                  <Routes>
-                    <Route path="/" element={<HomePage />} />
-                    <Route path="/inventory" element={<InventoryPage />} />
-                    <Route path="/inventory/brand/:brand" element={<BrandPage />} />
-                    <Route path="/inventory/:id" element={<AutomotiveDetailsPage />} />
-                    <Route path="/vehicle/:id" element={<AutomotiveDetailsPage />} />
-                    <Route path="/accessories" element={<AccessoriesPage />} />
-                    <Route path="/accessory/:id" element={<AccessoryDetailsPage />} />
-                    <Route path="/parts" element={<PartsPage />} />
-                    <Route path="/part/:id" element={<PartDetailsPage />} />
-                    <Route path="/oils" element={<OilsPage />} />
-                    <Route path="/booking" element={<BookingPage />} />
-                    <Route path="/about" element={<AboutPage />} />
-                    <Route path="/restoration" element={<RestorationPage />} />
-                    <Route path="/contact" element={<ContactPage />} />
-                    <Route path="/admin/login" element={<AdminLoginPage />} />
-                    <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
-                    <Route path="/admin/leads" element={<AdminLeadsPage />} />
-                  </Routes>
-                </React.Suspense>
+              <ScrollToTop />
+              <React.Suspense fallback={
+                <div className="min-h-screen flex items-center justify-center bg-white">
+                  <LoadingLogo size="large" />
+                </div>
+              }>
+                <Routes>
+                  <Route path="/*" element={
+                    <div className="min-h-screen bg-black text-white">
+                      <Navigation />
+                      <React.Suspense fallback={
+                        <div className="min-h-screen flex items-center justify-center bg-white">
+                          <LoadingLogo size="large" />
+                        </div>
+                      }>
+                        <Routes>
+                          <Route path="/" element={<HomePage />} />
+                          <Route path="inventory" element={<InventoryPage />} />
+                          <Route path="inventory/brand/:brand" element={<BrandPage />} />
+                          <Route path="inventory/:id" element={<AutomotiveDetailsPage />} />
+                          <Route path="vehicle/:id" element={<AutomotiveDetailsPage />} />
+                          <Route path="shex" element={<ShexPage />} />
+                          <Route path="accessories" element={<AccessoriesPage />} />
+                          <Route path="accessory/:id" element={<AccessoryDetailsPage />} />
+                          <Route path="parts" element={<PartsPage />} />
+                          <Route path="part/:id" element={<PartDetailsPage />} />
+                          <Route path="oils" element={<OilsPage />} />
+                          <Route path="booking" element={<BookingPage />} />
+                          <Route path="about" element={<AboutPage />} />
+                          <Route path="restoration" element={<RestorationPage />} />
+                          <Route path="contact" element={<ContactPage />} />
+                          <Route path="admin/login" element={<AdminLoginPage />} />
+                          <Route path="admin/dashboard" element={<AdminDashboardPage />} />
+                          <Route path="admin/leads" element={<AdminLeadsPage />} />
+                        </Routes>
+                      </React.Suspense>
 
-                {/* Footer */}
-                <FooterContent />
+                      {/* Footer */}
+                      <FooterContent />
 
-                {/* AI Chatbot Concierge */}
-                <AIChatbot />
-              </div>
+                      {/* AI Chatbot Concierge */}
+                      <AIChatbot />
+                    </div>
+                  } />
+                </Routes>
+              </React.Suspense>
             </LanguageProvider>
           </AuthProvider>
         </Router>
@@ -113,7 +125,7 @@ const FooterContent: React.FC = () => {
           <div>
             <h4 className="font-bold mb-4 md:mb-6 text-black text-base md:text-lg">{t('footer.quickLinks')}</h4>
             <ul className="space-y-2 md:space-y-3 text-gray-600 text-sm md:text-base">
-              {(['home', 'inventory', 'accessories', 'parts', 'oils', 'restoration', 'about', 'contact'] as const).map(key => (
+              {(['home', 'inventory', 'shex', 'accessories', 'parts', 'oils', 'restoration', 'about', 'contact'] as const).map(key => (
                 <li key={key}><Link to={key === 'home' ? '/' : `/${key}`} className="hover:text-brand-orange transition-colors font-medium">{t(`nav.${key}` as Parameters<typeof t>[0])}</Link></li>
               ))}
             </ul>

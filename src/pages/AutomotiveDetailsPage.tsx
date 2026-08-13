@@ -2,6 +2,7 @@ import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Calendar, Gauge, ChevronLeft, ChevronRight, X, Maximize2 } from 'lucide-react';
 import { automotiveService, type AutomotiveItem } from '../lib/supabase';
+import { getImageUrl, handleImageError } from '../lib/imageUtils';
 import SEO from '../components/SEO';
 import LoadingLogo from '../components/LoadingLogo';
 
@@ -237,6 +238,7 @@ const AutomotiveDetailsPage: React.FC = () => {
                   <img
                     src={allImages[currentImageIndex]}
                     alt={vehicle.model}
+                    onError={handleImageError}
                     className="w-full aspect-[4/3] md:aspect-auto md:h-[400px] object-contain md:object-cover bg-gray-100 transition-all duration-700 hover:scale-105"
                   />
                 )}
@@ -301,6 +303,7 @@ const AutomotiveDetailsPage: React.FC = () => {
                       <img
                         src={image}
                         alt={`${vehicle.model} view ${index + 1}`}
+                        onError={handleImageError}
                         className="w-full h-20 object-cover"
                       />
                     </button>

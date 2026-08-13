@@ -2,7 +2,7 @@ import type { Language } from '../contexts/LanguageContext';
 
 export type TranslationKey =
     // Navigation
-    | 'nav.home' | 'nav.inventory' | 'nav.accessories' | 'nav.parts' | 'nav.bookService'
+    | 'nav.home' | 'nav.inventory' | 'nav.echs' | 'nav.shex' | 'nav.accessories' | 'nav.parts' | 'nav.bookService'
     | 'nav.news' | 'nav.about' | 'nav.contact' | 'nav.getInTouch'
     | 'nav.callUs' | 'nav.whatsappChat' | 'nav.messageInstantly'
     | 'nav.followUs' | 'nav.emailUs' | 'nav.visitShowroom'
@@ -72,6 +72,8 @@ export const translations: Translations = {
         // Navigation
         'nav.home': 'Home',
         'nav.inventory': 'Motorcycles',
+        'nav.echs': 'SYM SHEX',
+        'nav.shex': 'SYM SHEX',
         'nav.accessories': 'Accessories',
         'nav.parts': 'Parts',
         'nav.bookService': 'Book Appointment',
@@ -257,12 +259,25 @@ export const translations: Translations = {
         'restoration.parts.desc': 'Directly sourced from Japan, our parts ensure your bike performs like it just left the factory floor.',
         'restoration.cta.title': 'Start Your Restoration Journey',
         'restoration.cta.button': 'WhatsApp Us Now',
+        // Echs Page
+        'echs.slogan': 'UNLEASH YOUR URBAN FLOW',
+        'echs.desc1': 'The SYM SHEX 125 is engineered for the modern urban rider. Powered by the advanced EnMIS dual spark plug engine, it delivers outstanding fuel economy of just 1.67L/100km while providing responsive, reliable performance for daily commuting.',
+        'echs.desc2': 'Equipped with ABS + TCS dual electronic safety, 37.5L underseat storage, full LED lighting, QC 3.0 fast charging, and a 720mm ultra-long comfort seat, the SHEX combines practicality with premium features – making every ride effortless, safe, and enjoyable.',
+        'echs.features': 'Features',
+        'echs.colors': 'Available Colors',
+        'echs.spec': 'Specification',
+        'echs.view360': 'Interactive 360° View',
+        'echs.dimensions': 'Dimensions',
+        'echs.powerSystem': 'Power System',
+        'echs.electricSystem': 'Electric System',
     },
 
     ar: {
         // Navigation
         'nav.home': 'الرئيسية',
         'nav.inventory': 'المخزون',
+        'nav.echs': 'SYM SHEX',
+        'nav.shex': 'SYM SHEX',
         'nav.accessories': 'الملحقات',
         'nav.parts': 'قطع الغيار',
         'nav.bookService': 'حجز صيانة',
@@ -447,12 +462,25 @@ export const translations: Translations = {
         'restoration.parts.desc': 'مصدرها اليابان مباشرة، تضمن قطعنا أداء دراجتك وكأنها خرجت للتو من المصنع.',
         'restoration.cta.title': 'ابدأ رحلة تجديد دراجتك',
         'restoration.cta.button': 'راسلنا عبر واتساب الآن',
+        // Echs Page
+        'echs.slogan': 'أطلق العنان لتدفقك الحضري',
+        'echs.desc1': 'دراجة SYM SHEX 125 مصممة للراكب الحضري العصري. مدعومة بمحرك EnMIS المتطور بشمعتي احتراق، توفر اقتصاداً استثنائياً في استهلاك الوقود بمعدل 1.67 لتر/100 كم مع أداء سريع الاستجابة وموثوق للتنقل اليومي.',
+        'echs.desc2': 'مجهزة بنظام الأمان الإلكتروني المزدوج ABS + TCS، ومساحة تخزين 37.5 لتر تحت المقعد، وإضاءة LED كاملة، وشحن سريع QC 3.0، ومقعد طويل للغاية بطول 720 مم – تجمع SHEX بين العملية والميزات المتميزة لجعل كل رحلة سهلة وآمنة وممتعة.',
+        'echs.features': 'المميزات',
+        'echs.colors': 'الألوان المتاحة',
+        'echs.spec': 'المواصفات',
+        'echs.view360': 'عرض تفاعلي 360 درجة',
+        'echs.dimensions': 'الأبعاد',
+        'echs.powerSystem': 'نظام الطاقة',
+        'echs.electricSystem': 'النظام الكهربائي',
     },
 
     ja: {
         // Navigation
         'nav.home': 'ホーム',
         'nav.inventory': '在庫',
+        'nav.echs': 'SYM SHEX',
+        'nav.shex': 'SYM SHEX',
         'nav.accessories': 'アクセサリー',
         'nav.parts': 'パーツ',
         'nav.bookService': 'サービス予約',
@@ -637,12 +665,25 @@ export const translations: Translations = {
         'restoration.parts.desc': '日本から直接調達されたパーツは、あなたのバイクが工場から出荷されたばかりのようなパフォーマンスを発揮することを保証します。',
         'restoration.cta.title': 'レストアの旅を始めましょう',
         'restoration.cta.button': '今すぐWhatsAppで相談',
+        // Echs Page
+        'echs.slogan': '都会の流れを解き放つ',
+        'echs.desc1': 'SYM SHEX 125は、現代のアーバンライダーのために設計されています。先進のEnMISデュアルスパークプラグエンジンを搭載し、わずか1.67L/100kmの優れた燃費性能と、日常の通勤に最適なレスポンシブな走行性能を実現します。',
+        'echs.desc2': 'ABS + TCSデュアル電子セーフティシステム、37.5Lシート下収納、フルLED照明、QC 3.0急速充電、720mmウルトラロングコンフォートシートを装備。SHEXは実用性とプレミアム機能を融合し、すべてのライドを快適で安全、そして楽しいものにします。',
+        'echs.features': '特徴',
+        'echs.colors': 'カラーバリエーション',
+        'echs.spec': 'スペック・仕様',
+        'echs.view360': '360° インタラクティブビュー',
+        'echs.dimensions': '寸法・サイズ',
+        'echs.powerSystem': 'パワーシステム',
+        'echs.electricSystem': '電気系統',
     },
 
     de: {
         // Navigation
         'nav.home': 'Startseite',
         'nav.inventory': 'Inventar',
+        'nav.echs': 'SYM SHEX',
+        'nav.shex': 'SYM SHEX',
         'nav.accessories': 'Zubehör',
         'nav.parts': 'Teile',
         'nav.bookService': 'Service Buchen',
@@ -827,5 +868,16 @@ export const translations: Translations = {
         'restoration.parts.desc': 'Direkt aus Japan bezogen, garantieren unsere Teile, dass Ihr Bike so performt, als hätte es gerade das Werk verlassen.',
         'restoration.cta.title': 'Starten Sie Ihre Restaurierungsreise',
         'restoration.cta.button': 'Jetzt per WhatsApp kontaktieren',
+        // Echs Page
+        'echs.slogan': 'ENTFESSELN SIE IHREN URBANEN FLUSS',
+        'echs.desc1': 'Der SYM SHEX 125 wurde für den modernen Stadtfahrer entwickelt. Angetrieben vom fortschrittlichen EnMIS-Doppelzündkerzen-Motor bietet er einen hervorragenden Kraftstoffverbrauch von nur 1,67L/100km bei gleichzeitig reaktionsschneller und zuverlässiger Leistung für den täglichen Pendelverkehr.',
+        'echs.desc2': 'Ausgestattet mit ABS + TCS elektronischem Doppelsicherheitssystem, 37,5L Stauraum unter dem Sitz, Voll-LED-Beleuchtung, QC 3.0 Schnellladung und einem 720mm ultralangen Komfortsitz – der SHEX vereint Praktikabilität mit Premium-Funktionen für mühelos sichere und angenehme Fahrten.',
+        'echs.features': 'Merkmale',
+        'echs.colors': 'Verfügbare Farben',
+        'echs.spec': 'Spezifikation',
+        'echs.view360': 'Interaktive 360°-Ansicht',
+        'echs.dimensions': 'Abmessungen',
+        'echs.powerSystem': 'Antriebssystem',
+        'echs.electricSystem': 'Elektrisches System',
     },
 };

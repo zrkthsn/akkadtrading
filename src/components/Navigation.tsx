@@ -117,7 +117,9 @@ const Navigation: React.FC = () => {
   };
 
   const navItems = [
+    { to: '/', label: t('nav.home') },
     { to: '/inventory', label: t('nav.inventory') },
+    { to: '/shex', label: t('nav.shex') },
     { to: '/accessories', label: t('nav.accessories') },
     { to: '/parts', label: t('nav.parts') },
     { to: '/oils', label: t('nav.oils') },
@@ -141,7 +143,7 @@ const Navigation: React.FC = () => {
 
           {/* Desktop Navigation */}
           <div className={`hidden lg:flex items-center gap-x-3 gap-y-1 flex-wrap justify-end ms-4`}>
-            {navItems.map((item) => (
+            {navItems.filter(item => item.to !== '/').map((item) => (
               item.to === '/inventory' ? (
                 <div key={item.to} className="relative group nav-dropdown">
                   <NavLink
@@ -160,6 +162,12 @@ const Navigation: React.FC = () => {
                         className="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 hover:text-brand-orange font-bold rounded-lg"
                       >
                         All Types
+                      </NavLink>
+                      <NavLink
+                        to="/shex"
+                        className="block px-4 py-2 text-sm text-brand-orange hover:bg-gray-50 font-black rounded-lg"
+                      >
+                        ✦ SYM SHEX 125
                       </NavLink>
                       {types.map(type => (
                         <NavLink
@@ -211,8 +219,13 @@ const Navigation: React.FC = () => {
             : (isRtl ? 'animate-slide-out-left' : 'animate-slide-out-right')
             }`}>
             <div className="px-8 py-8 pt-16 pb-20 min-h-full flex flex-col bg-white">
-              {/* Language Switcher in Mobile */}
-              <div className="flex items-center justify-between mb-6 flex-shrink-0">
+              {/* Header inside Mobile Drawer: Logo & Language Switcher */}
+              <div className="flex items-center justify-between mb-8 flex-shrink-0 border-b border-gray-100 pb-4">
+                <NavLink to="/" onClick={closeMobileMenu} className="flex items-center gap-2 group">
+                  <img src="/logo.jpg" alt="Logo" className="w-9 h-9 object-contain mix-blend-multiply" />
+                  <span className="font-display text-base font-black text-black tracking-wider">{t('home.tagline')}</span>
+                </NavLink>
+
                 <div className="relative lang-dropdown">
                   <button
                     onClick={() => setIsLangMenuOpen(!isLangMenuOpen)}
@@ -278,6 +291,13 @@ const Navigation: React.FC = () => {
                             className="block px-4 py-2 text-sm text-gray-800 hover:text-brand-orange font-bold transition-colors"
                           >
                             All Types
+                          </NavLink>
+                          <NavLink
+                            to="/shex"
+                            onClick={closeMobileMenu}
+                            className="block px-4 py-2 text-sm text-brand-orange hover:bg-brand-orange/5 font-black transition-colors"
+                          >
+                            ✦ SYM SHEX 125
                           </NavLink>
                           {types.map(type => (
                             <NavLink

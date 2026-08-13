@@ -2,7 +2,7 @@ import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, ChevronLeft, ChevronRight, X, Maximize2 } from 'lucide-react';
 import { partService, type Part } from '../lib/supabase';
-import { getImageUrl } from '../lib/imageUtils';
+import { getImageUrl, handleImageError } from '../lib/imageUtils';
 import SEO from '../components/SEO';
 import { openWhatsApp, getProductInquiryMessage } from '../lib/whatsapp';
 
@@ -175,6 +175,7 @@ const PartDetailsPage: React.FC = () => {
                                     <img
                                         src={getImageUrl(allImages[currentImageIndex])}
                                         alt={part.name}
+                                        onError={handleImageError}
                                         className="w-full h-64 md:h-[500px] object-contain transition-all duration-500 p-4"
                                     />
                                 )}
@@ -203,7 +204,7 @@ const PartDetailsPage: React.FC = () => {
                                 <div className="grid grid-cols-5 gap-4">
                                     {allImages.map((image, index) => (
                                         <button key={index} onClick={() => setCurrentImageIndex(index)} className={`relative overflow-hidden transition-all duration-300 rounded-sm bg-gray-50 flex items-center justify-center ${currentImageIndex === index ? 'border-2 border-brand-orange shadow-sm scale-105' : 'border border-gray-200 hover:scale-105 opacity-70 hover:opacity-100'}`}>
-                                            <img src={getImageUrl(image)} alt="" className="w-full h-20 object-contain p-1" />
+                                            <img src={getImageUrl(image)} alt="" onError={handleImageError} className="w-full h-20 object-contain p-1" />
                                         </button>
                                     ))}
                                 </div>

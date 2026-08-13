@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Loader2, Camera } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Loader2 } from 'lucide-react';
+import { handleImageError, FALLBACK_IMAGE } from '../lib/imageUtils';
 
 interface LazyImageProps {
     id: string;
@@ -63,10 +64,12 @@ export const LazyImage: React.FC<LazyImageProps> = ({
                                 setImageUrl(result[0]);
                             } else {
                                 setError(true);
+                                setImageUrl(FALLBACK_IMAGE);
                             }
                         })
                         .catch(() => {
                             setError(true);
+                            setImageUrl(FALLBACK_IMAGE);
                         })
                         .finally(() => {
                             setLoading(false);
@@ -89,19 +92,20 @@ export const LazyImage: React.FC<LazyImageProps> = ({
         }
     }, [src]);
 
-    // Single persistent wrapper so IntersectionObserver always has a target
     return (
-        <div ref={containerRef} className="w-full h-full">
+        <div ref={containerRef} className="w-full h-full relative overflow-hidden flex items-center justify-center">
             {loading && (
-                <div className={`w-full h-full flex items-center justify-center bg-gray-50 animate-pulse ${placeholderClassName}`}>
-                    <Loader2 className="w-5 h-5 text-gray-300 animate-spin" />
+                <div className={`absolute inset-0 flex items-center justify-center bg-gray-50 animate-pulse z-10 ${placeholderClassName}`}>
+                    <Loader2 className="w-5 h-5 text-brand-orange animate-spin" />
                 </div>
             )}
 
             {!loading && (error || !imageUrl) && (
-                <div className={`w-full h-full flex items-center justify-center bg-gray-50 text-gray-300 ${placeholderClassName}`}>
-                    {icon || <Camera className="w-6 h-6" />}
-                </div>
+                <img
+                    src={FALLBACK_IMAGE}
+                    alt={alt}
+                    className={`w-full h-full object-contain p-2 ${className}`}
+                />
             )}
 
             {!loading && imageUrl && !error && (
@@ -111,6 +115,10 @@ export const LazyImage: React.FC<LazyImageProps> = ({
                     className={className}
                     loading="lazy"
                     decoding="async"
+                    onError={(e) => {
+                        setError(true);
+                        handleImageError(e);
+                    }}
                 />
             )}
         </div>

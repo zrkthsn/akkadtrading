@@ -61,7 +61,7 @@ const CustomDropdown: React.FC<CustomDropdownProps> = ({
                                 setIsOpen(false);
                             }}
                             className={`w-full flex items-center justify-between px-4 py-3 text-sm transition-all duration-200 hover:bg-gray-50 group
-                ${value === option ? 'bg-orange-50 text-brand-orange font-black' : 'text-gray-700 font-bold'}`}
+                ${value === option ? 'bg-red-50 text-brand-orange font-black' : 'text-gray-700 font-bold'}`}
                         >
                             <span className="truncate">
                                 {option === 'all' ? `All ${label}` : option}

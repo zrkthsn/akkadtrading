@@ -162,9 +162,9 @@ const ShexPage: React.FC = () => {
   };
 
   const handleWhatsAppInquiry = (customMsg?: string) => {
-    const defaultMsg = `Hi Mantash Motorcycles! I'm interested in the SYM SHEX 125cc scooter. Could you please share more details, current availability, and price?`;
+    const defaultMsg = `Hi Akkad Trading! I'm interested in the SYM SHEX 125cc scooter ($1,650 base / $1,850 fully registered). Could you please share more details and availability?`;
     const message = customMsg || defaultMsg;
-    window.open(`https://wa.me/96170994538?text=${encodeURIComponent(message)}`, '_blank');
+    window.open(`https://wa.me/96176666686?text=${encodeURIComponent(message)}`, '_blank');
   };
 
   const nextDetail = () => {
@@ -179,18 +179,78 @@ const ShexPage: React.FC = () => {
     }
   };
 
+  const shexSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "@id": "https://akkadtrading.com/shex#product",
+        "name": "SYM SHEX 125cc Scooter",
+        "brand": {
+          "@type": "Brand",
+          "name": "SYM (Sanyang Motor)"
+        },
+        "image": "https://www.xsmt.com/upload/202503/17/202503171808527175.jpg",
+        "description": "The SYM SHEX 125 features EnMIS dual spark combustion, Bosch dual-channel ABS, TCS traction control, 37.5L underseat storage, and ceramic-coated cylinders in Lebanon.",
+        "category": "Motorcycles & Scooters",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://akkadtrading.com/shex",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@type": "MotorcycleDealer",
+            "name": "Akkad Trading",
+            "telephone": "+96176666686"
+          }
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are the key features of the SYM SHEX 125 in Lebanon?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The SYM SHEX 125 features an EnMIS dual-spark plug 125cc engine, Bosch dual-channel ABS, Traction Control System (TCS), 37.5L underseat storage, a 720mm seat, 251mm wide footboard, and full LED lighting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How fuel efficient is the SYM SHEX 125 scooter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The SYM SHEX 125 delivers 1.67L/100km fuel economy with EnMIS dual combustion and ceramic cylinder durability."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I buy the SYM SHEX 125 in Tripoli, Lebanon?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The SYM SHEX 125 is available at Akkad Trading in Mitein Street, Tripoli with official warranty and parts. Contact WhatsApp +961 76 666 686."
+            }
+          }
+        ]
+      }
+    ]
+  };
+
   return (
     <div className="bg-white text-gray-900 min-h-screen pt-20">
       <SEO
-        title="SYM SHEX 125cc Scooter"
-        description="The SYM SHEX features EnMIS dual spark plug engine, ABS+TCS dual electronic safety, 37.5L storage, 720mm seat, and full LED lighting. Built for urban flow."
+        title="SYM SHEX 125cc Scooter in Lebanon | Specs, Price & Features | Akkad"
+        description="Official SYM SHEX 125cc scooter at Akkad Trading. EnMIS dual spark, ABS+TCS safety, 37.5L underseat storage, 1.67L/100km fuel economy. WhatsApp +961 76 666 686."
+        keywords="SYM SHEX 125 Lebanon, SYM scooter Tripoli, buy SYM SHEX Lebanon, SYM SHEX price, SYM motorcycles Tripoli, 125cc scooter Lebanon"
         url="/shex"
+        schema={shexSchema}
       />
 
       {/* Breadcrumbs & Back */}
       <div className="max-w-7xl mx-auto px-6 pt-6">
         <Link
-          to="/inventory"
+          to="/sym"
           className="inline-flex items-center gap-2 text-gray-500 hover:text-brand-orange font-semibold transition-colors mb-4 group text-xs md:text-sm"
         >
           <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
@@ -257,6 +317,31 @@ const ShexPage: React.FC = () => {
               <p className="font-heading italic font-extrabold text-brand-orange text-lg tracking-widest uppercase">
                 {t('echs.slogan')}
               </p>
+            </div>
+
+            {/* Price Showcase Card */}
+            <div className="bg-gradient-to-br from-gray-900 via-black to-gray-900 text-white p-5 md:p-6 rounded-2xl shadow-xl border border-gray-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative overflow-hidden group">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-brand-orange/10 rounded-full blur-2xl pointer-events-none" />
+              <div>
+                <span className="text-[11px] uppercase tracking-widest text-gray-400 font-bold block mb-1">
+                  {t('echs.basePrice')}
+                </span>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-4xl md:text-5xl font-extrabold text-white tracking-tight font-display">
+                    {t('echs.price')}
+                  </span>
+                </div>
+              </div>
+
+              <div className="sm:border-l sm:border-gray-800 sm:pl-6 w-full sm:w-auto pt-3 sm:pt-0 border-t border-gray-800 sm:border-t-0 flex flex-col items-start sm:items-end">
+                <span className="bg-brand-orange/20 text-brand-orange border border-brand-orange/30 text-[10px] md:text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-1 inline-flex items-center gap-1.5 shadow-sm">
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand-orange animate-pulse" />
+                  {t('echs.registeredLabel')}
+                </span>
+                <span className="text-3xl md:text-4xl font-extrabold text-brand-orange tracking-tight font-display">
+                  {t('echs.registeredPrice')}
+                </span>
+              </div>
             </div>
 
             <div className="space-y-4 text-gray-600 leading-relaxed text-sm md:text-base font-medium">
@@ -583,7 +668,7 @@ const ShexPage: React.FC = () => {
             EXPERIENCE THE URBAN FLOW
           </h2>
           <p className="text-gray-600 text-base md:text-lg max-w-xl mx-auto">
-            Get in touch with Mantash Automotives showroom today to arrange a closer look at the SYM SHEX, discuss import options, and get personalized quotes.
+            Get in touch with Akkad Trading showroom today to arrange a closer look at the SYM SHEX, discuss import options, and get personalized quotes.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
             <button 

@@ -20,8 +20,8 @@ interface Message {
 type TranslationValue = string | string[] | ((...args: string[]) => string);
 const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
     en: {
-        welcome: "Hello! Welcome to Mantash Automotive. How can I help you today?",
-        categories: ['Bikes', 'Accessories', 'Parts', 'Oils & Lubricants', 'Book Service', 'Request Vehicle'],
+        welcome: "Hello! Welcome to Akkad Trading. How can I help you today?",
+        categories: ['Bikes', 'Parts', 'Book Service', 'Request Vehicle'],
         askName: "I'd love to help you with that! To get started, what is your name?",
         askNameBooking: "I can help you get your service booked! To get started, what is your name?",
         askNameRequest: "I'd love to help you request a vehicle! To get started, what is your name?",
@@ -51,7 +51,7 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
             ? `I'm sorry, we don't have any ${brand} bikes in our live inventory at the moment. However, our team can help you source one or suggest similar alternatives! Would you like to connect with them on WhatsApp?`
             : "I couldn't find an exact match in our inventory today, but our team can help! Would you like to connect with them on WhatsApp?",
         connectBtn: "CONNECT WITH TEAM",
-        headerTitle: "MANTASH CONCIERGE",
+        headerTitle: "AKKAD CONCIERGE",
         headerStatus: "Inventory Connected",
         inputPlaceholder: "Type your answer...",
         scanComplete: (name: string, tag: string) =>
@@ -61,7 +61,7 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
     },
     ar: {
         welcome: "مرحباً! أهلاً بك في منتش أوتوموتيف. كيف يمكنني مساعدتك اليوم؟",
-        categories: ['دراجات', 'ملحقات', 'قطع غيار', 'زيوت وتشحيم', 'حجز صيانة', 'اطلب مركبة'],
+        categories: ['دراجات', 'قطع غيار', 'حجز صيانة', 'اطلب مركبة'],
         askName: "يسعدني مساعدتك في ذلك! للبدء، ما هو اسمك؟",
         askNameBooking: "يمكنني مساعدتك في حجز صيانتك! للبدء، ما هو اسمك؟",
         askNameRequest: "يسعدني مساعدتك في طلب مركبة! للبدء، ما اسمك؟",
@@ -100,8 +100,8 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
         askBikeModel: "ولأي دراجة تحتاج هذا؟ (العلامة التجارية والموديل، أو 'لا يوجد' إذا لم يكن ذلك قابلاً للتطبيق)",
     },
     ja: {
-        welcome: "こんにちは！Mantash Automotiveへようこそ。本日はどのようにお手伝いできますか？",
-        categories: ['バイク', 'アクセサリー', 'パーツ', 'オイル＆潤滑油', 'サービス予約', '車両をリクエスト'],
+        welcome: "こんにちは！Akkad Tradingへようこそ。本日はどのようにお手伝いできますか？",
+        categories: ['バイク', 'パーツ', 'サービス予約', '車両をリクエスト'],
         askName: "喜んでお手伝いいたします！まず、お名前を教えてください。",
         askNameBooking: "サービスの予約をお手伝いいたします！まず、お名前を教えてください。",
         askNameRequest: "車両のリクエストをお手伝いいたします！まず、お名前を教えてください。",
@@ -131,7 +131,7 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
             ? `申し訳ありません。現在、在庫に${brand}のバイクはございません。しかし、チームが調達をお手伝いしたり、同様の代替案を提案したりすることができます！WhatsAppでチームに連絡しますか？`
             : "本日は完全一致が見つかりませんでしたが、チームがお手伝いできます！WhatsAppで連絡しますか？",
         connectBtn: "チームに連絡する",
-        headerTitle: "MANTASHコンシェルジュ",
+        headerTitle: "AKKADコンシェルジュ",
         headerStatus: "在庫に接続済み",
         inputPlaceholder: "回答を入力...",
         scanComplete: (name: string, tag: string) =>
@@ -140,8 +140,8 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
         askBikeModel: "どのバイク用に必要ですか？（ブランドとモデル、または該当しない場合は「なし」）",
     },
     de: {
-        welcome: "Hallo! Willkommen bei Mantash Automotive. Wie kann ich Ihnen heute helfen?",
-        categories: ['Motorräder', 'Zubehör', 'Teile', 'Öle & Schmierstoffe', 'Service Buchen', 'Fahrzeug Anfragen'],
+        welcome: "Hallo! Willkommen bei Akkad Trading. Wie kann ich Ihnen heute helfen?",
+        categories: ['Motorräder', 'Teile', 'Service Buchen', 'Fahrzeug Anfragen'],
         askName: "Ich helfe Ihnen gerne dabei! Zum Einstieg – wie heißen Sie?",
         askNameBooking: "Ich helfe Ihnen gerne bei der Servicebuchung! Zum Einstieg – wie heißen Sie?",
         askNameRequest: "Ich helfe Ihnen gerne bei der Fahrzeuganfrage! Zum Einstieg – wie heißen Sie?",
@@ -171,7 +171,7 @@ const TRANSLATIONS: Record<Language, Record<string, TranslationValue>> = {
             ? `Es tut mir leid, wir haben momentan keine ${brand}-Motorräder in unserem Live-Inventar. Unser Team kann Ihnen jedoch helfen, eines zu finden oder ähnliche Alternativen vorschlagen! Möchten Sie über WhatsApp Kontakt aufnehmen?`
             : "Ich konnte heute keine genaue Übereinstimmung in unserem Inventar finden, aber unser Team kann helfen! Möchten Sie über WhatsApp Kontakt aufnehmen?",
         connectBtn: "MIT TEAM VERBINDEN",
-        headerTitle: "MANTASH CONCIERGE",
+        headerTitle: "AKKAD CONCIERGE",
         headerStatus: "Lager verbunden",
         inputPlaceholder: "Antwort eingeben...",
         scanComplete: (name: string, tag: string) =>
@@ -208,7 +208,7 @@ export const AIChatbot: React.FC = () => {
     };
 
     const location = useLocation();
-    const mainPages = ['/', '/inventory', '/accessories', '/parts', '/oils', '/booking', '/about', '/contact'];
+    const mainPages = ['/', '/sym', '/inventory', '/about', '/contact'];
     const isMainPage = mainPages.includes(location.pathname);
 
     const getInitialMessage = (lang: Language): Message => ({
@@ -308,9 +308,9 @@ export const AIChatbot: React.FC = () => {
 
     const connectWhatsApp = () => {
         toast.success("Connecting you to WhatsApp...");
-        const message = "Hi! I'm reaching out from the Mantash Automotive Concierge AI.";
+        const message = "Hi! I'm reaching out from the Akkad Trading Concierge AI.";
         const encodedMessage = encodeURIComponent(message);
-        window.open(`https://wa.me/96170994538?text=${encodedMessage}`, '_blank');
+        window.open(`https://wa.me/96176666686?text=${encodedMessage}`, '_blank');
     };
 
     const lastMessage = messages[messages.length - 1];
@@ -332,7 +332,7 @@ export const AIChatbot: React.FC = () => {
                                 <img src="/logo.jpg" alt="Logo" className="w-full h-full object-contain mix-blend-multiply" />
                             </div>
                             <div>
-                                <h3 className="font-bold text-xs tracking-wide">MANTASH CONCIERGE</h3>
+                                <h3 className="font-bold text-xs tracking-wide">AKKAD CONCIERGE</h3>
                                 <div className="flex items-center gap-1.5 text-[9px] text-gray-400 font-bold tracking-tighter uppercase">
                                     <div className="w-1.5 h-1.5 bg-yellow-500 rounded-full animate-pulse"></div>
                                     In Development

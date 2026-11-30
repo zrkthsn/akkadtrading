@@ -78,7 +78,7 @@ export const AdminLeadsPage = () => {
                             <div
                                 key={lead.id}
                                 className={`bg-white rounded-lg shadow-sm border-l-4 p-6 transition-all hover:shadow-md ${lead.status === 'new' ? 'border-red-600' :
-                                    lead.status === 'contacted' ? 'border-blue-500' : 'border-green-500'
+                                    lead.status === 'contacted' ? 'border-red-500' : 'border-green-500'
                                     }`}
                             >
                                 <div className="flex flex-col md:flex-row justify-between gap-6">

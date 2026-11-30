@@ -168,7 +168,7 @@ export const AdminDashboardPage = () => {
                     <span className={`inline-block px-2 py-1 text-xs rounded ${automotive.availability === 'In Stock'
                       ? 'bg-green-100 text-green-800'
                       : automotive.availability === 'Pre-Order'
-                        ? 'bg-blue-100 text-blue-800'
+                        ? 'bg-red-100 text-red-800'
                         : 'bg-gray-100 text-gray-800'
                       }`}>
                       {automotive.availability}
@@ -184,7 +184,7 @@ export const AdminDashboardPage = () => {
                     </button>
                     <button
                       onClick={() => handleEdit(automotive)}
-                      className="flex-1 flex items-center justify-center gap-2 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors"
+                      className="flex-1 flex items-center justify-center gap-2 bg-red-600 text-white py-2 rounded-lg hover:bg-red-700 transition-colors"
                     >
                       <Edit className="h-4 w-4" />
                       Edit

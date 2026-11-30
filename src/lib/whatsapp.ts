@@ -3,7 +3,7 @@
  * Centralizes the phone number and formatting logic.
  */
 
-export const WHATSAPP_PHONE_NUMBER = '96170994538';
+export const WHATSAPP_PHONE_NUMBER = '96176666686';
 
 /**
  * Opens WhatsApp with a pre-filled message.

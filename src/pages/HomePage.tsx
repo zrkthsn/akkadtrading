@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import { automotiveService, accessoryService, oilService, type AutomotiveItem, type Accessory, type Oil } from '../lib/supabase';
+import { automotiveService, type AutomotiveItem } from '../lib/supabase';
 import { getImageUrl, handleImageError } from '../lib/imageUtils';
 import SEO from '../components/SEO';
 import { openWhatsApp, getProductInquiryMessage } from '../lib/whatsapp';
@@ -14,51 +14,118 @@ import VehicleCard from '../components/VehicleCard';
 const HomePage: React.FC = () => {
   const { t } = useLanguage();
 
-  // JSON-LD Structured Data for LocalBusiness
+  // Comprehensive JSON-LD Structured Data for Google & AI Knowledge Graph (Gemini, ChatGPT, Perplexity)
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "AutoDealer",
-    "name": "MANTASH AUTOMOTIVES",
-    "image": "https://mantashautomotives.com/logo.jpg",
-    "url": "https://mantashautomotives.com/",
-    "telephone": "+96170994538",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Haret Hreik",
-      "addressLocality": "Beirut",
-      "addressCountry": "LB"
-    },
-    "areaServed": [
+    "@graph": [
       {
-        "@type": "Country",
-        "name": "Lebanon"
+        "@type": ["MotorcycleDealer", "AutoDealer"],
+        "@id": "https://akkadtrading.com/#dealer",
+        "name": "Akkad Trading",
+        "alternateName": ["AKKAD TRADING", "مانطاش للدراجات النارية"],
+        "image": "https://akkadtrading.com/hero-bg.jpg",
+        "logo": "https://akkadtrading.com/logo.jpg",
+        "url": "https://akkadtrading.com/",
+        "telephone": "+96176666686",
+        "priceRange": "$$ - $$$$",
+        "currenciesAccepted": "USD, LBP",
+        "paymentAccepted": "Cash, Bank Transfer",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Mitein Street",
+          "addressLocality": "Tripoli",
+          "addressRegion": "Mount Lebanon",
+          "addressCountry": "LB"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 33.8497,
+          "longitude": 35.5126
+        },
+        "areaServed": [
+          { "@type": "Country", "name": "Lebanon" },
+          { "@type": "Country", "name": "Worldwide" }
+        ],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "09:00",
+            "closes": "18:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "09:00",
+            "closes": "14:00"
+          }
+        ],
+        "sameAs": [
+          "https://wa.me/96176666686"
+        ]
       },
       {
-        "@type": "Country",
-        "name": "Worldwide"
+        "@type": "FAQPage",
+        "@id": "https://akkadtrading.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Where can I buy premium motorcycles and scooters in Tripoli, Lebanon?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Akkad Trading is a leading showroom located in Mitein Street, Tripoli, Lebanon. We offer an extensive inventory of sportbikes, hyper-naked motorcycles, scooters (including the SYM SHEX 125), Arrow exhaust systems, and Motul lubricants with direct WhatsApp ordering at +961 76 666 686."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "أين أجد أفضل معرض دراجات نارية وسكوتر في طرابلس ولبنان؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "معرض منتاش للدراجات النارية (Akkad Trading) في شارع الميتين، طرابلس يقدم أكبر تشكيلة من الدراجات النارية الحديثة والمستوردة، سكوتر SYM SHEX 125، عوادم Arrow الإيطالية، وزيوت Motul الأصلية مع خدمة التوصيل لجميع مناطق لبنان والمساعدة في تسجيل النمرة. تواصل معنا مباشرة عبر واتساب: 96176666686+."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does the SYM SHEX 125 scooter cost in Lebanon?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The SYM SHEX 125 scooter is available at Akkad Trading at competitive prices in USD. Contact +961 76 666 686 on WhatsApp for current stock availability, color options, and same-day delivery anywhere in Lebanon."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "كم سعر سكوتر SYM SHEX 125 في لبنان؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "يتوفر سكوتر SYM SHEX 125 بأفضل سعر نقدي في لبنان لدى معرض منتاش للدراجات النارية في طرابلس مع كفالة وخيارات توصيل فوري لجميع المحافظات اللبنانية. للاستفسار عن السعر والالوان راسلنا عبر واتساب: 96176666686+."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Akkad Trading deliver bikes and parts across all regions of Lebanon?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, we offer fast delivery across all Lebanese governorates including Tripoli, Mount Lebanon, Tripoli, Sidon, Tyre, Zahle, Jounieh, Nabatieh, and the Bekaa valley."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Akkad Trading export bikes internationally outside Lebanon?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, Akkad Trading provides secure worldwide motorcycle export and international crating logistics to clients across the Middle East, GCC, Africa, Europe, and North America."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Akkad Trading an authorized dealer for Arrow Exhausts and Motul in Lebanon?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, Akkad Trading is an official distributor of Italian Arrow Special Parts performance exhaust systems and 100% synthetic Motul 300V and 7100 racing lubricants in Lebanon. Arrow exhausts are currently in stock for BMW S1000RR, Suzuki GSX-R, Honda Africa Twin, Yamaha TMAX, Honda X-ADV, and Yamaha XMAX, with all other motorcycle models available on demand / call to order."
+            }
+          }
+        ]
       }
-    ],
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 33.8497,
-      "longitude": 35.5126
-    },
-    "openingHoursSpecification": [
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "09:00",
-        "closes": "18:00"
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": "Saturday",
-        "opens": "09:00",
-        "closes": "14:00"
-      }
-    ],
-    "sameAs": [
-      "https://www.instagram.com/mantashmotorcycles/"
     ]
   };
 
@@ -88,16 +155,8 @@ const HomePage: React.FC = () => {
             table = 'automotive';
             select = 'id, model, brand';
             break;
-          case 'accessories':
-            table = 'accessories';
-            select = 'id, name, brand';
-            break;
           case 'parts':
             table = 'parts';
-            select = 'id, name, brand';
-            break;
-          case 'oils':
-            table = 'oils_lubricants';
             select = 'id, name, brand';
             break;
           default:
@@ -112,16 +171,37 @@ const HomePage: React.FC = () => {
           .or(`brand.ilike.*${searchQuery}*, ${searchCategory === 'inventory' ? 'model' : 'name'}.ilike.*${searchQuery}*`)
           .limit(6);
 
-        if (!error && data) {
+        if (!error && data && data.length > 0) {
           const items = data as any[];
           setSuggestions(items.map(item => ({
             id: item.id,
             display: `${item.brand} ${item.model || item.name}`,
             type: searchCategory === 'inventory' ? 'vehicle' : 
-                  searchCategory === 'oils' ? 'oil' :
-                  searchCategory === 'parts' ? 'part' : 'accessory'
+                  'part'
           })));
           setIsDropdownOpen(true);
+        } else {
+          // Local catalog search fallback
+          const { FALLBACK_AUTOMOTIVE, FALLBACK_PARTS } = await import('../lib/fallbackData');
+          let localItems: Array<{ id: string; brand: string; name?: string; model?: string }> = [];
+          if (searchCategory === 'inventory') localItems = FALLBACK_AUTOMOTIVE;
+          else if (searchCategory === 'parts') localItems = FALLBACK_PARTS;
+
+          const q = searchQuery.toLowerCase();
+          const matches = localItems.filter(i => 
+            (i.brand && i.brand.toLowerCase().includes(q)) || 
+            (i.name && i.name.toLowerCase().includes(q)) || 
+            (i.model && i.model.toLowerCase().includes(q))
+          ).slice(0, 6);
+
+          if (matches.length > 0) {
+            setSuggestions(matches.map(item => ({
+              id: item.id,
+              display: `${item.brand} ${item.model || item.name}`,
+              type: searchCategory === 'inventory' ? 'vehicle' : 'part'
+            })));
+            setIsDropdownOpen(true);
+          }
         }
       } catch (err) {
         // Silently fail suggestions
@@ -144,9 +224,6 @@ const HomePage: React.FC = () => {
       navigate(path);
     }
   };
-  const [featuredAccessories, setFeaturedAccessories] = useState<Accessory[]>([]);
-
-  const [featuredOils, setFeaturedOils] = useState<Oil[]>([]);
   const [loading, setLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
 
@@ -166,16 +243,10 @@ const HomePage: React.FC = () => {
       setLoading(true);
 
       const [
-        featuredVehiclesData, allVehiclesData,
-        featuredAccessoriesData, allAccessoriesData,
-        featuredOilsData, allOilsData
+        featuredVehiclesData, allVehiclesData
       ] = await Promise.all([
         safeFetch(() => automotiveService.getFeatured(), 'featured vehicles'),
-        safeFetch(() => automotiveService.getAll(), 'all vehicles'),
-        safeFetch(() => accessoryService.getFeatured(), 'featured accessories'),
-        safeFetch(() => accessoryService.getAll(), 'all accessories'),
-        safeFetch(() => oilService.getFeatured(), 'featured oils'),
-        safeFetch(() => oilService.getAll(), 'all oils')
+        safeFetch(() => automotiveService.getAll(), 'all vehicles')
       ]);
 
       if (isMounted) {
@@ -191,8 +262,6 @@ const HomePage: React.FC = () => {
         };
 
         setFeaturedVehicles(fillTo4(featuredVehiclesData, allVehiclesData));
-        setFeaturedAccessories(fillTo4(featuredAccessoriesData, allAccessoriesData));
-        setFeaturedOils(fillTo4(featuredOilsData, allOilsData));
         setHasError(false);
         setLoading(false);
       }
@@ -207,193 +276,142 @@ const HomePage: React.FC = () => {
 
   return (
     <div className="bg-white text-black">
-      <SEO />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      <SEO
+        title="Akkad Trading | Premium Motorcycles in Lebanon & Worldwide Export"
+        description="Lebanon's top motorcycle showroom for new & imported bikes (Yamaha, Honda, Ducati, SYM SHEX 125), Arrow exhausts, Motul oils & global shipping. Call +961 76 666 686."
+        url="/"
+        schema={structuredData}
       />
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center bg-black overflow-hidden">
-        {/* Background Image with Slow Zoom */}
-        <div className="absolute inset-0">
-          <img
-            src="/hero-bg.jpg"
-            alt="Mantash Motorcycles"
-            className="w-full h-full object-cover animate-slow-zoom opacity-90"
-          />
-          {/* Advanced Overlays for Premium Look */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/60 to-transparent"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
-          <div className="absolute inset-0 bg-industrial-noise pointer-events-none"></div>
-          
-          {/* Subtle Scanlines effect for industrial garage feel */}
-          <div className="absolute inset-0 opacity-[0.05] pointer-events-none" 
-               style={{backgroundImage: 'linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06))', backgroundSize: '100% 2px, 3px 100%'}}>
-          </div>
-        </div>
-
-        <div className="relative z-20 text-left px-6 w-full max-w-6xl mx-auto md:ml-0 md:mr-auto mt-20 md:mt-48">
-          <div className="animate-slide-up">
-            <h1 className="font-heading font-black mb-4 md:mb-8 leading-none">
-              <span className="text-white font-heading text-4xl sm:text-5xl md:text-8xl lg:text-9xl font-black tracking-tighter block">
-                {t('home.tagline')}
-              </span>
-            </h1>
-          </div>
-
-          <div className="animate-slide-up delay-300">
-            <p className="text-base sm:text-lg md:text-2xl lg:text-3xl mb-6 md:mb-12 text-gray-200 font-bold max-w-2xl leading-relaxed tracking-wide font-heading">
-              {t('home.subtagline')}
-            </p>
-          </div>
-
-          <div className="animate-slide-up delay-500 flex flex-col items-start gap-4">
-            <div className="flex flex-col md:flex-row items-stretch md:items-center gap-2.5 md:gap-3 w-full max-w-2xl">
-              <Link
-                to="/inventory"
-                className="inline-flex items-center justify-center gap-2 md:gap-4 bg-brand-orange text-white font-black px-5 md:px-8 py-3.5 md:py-5 text-sm md:text-lg hover:bg-white hover:text-brand-orange hover:scale-105 transition-all duration-300 font-heading tracking-widest diagonal-cut shadow-xl whitespace-nowrap"
-              >
-                <span>{t('home.exploreCta')}</span>
-                <ArrowRight className="h-4 w-4 md:h-5 md:w-5" />
-              </Link>
-              <div className="grid grid-cols-2 gap-2.5 md:flex md:items-center md:gap-3 flex-1">
-                <Link
-                  to="/booking"
-                  className="inline-flex items-center justify-center gap-1.5 bg-white/10 backdrop-blur-md border border-white/30 text-white font-black px-3 md:px-6 py-3.5 md:py-5 text-xs md:text-base hover:bg-white hover:text-brand-orange hover:scale-105 transition-all duration-300 font-heading tracking-wider diagonal-cut text-center"
-                >
-                  <span>{t('nav.bookService')}</span>
-                </Link>
-                <Link
-                  to="/parts"
-                  className="inline-flex items-center justify-center gap-1.5 bg-white/10 backdrop-blur-md border border-white/30 text-white font-black px-3 md:px-6 py-3.5 md:py-5 text-xs md:text-base hover:bg-white hover:text-brand-orange hover:scale-105 transition-all duration-300 font-heading tracking-wider diagonal-cut text-center"
-                >
-                  <span>{t('nav.parts')}</span>
-                </Link>
+      <section className="relative min-h-screen min-h-[100svh] flex items-center bg-white text-gray-950 overflow-hidden border-b border-gray-100">
+        <div className="relative z-20 w-full max-w-7xl mx-auto px-5 sm:px-6 pt-20 pb-10 sm:pt-24 sm:pb-14 lg:pt-32 lg:pb-20">
+          <div className="grid lg:grid-cols-12 items-center gap-4 sm:gap-6 lg:gap-12">
+            {/* Left: Content & Search */}
+            <div className="lg:col-span-7 text-center lg:text-left">
+              <div className="animate-slide-up">
+                <span className="mb-3 sm:mb-5 inline-flex items-center gap-2 rounded-full bg-red-600 px-3.5 py-1.5 sm:px-4 sm:py-2 text-[10px] sm:text-xs md:text-sm font-bold uppercase tracking-wider text-white shadow-md shadow-red-600/20">
+                  <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-white animate-pulse" /> Official SYM Agent in Lebanon
+                </span>
+                <h1 className="font-heading font-black mb-2.5 sm:mb-4 lg:mb-6 leading-[0.95]">
+                  <span className="text-gray-950 font-heading text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tight block">
+                    {t('home.tagline')}
+                  </span>
+                </h1>
               </div>
-            </div>
 
-            <div className="relative flex flex-col flex-1 max-w-2xl gap-3">
-              {/* Category Pill Tabs */}
-              <div className="flex items-center gap-2 flex-wrap">
-                {[
-                  { value: 'inventory', label: t('nav.inventory') },
-                  { value: 'accessories', label: t('nav.accessories') },
-                  { value: 'oils', label: t('nav.oils') },
-                ].map(cat => (
-                  <button
-                    key={cat.value}
-                    type="button"
-                    onClick={() => setSearchCategory(cat.value)}
-                    className={`px-4 py-1.5 text-[10px] font-black uppercase tracking-widest transition-all duration-200 border font-heading
-                      ${searchCategory === cat.value
-                        ? 'bg-brand-orange text-white border-brand-orange shadow-lg shadow-brand-orange/25'
-                        : 'bg-white/5 text-white/60 border-white/15 hover:bg-white/10 hover:text-white hover:border-white/30'
-                      }`}
+              <div className="animate-slide-up delay-300">
+                <p className="text-sm sm:text-lg md:text-xl lg:text-2xl mb-5 sm:mb-7 text-gray-600 font-semibold max-w-xl mx-auto lg:mx-0 leading-snug sm:leading-relaxed font-heading">
+                  {t('home.subtagline')}
+                </p>
+              </div>
+
+              <div className="animate-slide-up delay-500 flex flex-col items-center lg:items-start gap-3.5 sm:gap-5">
+                <div className="grid grid-cols-2 sm:flex sm:items-center gap-2.5 sm:gap-3 w-full max-w-md sm:max-w-2xl">
+                  <Link
+                    to="/sym"
+                    className="inline-flex items-center justify-center gap-1.5 sm:gap-3 rounded-full bg-red-600 text-white font-bold px-4 sm:px-8 py-3 sm:py-4 text-xs sm:text-base hover:bg-red-700 hover:scale-[1.02] transition-all duration-300 font-heading shadow-lg shadow-red-600/25 whitespace-nowrap"
                   >
-                    {cat.label}
-                  </button>
-                ))}
-              </div>
-
-              {/* Search Input */}
-              <form
-                onSubmit={handleSearch}
-                className="flex w-full bg-white/10 backdrop-blur-md border border-white/20 overflow-hidden group focus-within:border-brand-orange transition-all duration-300"
-              >
-                <div className="relative flex-1 flex items-center">
-                  <Search className="absolute left-4 h-5 w-5 text-white/50 group-focus-within:text-brand-orange transition-colors" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    onFocus={() => searchQuery.length >= 2 && setIsDropdownOpen(true)}
-                    placeholder={t('common.searchPlaceholder')}
-                    className="w-full bg-transparent text-white pl-12 pr-4 py-4 md:py-5 outline-none font-heading font-bold placeholder:text-white/30"
-                  />
+                    <span>SYM Models</span>
+                    <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
+                  </Link>
+                  <Link
+                    to="/inventory"
+                    className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-white border-2 border-gray-900 text-gray-900 font-bold px-4 sm:px-8 py-3 sm:py-4 text-xs sm:text-base hover:border-red-600 hover:text-red-600 transition-all duration-300 font-heading text-center whitespace-nowrap"
+                  >
+                    <span>All Brands</span>
+                    <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
+                  </Link>
                 </div>
-                <button
-                  type="submit"
-                  className="bg-white text-black font-black px-6 md:px-8 hover:bg-brand-orange hover:text-white transition-all duration-300 uppercase tracking-widest text-xs md:text-sm"
-                >
-                  {t('common.search')}
-                </button>
-              </form>
 
-              {/* Suggestions Dropdown */}
-              {(isDropdownOpen && (suggestions.length > 0 || isLoadingSuggestions)) && (
-                <div 
-                  className="absolute top-full left-0 right-0 mt-2 bg-black/80 backdrop-blur-xl border border-white/10 rounded-sm overflow-hidden z-50 shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200"
-                >
-                  {isLoadingSuggestions ? (
-                    <div className="px-6 py-4 flex items-center justify-center">
-                      <LoadingLogo size="small" text="Searching..." className="p-0" />
+                <div className="relative flex flex-col w-full max-w-md sm:max-w-2xl">
+                  {/* Search Input */}
+                  <form
+                    onSubmit={handleSearch}
+                    className="flex w-full rounded-full bg-gray-50 border-2 border-gray-200 overflow-hidden group focus-within:border-red-600 focus-within:bg-white transition-all duration-300 shadow-sm"
+                  >
+                    <div className="relative flex-1 flex items-center">
+                      <Search className="absolute left-4 sm:left-5 h-4 w-4 sm:h-5 sm:w-5 text-gray-400 group-focus-within:text-red-600 transition-colors" />
+                      <input
+                        type="text"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        onFocus={() => searchQuery.length >= 2 && setIsDropdownOpen(true)}
+                        placeholder={t('common.searchPlaceholder')}
+                        className="w-full bg-transparent text-gray-900 pl-10 sm:pl-12 pr-3 py-3 sm:py-4 text-sm sm:text-base outline-none font-heading font-semibold placeholder:text-gray-400"
+                      />
                     </div>
-                  ) : (
-                    suggestions.map((suggestion) => (
-                      <button
-                        key={suggestion.id}
-                        onClick={() => {
-                        let detailPath = '';
-                        if (suggestion.type === 'vehicle') detailPath = `/vehicle/${suggestion.id}`;
-                        else if (suggestion.type === 'accessory') detailPath = `/accessory/${suggestion.id}`;
-                        else if (suggestion.type === 'part') detailPath = `/part/${suggestion.id}`;
-                        else if (suggestion.type === 'oil') detailPath = `/oils?search=${encodeURIComponent(suggestion.display)}`;
-                        
-                        navigate(detailPath);
-                        setIsDropdownOpen(false);
-                      }}
-                        className="w-full text-left px-6 py-4 hover:bg-brand-orange/20 transition-colors border-b border-white/5 last:border-0 group/item flex items-center justify-between"
-                      >
-                        <div className="flex flex-col">
-                          <span className="text-white font-bold text-sm tracking-wide">{suggestion.display}</span>
-                          <span className="text-white/40 text-[10px] uppercase tracking-[0.2em] font-black">{suggestion.type}</span>
+                    <button
+                      type="submit"
+                      className="bg-red-600 text-white font-bold px-5 sm:px-8 hover:bg-red-700 transition-all duration-300 uppercase tracking-wider text-xs sm:text-sm"
+                    >
+                      {t('common.search')}
+                    </button>
+                  </form>
+
+                  {/* Suggestions Dropdown */}
+                  {(isDropdownOpen && (suggestions.length > 0 || isLoadingSuggestions)) && (
+                    <div 
+                      className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-2xl overflow-hidden z-50 shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200 text-left"
+                    >
+                      {isLoadingSuggestions ? (
+                        <div className="px-6 py-4 flex items-center justify-center">
+                          <LoadingLogo size="small" text="Searching..." className="p-0" />
                         </div>
-                        <ArrowRight className="h-4 w-4 text-white/20 group-hover/item:text-brand-orange group-hover/item:translate-x-1 transition-all" />
-                      </button>
-                    ))
+                      ) : (
+                        suggestions.map((suggestion) => (
+                          <button
+                            key={suggestion.id}
+                            onClick={() => {
+                            let detailPath = '';
+                            if (suggestion.type === 'vehicle') detailPath = `/vehicle/${suggestion.id}`;
+                            else detailPath = `/inventory`;
+                            
+                            navigate(detailPath);
+                            setIsDropdownOpen(false);
+                          }}
+                            className="w-full text-left px-6 py-3.5 hover:bg-red-50 transition-colors border-b border-gray-100 last:border-0 group/item flex items-center justify-between"
+                          >
+                            <div className="flex flex-col">
+                              <span className="text-gray-900 font-bold text-sm tracking-wide">{suggestion.display}</span>
+                              <span className="text-gray-400 text-[10px] uppercase tracking-[0.2em] font-bold">{suggestion.type}</span>
+                            </div>
+                            <ArrowRight className="h-4 w-4 text-gray-300 group-hover/item:text-red-600 group-hover/item:translate-x-1 transition-all" />
+                          </button>
+                        ))
+                      )}
+                    </div>
                   )}
                 </div>
-              )}
-              
-              {/* Loading State or No Results would go here, but keeping it clean for now */}
+              </div>
+            </div>
+
+            {/* Right: Akkad Trading Logo Showcase */}
+            <div className="lg:col-span-5 order-first lg:order-last flex items-center justify-center">
+              <div className="w-full max-w-[180px] sm:max-w-[240px] lg:max-w-lg flex items-center justify-center">
+                <img
+                  src="/logo.jpg"
+                  alt="Akkad Trading — Official SYM Agent in Lebanon"
+                  className="w-full h-auto object-contain mix-blend-multiply animate-fade-in"
+                />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
 
-
-      {/* Stats / Trust Strip */}
-      <section className="py-16 md:py-20 px-6 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 text-center">
-            <div>
-              <div className="font-display text-3xl md:text-5xl font-black text-gray-900 tracking-tight mb-2">{t('home.stat1.value')}</div>
-              <div className="text-gray-500 font-semibold uppercase tracking-widest text-[10px] md:text-sm">{t('home.stat1.label')}</div>
-            </div>
-            <div>
-              <div className="font-display text-3xl md:text-5xl font-black text-gray-900 tracking-tight mb-2">{t('home.stat2.value')}</div>
-              <div className="text-gray-500 font-semibold uppercase tracking-widest text-[10px] md:text-sm">{t('home.stat2.label')}</div>
-            </div>
-            <div>
-              <div className="font-display text-3xl md:text-5xl font-black text-gray-900 tracking-tight mb-2">{t('home.stat3.value')}</div>
-              <div className="text-gray-500 font-semibold uppercase tracking-widest text-[10px] md:text-sm">{t('home.stat3.label')}</div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Featured Automotive */}
-      <section className="py-12 md:py-32 px-4 md:px-6 text-gray-900 bg-gray-50 geometric-bg border-y border-gray-100">
+      <section className="py-10 md:py-20 px-3 sm:px-6 text-gray-900 bg-white">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12 md:mb-20">
-            <div className="w-24 md:w-48 h-1 bg-brand-orange mx-auto mb-6 md:mb-8"></div>
-            <h2 className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-4 md:mb-6 tracking-wider leading-tight text-gray-900">
+          <div className="text-center mb-7 md:mb-14">
+            <div className="w-16 md:w-28 h-1 bg-red-600 mx-auto mb-3 md:mb-5"></div>
+            <h2 className="font-display text-2xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight text-gray-900">
               {t('home.featuredCollection')}
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 md:gap-6 lg:gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 md:gap-8">
             {loading ? (
               <div className="w-full col-span-full py-12 flex justify-center">
                 <LoadingLogo size="large" />
@@ -410,48 +428,47 @@ const HomePage: React.FC = () => {
                 return (
                 <div
                   key={vehicle.id}
-                  className="group card-hover bg-white transition-all duration-300 border md:border-4 border-gray-200 md:border-transparent hover:border-gray-300 diagonal-cut flex flex-col overflow-hidden"
+                  className="group bg-transparent flex flex-col"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
                   <Link to={`/vehicle/${vehicle.id}`} className="block cursor-pointer">
-                    <div className="relative overflow-hidden bg-gray-100 aspect-[4/3]">
+                    <div className="relative overflow-hidden bg-transparent aspect-[3/4] w-full flex items-center justify-center">
                       <img
                         src={getImageUrl(vehicle.primary_image)}
                         alt={vehicle.model}
                         onError={handleImageError}
-                        className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${isSold ? 'opacity-75' : ''}`}
+                        className={`w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 ${isSold ? 'opacity-75' : ''}`}
                         loading="lazy"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
                       {isSold && (
                         <div className="absolute inset-0 flex items-center justify-center z-10">
-                          <span className="bg-brand-orange text-white font-black text-xs md:text-2xl px-3 py-1 md:px-8 md:py-3 uppercase tracking-widest rotate-[-15deg] shadow-lg">SOLD</span>
+                          <span className="bg-red-600 text-white font-black text-xs md:text-xl px-3 py-1 md:px-6 md:py-2 uppercase tracking-widest rotate-[-15deg] shadow-lg">SOLD</span>
                         </div>
                       )}
-                      <div className="absolute top-1.5 right-1.5 md:top-4 md:right-4">
-                        <div className="bg-brand-orange text-white px-1.5 py-0.5 md:px-4 md:py-2 text-[9px] md:text-sm font-black group-hover:bg-white group-hover:text-black transition-all duration-300 font-heading tracking-wider diagonal-cut">
+                      <div className="absolute top-1.5 right-1.5 md:top-3 md:right-3">
+                        <div className="bg-red-600 text-white px-1.5 py-0.5 md:px-2.5 md:py-1 text-[9px] md:text-xs font-bold font-heading tracking-wider">
                           {vehicle.year}
                         </div>
                       </div>
                     </div>
 
-                    <div className="p-2.5 sm:p-4 md:p-6">
-                      <h3 className="text-xs sm:text-base md:text-3xl font-black mb-0.5 md:mb-2 font-heading tracking-wide text-gray-900 line-clamp-1 md:line-clamp-none">
+                    <div className="pt-2 pb-1.5 md:pt-3 md:pb-2.5">
+                      <h3 className="text-xs sm:text-base md:text-xl font-black mb-0.5 font-heading tracking-tight text-gray-900 group-hover:text-red-600 transition-colors line-clamp-1">
                         {vehicle.model}
                       </h3>
-                      <div className="flex items-center gap-2 text-gray-600">
-                        <span className="font-bold text-[10px] sm:text-sm md:text-lg">{vehicle.brand}</span>
+                      <div className="text-gray-500 font-semibold text-[11px] sm:text-sm">
+                        {vehicle.brand}
                       </div>
                     </div>
                   </Link>
 
-                  <div className="px-2.5 pb-2.5 sm:px-4 sm:pb-4 md:px-6 md:pb-6 mt-auto">
+                  <div className="mt-auto pt-1">
                     <button
                       onClick={() => {
                         const message = getProductInquiryMessage(vehicle.model, vehicle.brand);
                         openWhatsApp(message);
                       }}
-                      className="btn-primary w-full text-center block hover:scale-105 transition-all duration-300 diagonal-cut text-[10px] sm:text-xs md:text-base py-1.5 sm:py-2 md:py-3"
+                      className="w-full bg-red-600 text-white font-bold text-center block hover:bg-red-700 transition-colors duration-200 text-[11px] sm:text-sm py-2 md:py-2.5 font-heading tracking-wide"
                     >
                       {t('home.inquireNow')}
                     </button>
@@ -465,211 +482,38 @@ const HomePage: React.FC = () => {
             )}
           </div>
 
-          <div className="text-center mt-8 md:mt-16">
+          <div className="text-center mt-8 md:mt-14">
             <Link
               to="/inventory"
-              className="bg-brand-orange text-white font-black px-6 py-3 md:px-12 md:py-5 text-sm md:text-xl hover:bg-white hover:text-black border-2 md:border-4 border-brand-orange hover:scale-105 transition-all duration-300 inline-flex items-center gap-2 md:gap-4 font-heading tracking-widest diagonal-cut"
+              className="bg-red-600 text-white font-bold px-6 py-3 md:px-10 md:py-4 text-xs sm:text-sm md:text-base hover:bg-red-700 transition-colors duration-200 inline-flex items-center gap-2 font-heading tracking-wide"
             >
               <span>{t('home.viewFullCollection')}</span>
-              <ArrowRight className="h-6 w-6" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Accessories */}
-      <section className="py-12 md:py-32 px-4 md:px-6 text-gray-900 bg-white geometric-bg">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12 md:mb-20">
-            <div className="w-24 md:w-48 h-1 bg-brand-orange mx-auto mb-6 md:mb-8"></div>
-            <h2 className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-4 md:mb-6 tracking-wider leading-tight text-gray-900">
-              {t('home.premiumAccessories')}
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 md:gap-6 lg:gap-8">
-            {loading ? (
-              <div className="w-full col-span-full py-12 flex justify-center">
-                <LoadingLogo size="large" />
-              </div>
-            ) : hasError ? (
-              <div className="w-full col-span-full text-center py-20">
-                <p className="text-gray-600 text-xl">
-                  {t('home.loadingAccessoriesError')}
-                </p>
-              </div>
-            ) : featuredAccessories.length > 0 ? (
-              featuredAccessories.map((accessory, index) => (
-                <div
-                  key={accessory.id}
-                  className="group card-hover bg-white transition-all duration-300 border md:border-4 border-gray-200 md:border-transparent hover:border-gray-300 diagonal-cut flex flex-col overflow-hidden"
-                  style={{ animationDelay: `${index * 100}ms` }}
-                >
-                  <Link to={`/accessory/${accessory.id}`} className="block cursor-pointer">
-                    <div className="relative overflow-hidden bg-gray-100 aspect-square">
-                      <img
-                        src={getImageUrl(accessory.primary_image)}
-                        alt={accessory.name}
-                        onError={handleImageError}
-                        className="w-full h-full object-contain p-2 md:p-4 group-hover:scale-105 transition-transform duration-500"
-                        loading="lazy"
-                      />
-                      {accessory.category && (
-                        <div className="absolute top-1.5 right-1.5 md:top-4 md:right-4">
-                          <div className="bg-brand-orange text-white px-1.5 py-0.5 md:px-4 md:py-2 text-[9px] md:text-sm font-black group-hover:bg-white group-hover:text-black transition-all duration-300 font-heading tracking-wider diagonal-cut">
-                            {accessory.category}
-                          </div>
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="p-2.5 sm:p-4 md:p-6">
-                      <h3 className="text-xs sm:text-base md:text-3xl font-black mb-0.5 md:mb-2 font-heading tracking-wide text-gray-900 line-clamp-1 md:line-clamp-none">
-                        {accessory.name}
-                      </h3>
-                      <div className="flex items-center gap-2 text-gray-600">
-                        <span className="font-bold text-[10px] sm:text-sm md:text-lg">{accessory.brand}</span>
-                      </div>
-                    </div>
-                  </Link>
-
-                  <div className="px-2.5 pb-2.5 sm:px-4 sm:pb-4 md:px-6 md:pb-6 mt-auto">
-                    <button
-                      onClick={() => {
-                        const message = getProductInquiryMessage(accessory.name, accessory.brand);
-                        openWhatsApp(message);
-                      }}
-                      className="btn-primary w-full text-center block hover:scale-105 transition-all duration-300 diagonal-cut text-[10px] sm:text-xs md:text-base py-1.5 sm:py-2 md:py-3"
-                    >
-                      {t('home.inquireNow')}
-                    </button>
-                  </div>
-                </div>
-              ))
-            ) : (
-              <div className="w-full col-span-full text-center py-20">
-                <p className="text-gray-600 text-xl">{t('home.loadingAccessories')}</p>
-              </div>
-            )}
-          </div>
-
-          <div className="text-center mt-8 md:mt-16">
-            <Link
-              to="/accessories"
-              className="bg-brand-orange text-white font-black px-6 py-3 md:px-12 md:py-5 text-sm md:text-xl hover:bg-white hover:text-black border-2 md:border-4 border-brand-orange hover:scale-105 transition-all duration-300 inline-flex items-center gap-2 md:gap-4 font-heading tracking-widest diagonal-cut"
-            >
-              <span>{t('home.viewAllAccessories')}</span>
-              <ArrowRight className="h-6 w-6" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-
-      {/* Featured Oils */}
-      <section className="py-12 md:py-32 px-4 md:px-6 text-gray-900 bg-white geometric-bg">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12 md:mb-20">
-            <div className="w-24 md:w-48 h-1 bg-brand-orange mx-auto mb-6 md:mb-8"></div>
-            <h2 className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-4 md:mb-6 tracking-wider leading-tight text-gray-900">
-              Premium Oils & Lubricants
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 md:gap-6 lg:gap-8">
-            {loading ? (
-              <div className="w-full col-span-full py-12 flex justify-center">
-                <LoadingLogo size="large" />
-              </div>
-            ) : hasError ? (
-              <div className="w-full col-span-full text-center py-20">
-                <p className="text-gray-600 text-xl">
-                  Unable to load oils. Please try again later.
-                </p>
-              </div>
-            ) : featuredOils.length > 0 ? (
-              featuredOils.map((oil, index) => (
-                <div
-                  key={oil.id}
-                  className="group p-2.5 sm:p-4 md:p-8 card-hover bg-white transition-all duration-300 border md:border-4 border-gray-200 md:border-transparent hover:border-gray-300 diagonal-cut flex flex-col overflow-hidden"
-                  style={{ animationDelay: `${index * 100}ms` }}
-                >
-                  <div className="relative overflow-hidden mb-2 md:mb-6 aspect-square bg-gray-50 flex items-center justify-center">
-                    <img
-                      src={getImageUrl(oil.primary_image)}
-                      alt={oil.name}
-                      onError={handleImageError}
-                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 p-1.5 md:p-2"
-                      loading="lazy"
-                    />
-                    <div className="absolute top-1.5 right-1.5 md:top-4 md:right-4">
-                      <div className="bg-brand-orange text-white px-1.5 py-0.5 md:px-4 md:py-2 text-[9px] md:text-sm font-black group-hover:bg-white group-hover:text-black transition-all duration-300 font-heading tracking-wider diagonal-cut">
-                        {oil.category || oil.brand}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col flex-1 space-y-1.5 md:space-y-4">
-                    <div className="flex-1">
-                      <h3 className="text-xs sm:text-base md:text-3xl font-black mb-0.5 md:mb-3 font-heading tracking-wide text-gray-900 line-clamp-1 md:line-clamp-none">
-                        {oil.name}
-                      </h3>
-                      <div className="flex items-center gap-2 text-gray-600 mb-1 md:mb-4">
-                        <span className="font-bold text-[10px] sm:text-sm md:text-lg">{oil.brand}</span>
-                      </div>
-                    </div>
-
-                    <button
-                      onClick={() => {
-                        const message = getProductInquiryMessage(oil.name, oil.brand);
-                        openWhatsApp(message);
-                      }}
-                      className="btn-primary w-full text-center block hover:scale-105 transition-all duration-300 diagonal-cut text-[10px] sm:text-xs md:text-base py-1.5 sm:py-2 md:py-3 mt-auto"
-                    >
-                      {t('home.inquireNow')}
-                    </button>
-                  </div>
-                </div>
-              ))
-            ) : (
-              <div className="w-full col-span-full text-center py-20">
-                <p className="text-gray-600 text-xl">{t('home.comingSoon')}</p>
-              </div>
-            )}
-          </div>
-
-          <div className="text-center mt-8 md:mt-16">
-            <Link
-              to="/oils"
-              className="bg-brand-orange text-white font-black px-6 py-3 md:px-12 md:py-5 text-sm md:text-xl hover:bg-white hover:text-black border-2 md:border-4 border-brand-orange hover:scale-105 transition-all duration-300 inline-flex items-center gap-2 md:gap-4 font-heading tracking-widest diagonal-cut"
-            >
-              <span>View All Oils</span>
-              <ArrowRight className="h-6 w-6" />
+              <ArrowRight className="h-4 w-4 md:h-5 md:w-5" />
             </Link>
           </div>
         </div>
       </section>
 
       {/* Call to Action */}
-      <section className="py-20 md:py-32 px-6 text-gray-900 relative overflow-hidden bg-gray-50 geometric-bg border-y border-gray-100">
-        <div className="relative max-w-4xl mx-auto text-center">
-          <h2 className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-6 md:mb-8 tracking-wider text-gray-900 leading-tight">
+      <section className="py-12 md:py-24 px-4 sm:px-6 text-gray-900 relative overflow-hidden bg-gray-50 border-y border-gray-100">
+        <div className="relative max-w-3xl mx-auto text-center">
+          <h2 className="font-display text-2xl sm:text-4xl md:text-5xl font-black mb-3 md:mb-6 tracking-tight text-gray-900 leading-tight">
             {t('home.readyToDrive')}
           </h2>
-          <p className="text-lg md:text-3xl mb-8 md:mb-12 text-gray-600 leading-relaxed font-bold font-heading">
+          <p className="text-sm sm:text-lg md:text-xl mb-6 md:mb-10 text-gray-600 leading-relaxed font-semibold font-heading">
             {t('home.readySubtitle')}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <Link to="/contact" className="bg-brand-orange text-white font-black px-12 py-5 text-xl hover:bg-white hover:text-black border-4 border-brand-orange hover:scale-105 transition-all duration-300 font-heading tracking-widest diagonal-cut">
+          <div className="grid grid-cols-2 sm:flex sm:justify-center gap-3 sm:gap-4 max-w-md sm:max-w-none mx-auto">
+            <Link to="/contact" className="bg-red-600 text-white font-bold px-5 py-3 sm:px-9 sm:py-4 text-xs sm:text-base hover:bg-red-700 transition-colors font-heading text-center">
               {t('home.getStarted')}
             </Link>
             <button
               onClick={() => {
-                const message = "Hi! I'm interested in your automotive. Can you help me find the perfect vehicle?";
-                window.open(`https://wa.me/96170994538?text=${encodeURIComponent(message)}`, '_blank');
+                const message = "Hi! I'm interested in your motorcycles. Can you help me find the right bike?";
+                window.open(`https://wa.me/96176666686?text=${encodeURIComponent(message)}`, '_blank');
               }}
-              className="btn-secondary hover:scale-105 transition-all duration-300 diagonal-cut"
+              className="bg-white border-2 border-gray-900 text-gray-900 font-bold px-5 py-3 sm:px-9 sm:py-4 text-xs sm:text-base hover:border-red-600 hover:text-red-600 transition-colors font-heading text-center"
             >
               {t('home.whatsappUs')}
             </button>

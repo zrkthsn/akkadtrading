@@ -16,9 +16,9 @@ const getBadgeStyle = (badge: string) => {
     return 'bg-violet-600 text-white shadow-violet-300/60';
   }
   if (lower.includes('vintage')) {
-    return 'bg-amber-800 text-amber-100 shadow-amber-900/40';
+    return 'bg-red-800 text-red-100 shadow-amber-900/40';
   }
-  return 'bg-amber-500 text-black shadow-sm';
+  return 'bg-red-500 text-black shadow-sm';
 };
 
 const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'grid' }) => {
@@ -84,7 +84,7 @@ const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'gri
             </div>
             <div className="flex items-center gap-1.5">
               <span className="text-[7px] md:text-[8px] uppercase font-bold text-gray-400">Stat</span>
-              <span className={`text-[9px] md:text-xs font-black italic uppercase ${vehicle.availability === 'available' ? 'text-green-600' : 'text-orange-600'}`}>
+              <span className={`text-[9px] md:text-xs font-black italic uppercase ${vehicle.availability === 'available' ? 'text-green-600' : 'text-red-600'}`}>
                 {vehicle.availability}
               </span>
             </div>
@@ -97,14 +97,14 @@ const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'gri
     );
   }
 
-  // Grid layout (matching the provided design)
+  // Grid layout (sharp & borderless on website background)
   return (
     <Link
       to={`/vehicle/${vehicle.id}`}
-      className="group card-hover transition-all duration-300 flex flex-col w-full bg-white border border-gray-200 rounded overflow-hidden shadow-sm hover:shadow-md"
+      className="group transition-all duration-300 flex flex-col w-full bg-transparent"
       style={{ animationDelay: `${index * 80}ms` }}
     >
-      <div className="relative w-full aspect-square md:aspect-[4/3] overflow-hidden bg-white flex items-center justify-center border-b border-gray-100 p-4">
+      <div className="relative w-full aspect-[3/4] overflow-hidden bg-transparent flex items-center justify-center">
         <LazyImage
             id={vehicle.id}
             fetcher={automotiveService.fetchVehicleImage}
@@ -114,7 +114,7 @@ const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'gri
           />
         <div className="absolute top-2 left-2 z-10 flex gap-1">
           {vehicle.badge && (
-            <span className={`px-1.5 py-0.5 rounded text-[8px] font-extrabold uppercase italic tracking-wider shadow-sm ${getBadgeStyle(vehicle.badge)}`}>
+            <span className={`px-1.5 py-0.5 text-[8px] font-extrabold uppercase tracking-wider ${getBadgeStyle(vehicle.badge)}`}>
               {vehicle.badge}
             </span>
           )}
@@ -126,23 +126,23 @@ const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, index, layout = 'gri
         )}
       </div>
 
-      <div className="px-3 py-3 md:px-4 md:py-4 flex flex-col flex-1 bg-white">
+      <div className="pt-2.5 pb-2 flex flex-col flex-1 bg-transparent">
         <div className="mb-0 flex-1 flex flex-col justify-start">
-          <div className="text-gray-400 font-bold italic uppercase tracking-wider text-[8px] md:text-xs mb-0.5 line-clamp-1">
+          <div className="text-gray-400 font-bold uppercase tracking-wider text-[10px] md:text-xs mb-0.5 line-clamp-1">
             {vehicle.brand}
           </div>
-          <h3 className="text-black font-black italic uppercase text-sm md:text-lg leading-tight mb-1 line-clamp-2 transition-colors group-hover:text-brand-orange">
+          <h3 className="text-black font-black uppercase text-sm md:text-lg leading-tight mb-1 line-clamp-2 transition-colors group-hover:text-brand-orange">
             {vehicle.model}
           </h3>
 
           {vehicle.show_price && vehicle.price > 0 && (
-            <div className="text-brand-orange font-black italic text-sm md:text-lg mb-2">
+            <div className="text-brand-orange font-black text-sm md:text-lg mb-2">
               ${vehicle.price.toLocaleString()}
             </div>
           )}
         </div>
         <div className="flex items-center justify-between mt-auto">
-          <span className="text-black font-bold italic text-sm md:text-base">{vehicle.year}</span>
+          <span className="text-black font-bold text-xs md:text-base">{vehicle.year}</span>
           <span className="text-brand-orange font-bold text-lg group-hover:translate-x-1 transition-transform">→</span>
         </div>
       </div>

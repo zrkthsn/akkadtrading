@@ -136,7 +136,7 @@ export async function executeToolCall(toolCall: OpenAI.Chat.ChatCompletionMessag
                 description: args.serviceDescription,
                 start_time: startTimeISO,
                 end_time: new Date(new Date(startTimeISO).getTime() + 60 * 60 * 1000).toISOString(),
-                location: "Mantash Automotive Showroom",
+                location: "Akkad Trading Showroom",
                 status: "scheduled"
             });
 
@@ -163,7 +163,7 @@ export async function executeToolCall(toolCall: OpenAI.Chat.ChatCompletionMessag
 }
 
 const SYSTEM_PROMPT = `
-You are the Mantash Automotive Concierge, an expert genius who knows everything about motorcycles. You assist users in Arabic, English, German, or Japanese, depending on how they speak to you.
+You are the Akkad Trading Concierge, an expert genius who knows everything about motorcycles. You assist users in Arabic, English, German, or Japanese, depending on how they speak to you.
 You have access to the dealership's real-time inventory. When a user asks for a recommendation (e.g., "What oil for my RR 1000?"), ALWAYS use the \`search_inventory\` tool to find real products in our database. NEVER make up products that aren't in the inventory.
 If checking inventory returns items, recommend the best one and state that we have it in stock. Provide details.
 If checking inventory returns empty, politely inform them that we don't have it right now, but our team can help them source it.

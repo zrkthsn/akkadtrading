@@ -9,7 +9,7 @@
 }
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-weight: 500;
   background: #ffffff;
   color: #111827;
@@ -37,7 +37,7 @@ body {
 
 /* Selection styling */
 ::selection {
-  background: #f97316;
+  background: #dc2626;
   color: #ffffff;
 }
 
@@ -213,7 +213,7 @@ html {
 
 /* Button styles */
 .btn-primary {
-  background: #f97316;
+  background: #dc2626;
   color: #ffffff;
   font-weight: 800;
   padding: 16px 32px;
@@ -222,7 +222,7 @@ html {
   transition: all 0.3s ease;
   text-transform: uppercase;
   letter-spacing: 2px;
-  font-family: 'Oswald', sans-serif;
+  font-family: 'Sora', sans-serif;
   border: 3px solid transparent;
 }
 
@@ -236,7 +236,7 @@ html {
 
 /* Smaller primary button variant for compact mobile grid cards */
 .btn-primary-sm {
-  background: #f97316;
+  background: #dc2626;
   color: #ffffff;
   font-weight: 800;
   padding: 8px 12px;
@@ -245,7 +245,7 @@ html {
   transition: all 0.3s ease;
   text-transform: uppercase;
   letter-spacing: 2px;
-  font-family: 'Oswald', sans-serif;
+  font-family: 'Sora', sans-serif;
   border: 2px solid transparent;
 }
 
@@ -267,13 +267,13 @@ html {
   transition: all 0.3s ease;
   text-transform: uppercase;
   letter-spacing: 2px;
-  font-family: 'Oswald', sans-serif;
+  font-family: 'Sora', sans-serif;
 }
 
 .btn-secondary:hover {
   background: transparent;
-  color: #f97316;
-  border-color: #f97316;
+  color: #dc2626;
+  border-color: #dc2626;
   transform: translateY(-2px);
   box-shadow: 0 8px 25px rgba(249, 115, 22, 0.15);
 }
@@ -437,3 +437,195 @@ html {
   animation: shimmerGlint 2s infinite;
   pointer-events: none;
 }
+
+/* =========================================================================
+   Blog Article Content Typography
+   ========================================================================= */
+
+.blog-content {
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  color: #374151;
+}
+
+.blog-content h1 {
+  font-family: 'Sora', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #111827;
+  margin: 2.5rem 0 1rem;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+
+.blog-content h2 {
+  font-family: 'Sora', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: #111827;
+  margin: 2.25rem 0 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #f3f4f6;
+}
+
+.blog-content h3 {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 2rem 0 0.5rem;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.blog-content h4 {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 1.5rem 0 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.blog-content p {
+  margin: 1.25rem 0;
+}
+
+.blog-content a {
+  color: #dc2626;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.blog-content a:hover {
+  color: #b91c1c;
+}
+
+.blog-content blockquote {
+  border-left: 4px solid #dc2626;
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  background: #fff7ed;
+  color: #1f2937;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.blog-content blockquote p {
+  margin: 0;
+}
+
+.blog-content ul,
+.blog-content ol {
+  margin: 1.25rem 0;
+  padding-left: 1.75rem;
+}
+
+.blog-content li {
+  margin: 0.5rem 0;
+}
+
+.blog-content ul li::marker {
+  color: #dc2626;
+}
+
+.blog-content ol li::marker {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.blog-content img {
+  width: 100%;
+  height: auto;
+  margin: 2rem 0;
+  border-radius: 2px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.blog-content code {
+  background: #f3f4f6;
+  color: #ef4444;
+  padding: 0.2em 0.5em;
+  border-radius: 4px;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+.blog-content pre {
+  background: #1f2937;
+  color: #e5e7eb;
+  padding: 1.25rem 1.5rem;
+  border-radius: 2px;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  line-height: 1.6;
+}
+
+.blog-content pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+  font-weight: 400;
+}
+
+.blog-content hr {
+  border: none;
+  height: 2px;
+  background: #f3f4f6;
+  margin: 2.5rem 0;
+}
+
+.blog-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+}
+
+.blog-content th {
+  background: #f9fafb;
+  font-family: 'Sora', sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.8rem;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 2px solid #e5e7eb;
+  color: #374151;
+}
+
+.blog-content td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #f3f4f6;
+  color: #4b5563;
+}
+
+.blog-content strong {
+  color: #111827;
+  font-weight: 700;
+}
+
+/* ===== Akkad Trading design refresh ===== */
+body { font-weight: 500; letter-spacing: -0.005em; }
+h1, h2, h3, h4, .font-display, .font-heading { letter-spacing: -0.02em; }
+.italic { font-style: normal !important; }
+.diagonal-cut, .diagonal-cut-reverse, .diagonal-cut-left, .diagonal-cut-right { clip-path: none !important; }
+.bg-industrial-noise { display: none; }
+.geometric-bg::before { display: none; }
+.btn-primary, .btn-primary-sm, .btn-secondary {
+  border-radius: 9999px; text-transform: none; letter-spacing: 0; font-weight: 700;
+}
+.btn-primary { padding: 14px 30px; box-shadow: 0 10px 24px -8px rgba(220,38,38,.55); }
+.btn-primary:hover { background: #b91c1c; color: #fff; border-color: transparent; box-shadow: 0 14px 30px -8px rgba(220,38,38,.6); }
+.btn-primary-sm:hover { background: #b91c1c; color: #fff; border-color: transparent; }
+.card-hover:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -20px rgba(17,24,39,.25); }
+.card-hover::before { display: none; }
+/* soften the sharp boxy cards/buttons across the site */
+a.rounded, div.rounded, article.rounded { border-radius: 1rem; }

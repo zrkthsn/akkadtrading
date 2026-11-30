@@ -8,6 +8,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import RequestVehicleModal from '../components/RequestVehicleModal';
 import LoadingLogo from '../components/LoadingLogo';
 import VehicleCard from '../components/VehicleCard';
+import SEO from '../components/SEO';
 
 const InventoryPage: React.FC = () => {
   const { t } = useLanguage();
@@ -94,8 +95,43 @@ const InventoryPage: React.FC = () => {
     }
   }, [searchTerm, selectedBrand, selectedStyle, vehicles]);
 
+  const inventorySchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Motorcycle Inventory | Akkad Trading',
+    description: 'Browse available motorcycles, scooters, sportbikes, and custom bikes in Lebanon with worldwide export support.',
+    url: 'https://akkadtrading.com/inventory',
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: vehicles.length,
+      itemListElement: vehicles.slice(0, 20).map((v, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'Vehicle',
+          name: `${v.year ? v.year + ' ' : ''}${v.brand} ${v.model}`,
+          url: `https://akkadtrading.com/automotive/${v.id}`,
+          image: v.images && v.images.length > 0 ? v.images[0] : 'https://akkadtrading.com/social-preview.png',
+          offers: {
+            '@type': 'Offer',
+            priceCurrency: 'USD',
+            price: v.price || '0',
+            availability: v.status === 'sold' ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
+          }
+        }
+      }))
+    }
+  };
+
   return (
     <div className="bg-white text-gray-900 min-h-screen pt-20 flex flex-col">
+      <SEO
+        title="Motorcycle Inventory | Buy Bikes & Scooters in Lebanon"
+        description="Browse our showroom inventory of premium motorcycles in Lebanon. Sportbikes, naked bikes, scooters, SYM SHEX 125, and custom builds with global export."
+        keywords="buy motorcycle Lebanon, motorcycles for sale Tripoli, SYM SHEX Lebanon, sportbikes Lebanon, used motorcycles Tripoli, motorcycle dealer Lebanon"
+        url="/inventory"
+        schema={inventorySchema}
+      />
       <div className="flex flex-1">
         <InventorySidebar
           searchTerm={searchTerm}
@@ -126,18 +162,18 @@ const InventoryPage: React.FC = () => {
         />
 
         <div className="flex-1 w-full">
-          <div className="sticky top-20 z-30 px-6 py-4 bg-white border-b border-gray-200">
-            <div className="flex items-center justify-between">
+          <div className="sticky top-20 z-30 px-3 sm:px-6 py-2.5 sm:py-4 bg-white border-b border-gray-200">
+            <div className="flex items-center justify-between gap-2">
               <button
                 onClick={() => setSidebarOpen(!sidebarOpen)}
-                className="flex items-center gap-2 px-4 py-3 border border-gray-200 text-gray-900 hover:bg-gray-50 hover:text-brand-orange transition-all duration-300 font-semibold rounded-sm"
+                className="flex items-center gap-1.5 px-3 py-2 sm:px-4 sm:py-3 border border-gray-200 text-xs sm:text-sm text-gray-900 hover:bg-gray-50 hover:text-brand-orange transition-all duration-300 font-semibold rounded-sm shrink-0"
               >
-                <Filter className="h-5 w-5" />
+                <Filter className="h-4 w-4 sm:h-5 sm:w-5" />
                 <span className="hidden md:inline">{sidebarOpen ? 'Hide Filters' : 'Show Filters'}</span>
                 <span className="md:hidden">{t('common.filter')}</span>
               </button>
 
-              <div className="flex-1 mx-4 max-w-xl">
+              <div className="flex-1 max-w-xl">
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                   <input
@@ -145,22 +181,22 @@ const InventoryPage: React.FC = () => {
                     placeholder={t('common.searchPlaceholder')}
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="w-full bg-gray-50 border border-gray-200 pl-10 pr-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all duration-300 rounded-sm"
+                    className="w-full bg-gray-50 border border-gray-200 pl-9 pr-3 py-2 text-xs sm:text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all duration-300 rounded-sm"
                   />
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 ml-auto shrink-0">
+              <div className="flex items-center gap-1 ml-auto shrink-0">
                 <button
                   onClick={() => setViewMode('compact')}
-                  className={`p-2 rounded-sm transition-all duration-200 ${viewMode === 'compact' ? 'bg-brand-orange text-white' : 'text-gray-400 hover:text-gray-600 hover:bg-gray-50'}`}
+                  className={`p-1.5 sm:p-2 rounded-sm transition-all duration-200 ${viewMode === 'compact' ? 'bg-brand-orange text-white' : 'text-gray-400 hover:text-gray-600 hover:bg-gray-50'}`}
                   title="Compact view"
                 >
                   <LayoutList className="h-4 w-4" />
                 </button>
                 <button
                   onClick={() => setViewMode('grid')}
-                  className={`p-2 rounded-sm transition-all duration-200 ${viewMode === 'grid' ? 'bg-brand-orange text-white' : 'text-gray-400 hover:text-gray-600 hover:bg-gray-50'}`}
+                  className={`p-1.5 sm:p-2 rounded-sm transition-all duration-200 ${viewMode === 'grid' ? 'bg-brand-orange text-white' : 'text-gray-400 hover:text-gray-600 hover:bg-gray-50'}`}
                   title="Grid view"
                 >
                   <LayoutGrid className="h-4 w-4" />
@@ -169,7 +205,7 @@ const InventoryPage: React.FC = () => {
             </div>
           </div>
 
-          <section ref={resultsRef} className="py-8 px-6 bg-gray-50">
+          <section ref={resultsRef} className="py-5 px-3 sm:py-8 sm:px-6 bg-white">
             <div className="max-w-7xl mx-auto">
               {loading ? (
                 <div className="flex justify-center py-20">
@@ -196,7 +232,7 @@ const InventoryPage: React.FC = () => {
                   ) : (
                     <>
                       {/* MOBILE: Compact 2-column grid */}
-                      <div className="grid grid-cols-2 gap-1.5 md:gap-4 auto-rows-fr md:hidden">
+                      <div className="grid grid-cols-2 gap-3 auto-rows-fr md:hidden">
                         {filteredVehicles.map((vehicle, index) => (
                            <VehicleCard key={vehicle.id} vehicle={vehicle} index={index} layout="grid" />
                         ))}
@@ -262,7 +298,7 @@ const InventoryPage: React.FC = () => {
                   onClick={() => {
                     const message = "Hi! I'm looking for a specific automotive. Can you help me find it or import it?";
                     const encodedMessage = encodeURIComponent(message);
-                    const whatsappUrl = `https://wa.me/96170994538?text=${encodedMessage}`;
+                    const whatsappUrl = `https://wa.me/96176666686?text=${encodedMessage}`;
                     window.open(whatsappUrl, '_blank');
                   }}
                   className="btn-secondary hover:scale-105 transition-all duration-300"

@@ -1,39 +1,120 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- 1. Homepage -->
   <url>
-    <loc>https://mantashautomotives.com/</loc>
-    <lastmod>2024-03-23</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://akkadtrading.com/</loc>
+    <lastmod>2026-09-11</lastmod>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://akkadtrading.com/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://akkadtrading.com/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://akkadtrading.com/" />
   </url>
+
+  <!-- 2. Motorcycle Inventory -->
   <url>
-    <loc>https://mantashautomotives.com/inventory</loc>
-    <lastmod>2024-03-23</lastmod>
+    <loc>https://akkadtrading.com/inventory</loc>
+    <lastmod>2026-09-11</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.8</priority>
+    <priority>0.95</priority>
   </url>
+
+  <!-- 3. SYM SHEX 125 Feature Page -->
   <url>
-    <loc>https://mantashautomotives.com/accessories</loc>
-    <lastmod>2024-03-23</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
+    <loc>https://akkadtrading.com/sym</loc>
+    <lastmod>2026-09-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
   </url>
+
+  <!-- 4. Arrow Exhausts Portal -->
   <url>
-    <loc>https://mantashautomotives.com/parts</loc>
-    <lastmod>2024-03-23</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
+    <loc>https://akkadtrading.com/arrow</loc>
+    <lastmod>2026-09-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
   </url>
+
+  <!-- 5. Motul High-Performance Oils & Fluids -->
   <url>
-    <loc>https://mantashautomotives.com/about</loc>
-    <lastmod>2024-03-21</lastmod>
+    <loc>https://akkadtrading.com/oils</loc>
+    <lastmod>2026-09-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- 6. Accessories & Riding Gear -->
+  <url>
+    <loc>https://akkadtrading.com/accessories</loc>
+    <lastmod>2026-09-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- 7. Spare Parts & Components -->
+  <url>
+    <loc>https://akkadtrading.com/parts</loc>
+    <lastmod>2026-09-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- 8. Restoration Workshop -->
+  <url>
+    <loc>https://akkadtrading.com/restoration</loc>
+    <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.80</priority>
   </url>
+
+  <!-- 9. Editorial Blog & Buying Guides -->
   <url>
-    <loc>https://mantashautomotives.com/contact</loc>
-    <lastmod>2024-03-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <loc>https://akkadtrading.com/blog</loc>
+    <lastmod>2026-09-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
   </url>
+
+  <!-- 10. Live Motorcycle News & Official Brands Hub -->
+  <url>
+    <loc>https://akkadtrading.com/news</loc>
+    <lastmod>2026-09-11</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- 11. Brands Directory -->
+  <url>
+    <loc>https://akkadtrading.com/brands</loc>
+    <lastmod>2026-09-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- 12. Service & Test Ride Booking -->
+  <url>
+    <loc>https://akkadtrading.com/booking</loc>
+    <lastmod>2026-09-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <!-- 13. About Us -->
+  <url>
+    <loc>https://akkadtrading.com/about</loc>
+    <lastmod>2026-09-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+
+  <!-- 14. Contact & Showroom Location -->
+  <url>
+    <loc>https://akkadtrading.com/contact</loc>
+    <lastmod>2026-09-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
 </urlset>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mantash-v5'; // Bumped to force cache clear
+const CACHE_NAME = 'akkad-v5'; // Bumped to force cache clear
 const ASSETS = [
     '/',
     '/index.html',

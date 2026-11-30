@@ -131,3 +131,21 @@ export interface Appointment {
 export type AppointmentInsert = Omit<Appointment, 'id' | 'status' | 'created_at' | 'updated_at'> & {
     status?: 'scheduled' | 'completed' | 'cancelled' | 'no-show';
 };
+
+export interface BlogPost {
+    id: string;
+    title: string;
+    slug: string;
+    excerpt: string | null;
+    content: string | null;
+    cover_image: string | null;
+    category: string | null;
+    tags: string[] | null;
+    author: string;
+    status: 'draft' | 'published';
+    published_at: string | null;
+    meta_title: string | null;
+    meta_description: string | null;
+    created_at: string;
+    updated_at: string;
+}

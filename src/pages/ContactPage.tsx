@@ -1,7 +1,10 @@
 import React from 'react';
-import { Phone, MapPin, Clock, Instagram, MessageCircle } from 'lucide-react';
+import { Phone, MapPin, Clock, MessageCircle, Instagram, Facebook, Mail } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import SEO from '../components/SEO';
+
+const INSTAGRAM_URL = 'https://www.instagram.com/akkadtrading_lebanon/?hl=en';
+const FACEBOOK_URL = 'https://www.facebook.com/SymMotorcycles/';
 
 const ContactPage: React.FC = () => {
   const { t } = useLanguage();
@@ -10,118 +13,198 @@ const ContactPage: React.FC = () => {
     {
       icon: Phone,
       title: t('contact.phone'),
-      details: '‪+961 70 994 538‬',
-      action: () => window.open('tel:+96170994538')
+      details: '+961 76 666 686',
+      action: () => window.open('tel:+96176666686'),
     },
     {
       icon: MessageCircle,
       title: t('contact.whatsapp'),
       details: t('contact.whatsappDetail'),
       action: () => {
-        const message = "Hi! I'm interested in your automotive from MANTASH AUTOMOTIVES.";
-        window.open(`https://wa.me/96170994538?text=${encodeURIComponent(message)}`, '_blank');
-      }
+        const message = "Hi! I'm interested in motorcycles from Akkad Trading.";
+        window.open(`https://wa.me/96176666686?text=${encodeURIComponent(message)}`, '_blank');
+      },
     },
     {
       icon: Instagram,
-      title: t('contact.instagram'),
-      details: '@mantashmotorcycles',
-      action: () => window.open('https://www.instagram.com/mantashmotorcycles/', '_blank')
+      title: 'Instagram',
+      details: '@akkadtrading_lebanon',
+      action: () => window.open(INSTAGRAM_URL, '_blank', 'noopener,noreferrer'),
     },
     {
-      icon: MapPin,
-      title: t('contact.location'),
-      details: 'Haret Hreik, Beirut',
-      action: () => window.open('https://maps.app.goo.gl/zSPvupVPmiZwTgZSA', '_blank')
-    }
+      icon: Facebook,
+      title: 'Facebook',
+      details: 'SYM Motorcycles',
+      action: () => window.open(FACEBOOK_URL, '_blank', 'noopener,noreferrer'),
+    },
   ];
+
+  const contactSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: 'Contact Akkad Trading',
+    description:
+      'Get in touch with Akkad Trading on Mitein Street, Tripoli, Lebanon — Official SYM Agent in Lebanon. WhatsApp: +961 76 666 686.',
+    url: 'https://akkadtrading.com/contact',
+    mainEntity: {
+      '@type': 'MotorcycleDealer',
+      name: 'Akkad Trading',
+      telephone: '+96176666686',
+      email: 'akkadsixstars@hotmail.com',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Mitein Street',
+        addressLocality: 'Tripoli',
+        addressCountry: 'LB',
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: 34.4367,
+        longitude: 35.8497,
+      },
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+          opens: '08:00',
+          closes: '16:00',
+        },
+      ],
+      sameAs: [
+        'https://wa.me/96176666686',
+        INSTAGRAM_URL,
+        FACEBOOK_URL,
+      ],
+    },
+  };
 
   return (
     <div className="bg-white text-gray-900 min-h-screen pt-20">
       <SEO
-        title="Contact Us"
-        description="Get in touch with MANTASH AUTOMOTIVES in Beirut. Visit our showroom or contact us via WhatsApp."
+        title="Contact Us | Akkad Trading — Official SYM Agent in Lebanon"
+        description="Visit Akkad Trading showroom on Mitein Street, Tripoli, Lebanon or contact us on WhatsApp (+961 76 666 686), Instagram, and Facebook."
+        keywords="Akkad Trading contact, SYM agent Lebanon contact, motorcycle showroom Tripoli, Mitein Street motorcycles, WhatsApp +961 76 666 686"
         url="/contact"
+        schema={contactSchema}
       />
-      {/* Hero Section */}
-      <section className="py-24 md:py-32 px-6 text-center relative overflow-hidden bg-white geometric-bg">
-        <div className="relative max-w-4xl mx-auto">
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 md:mb-8 animate-slide-up text-gray-900">
+
+      {/* Header */}
+      <section className="py-12 md:py-20 px-4 sm:px-6 text-center bg-white border-b border-gray-100">
+        <div className="max-w-3xl mx-auto">
+          <div className="w-16 h-1 bg-red-600 mx-auto mb-4" />
+          <h1 className="font-display text-3xl sm:text-5xl md:text-6xl font-black mb-3 sm:mb-5 text-gray-950">
             {t('contact.title')}
           </h1>
-          <p className="text-lg md:text-2xl text-gray-600 mb-8 md:mb-12 animate-slide-up delay-300 leading-relaxed">
+          <p className="text-sm sm:text-lg md:text-xl text-gray-600 leading-relaxed">
             {t('contact.subtitle')}
           </p>
         </div>
       </section>
 
-      {/* Contact Methods */}
-      <section className="py-20 px-6 text-gray-900 bg-gray-50 border-y border-gray-100 geometric-bg">
+      {/* Contact Methods & Socials */}
+      <section className="py-10 md:py-16 px-4 sm:px-6 text-gray-900 bg-white">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {contactMethods.map((method, index) => (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+            {contactMethods.map(method => (
               <button
                 key={method.title}
+                type="button"
                 onClick={method.action}
-                className="border border-gray-200 bg-white p-8 text-center group hover:shadow-md hover:border-brand-orange transition-all duration-300 rounded-sm"
-                style={{ animationDelay: `${index * 150}ms` }}
+                className="border border-gray-200 bg-white p-5 sm:p-8 text-center group hover:border-red-600 transition-all duration-200"
               >
-                <div className="w-16 h-16 mx-auto mb-6 flex items-center justify-center transition-all duration-300">
-                  <method.icon className="h-8 w-8 text-brand-orange group-hover:scale-110 transition-transform" />
+                <div className="w-11 h-11 sm:w-14 sm:h-14 mx-auto mb-3 sm:mb-5 flex items-center justify-center rounded-full bg-red-50 text-red-600 group-hover:bg-red-600 group-hover:text-white transition-colors">
+                  <method.icon className="h-5 w-5 sm:h-6 sm:w-6" />
                 </div>
-                <h3 className="text-xl font-bold mb-2 text-gray-900">{method.title}</h3>
-                <p className="text-gray-500 text-sm">{method.details}</p>
+                <h3 className="text-sm sm:text-lg font-extrabold mb-1 text-gray-900">{method.title}</h3>
+                <p className="text-gray-500 text-xs sm:text-sm break-all">{method.details}</p>
               </button>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Map & Info */}
-      <section className="py-32 px-6 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="max-w-4xl mx-auto">
-            <div className="space-y-8 animate-slide-up">
-              <div className="overflow-hidden">
-                <div className="h-80 relative">
-                  <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3313.4030938000906!2d35.5204869!3d33.8535011!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151f17785fe679b1%3A0xa0d04221ced0db5!2sMantash%20Motorcycles!5e0!3m2!1sar!2slb!4v1771974836399!5m2!1sar!2slb"
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    title="Location"
-                  />
+      {/* Map & Showroom Info */}
+      <section className="py-10 md:py-16 px-4 sm:px-6 bg-gray-50 border-t border-gray-100">
+        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-6 md:gap-8 items-stretch">
+          <div className="border border-gray-200 bg-white p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <h2 className="font-display text-2xl sm:text-3xl font-black mb-6 text-gray-950">
+                {t('contact.visitShowroom')}
+              </h2>
+              <div className="space-y-4 text-sm sm:text-base">
+                <div className="flex items-start gap-3">
+                  <MapPin className="h-5 w-5 text-red-600 mt-0.5 shrink-0" />
+                  <div>
+                    <div className="font-bold text-gray-900">{t('contact.address')}</div>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=CRRQ%2BW4C+Tripoli+Lebanon"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-gray-600 hover:text-red-600 transition-colors"
+                    >
+                      Mitein Street, Tripoli, Lebanon (CRRQ+W4C)
+                    </a>
+                  </div>
                 </div>
-              </div>
 
-              <div className="border border-gray-200 bg-white shadow-sm rounded-sm p-8">
-                <h3 className="font-display text-2xl font-bold mb-6 text-gray-900">{t('contact.visitShowroom')}</h3>
-                <div className="space-y-4">
-                  <div className="flex items-start gap-4">
-                    <MapPin className="h-6 w-6 text-brand-orange mt-1 flex-shrink-0" />
-                    <div>
-                      <div className="font-semibold mb-1 text-gray-900">{t('contact.address')}</div>
-                      <div className="text-gray-600 text-sm">Haret Hreik, Beirut</div>
+                <div className="flex items-start gap-3">
+                  <Phone className="h-5 w-5 text-red-600 mt-0.5 shrink-0" />
+                  <div>
+                    <div className="font-bold text-gray-900">Phone Numbers</div>
+                    <div className="text-gray-600">
+                      Mobile / WhatsApp:{' '}
+                      <a href="tel:+96176666686" className="font-semibold text-gray-900 hover:text-red-600">
+                        +961 76 666 686
+                      </a>
+                    </div>
+                    <div className="text-gray-600">
+                      Landline:{' '}
+                      <a href="tel:+9616444344" className="font-semibold text-gray-900 hover:text-red-600">
+                        +961 6 444 344
+                      </a>
                     </div>
                   </div>
+                </div>
 
-                  <div className="flex items-start gap-4">
-                    <Clock className="h-6 w-6 text-brand-orange mt-1 flex-shrink-0" />
-                    <div>
-                      <div className="font-semibold mb-1 text-gray-900">{t('contact.hours')}</div>
-                      <div className="text-gray-600 text-sm">
-                        {t('contact.hours.monFri')}<br />
-                        {t('contact.hours.saturday')}<br />
-                        {t('contact.hours.sunday')}
-                      </div>
+                <div className="flex items-start gap-3">
+                  <Mail className="h-5 w-5 text-red-600 mt-0.5 shrink-0" />
+                  <div>
+                    <div className="font-bold text-gray-900">Email</div>
+                    <a
+                      href="mailto:akkadsixstars@hotmail.com"
+                      className="text-gray-600 hover:text-red-600 transition-colors break-all"
+                    >
+                      akkadsixstars@hotmail.com
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <Clock className="h-5 w-5 text-red-600 mt-0.5 shrink-0" />
+                  <div>
+                    <div className="font-bold text-gray-900">{t('contact.hours')}</div>
+                    <div className="text-gray-600">
+                      {t('contact.hours.monFri')}<br />
+                      {t('contact.hours.saturday')}
                     </div>
                   </div>
                 </div>
               </div>
             </div>
+          </div>
+
+          <div className="overflow-hidden border border-gray-200 bg-white min-h-[300px]">
+            <iframe
+              src="https://www.google.com/maps?q=CRRQ%2BW4C%20Tripoli%20Lebanon&output=embed"
+              width="100%"
+              height="100%"
+              className="min-h-[300px]"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Akkad Trading Tripoli Showroom"
+            />
           </div>
         </div>
       </section>

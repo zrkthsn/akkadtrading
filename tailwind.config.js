@@ -4,13 +4,13 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        'sans': ['Inter', 'sans-serif'],
-        'display': ['Bebas Neue', 'sans-serif'],
-        'heading': ['Oswald', 'sans-serif'],
+        'sans': ['Manrope', 'sans-serif'],
+        'display': ['Sora', 'sans-serif'],
+        'heading': ['Sora', 'sans-serif'],
       },
       colors: {
         black: '#000000',
-        'brand-orange': '#f97316',
+        'brand-orange': '#dc2626',
         white: '#ffffff',
         'custom-gray': '#71797E',
         gray: {

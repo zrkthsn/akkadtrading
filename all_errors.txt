@@ -1,5 +1,0 @@
-src/components/AutomotiveForm.tsx(40,22): error TS2345: Argument of type '{ sub_images: string[]; model: string; brand: string; year: number; engine: string; description: string; primary_image: string; availability: string; mileage: number; price: number; }' is not assignable to parameter of type 'Omit<AutomotiveItem, "id" | "created_at" | "updated_at">'.
-  Type '{ sub_images: string[]; model: string; brand: string; year: number; engine: string; description: string; primary_image: string; availability: string; mileage: number; price: number; }' is missing the following properties from type 'Omit<AutomotiveItem, "id" | "created_at" | "updated_at">': specifications, features, warranty, is_featured, and 8 more.
-src/lib/openai.ts(78,54): error TS2339: Property 'function' does not exist on type 'ChatCompletionMessageToolCall'.
-  Property 'function' does not exist on type 'ChatCompletionMessageCustomToolCall'.
-src/pages/PartDetailsPage.tsx(182,75): error TS2339: Property 'category' does not exist on type 'Part'.

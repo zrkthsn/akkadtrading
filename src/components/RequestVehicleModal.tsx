@@ -38,7 +38,7 @@ const RequestVehicleModal: React.FC<RequestVehicleModalProps> = ({
             setTimeout(() => {
                 const message = `Hi! I'm looking for a specific vehicle. Brand: ${formData.brand || 'Any'}, Model: ${formData.model || 'Any'}. ${formData.notes ? `Notes: ${formData.notes}` : ''}`;
                 const encodedMessage = encodeURIComponent(message);
-                const whatsappUrl = `https://wa.me/96170994538?text=${encodedMessage}`;
+                const whatsappUrl = `https://wa.me/96176666686?text=${encodedMessage}`;
                 window.open(whatsappUrl, '_blank');
                 onClose();
                 // Reset state after closing

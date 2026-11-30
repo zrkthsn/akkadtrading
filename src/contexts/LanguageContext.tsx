@@ -14,7 +14,7 @@ const LanguageContext = createContext<LanguageContextType | null>(null);
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const [language, setLanguageState] = useState<Language>(() => {
-        const saved = localStorage.getItem('mantash-language') as Language | null;
+        const saved = localStorage.getItem('akkad-language') as Language | null;
         return saved && ['en', 'ar', 'ja', 'de'].includes(saved) ? saved : 'en';
     });
 
@@ -27,7 +27,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
     const setLanguage = useCallback((lang: Language) => {
         setLanguageState(lang);
-        localStorage.setItem('mantash-language', lang);
+        localStorage.setItem('akkad-language', lang);
     }, []);
 
     const t = useCallback((key: TranslationKey): string => {

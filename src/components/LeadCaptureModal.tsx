@@ -58,7 +58,7 @@ const LeadCaptureModal: React.FC<LeadCaptureModalProps> = ({
             // Short delay before redirecting to WhatsApp
             setTimeout(() => {
                 const encodedMessage = encodeURIComponent(whatsappMessage || `Hi! I'm interested in ${productName}.`);
-                const whatsappUrl = `https://wa.me/96170994538?text=${encodedMessage}`;
+                const whatsappUrl = `https://wa.me/96176666686?text=${encodedMessage}`;
                 window.open(whatsappUrl, '_blank');
                 onClose();
                 // Reset state after closing

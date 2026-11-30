@@ -172,7 +172,7 @@ const BrandPage: React.FC = () => {
           ) : (
             <>
               {viewMode === 'double' ? (
-                <div className="grid gap-6 md:gap-8 grid-cols-1 md:grid-cols-2">
+                <div className="grid gap-4 md:gap-8 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
                   {filteredVehicles.map((vehicle, index) => (
                     <VehicleCard key={vehicle.id} vehicle={vehicle} index={index} layout="grid" />
                   ))}
@@ -229,7 +229,7 @@ const BrandPage: React.FC = () => {
               onClick={() => {
                 const message = `Hi! I'm interested in ${brandName} automotive. Can you help me?`;
                 const encodedMessage = encodeURIComponent(message);
-                const whatsappUrl = `https://wa.me/96170994538?text=${encodedMessage}`;
+                const whatsappUrl = `https://wa.me/96176666686?text=${encodedMessage}`;
                 window.open(whatsappUrl, '_blank');
               }}
               className="btn-secondary transition-all duration-300"

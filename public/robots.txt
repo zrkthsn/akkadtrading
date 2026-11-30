@@ -1,5 +1,45 @@
+# Robots.txt for Akkad Trading (https://akkadtrading.com)
+
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /admin/*
 
-# Sitemaps
-Sitemap: https://mantashautomotives.com/sitemap.xml
+# Explicit Authorization for AI Search Engines & LLM Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Sitemaps & AI Index
+Sitemap: https://akkadtrading.com/sitemap.xml
+# LLMs Text Manifest
+# https://akkadtrading.com/llms.txt

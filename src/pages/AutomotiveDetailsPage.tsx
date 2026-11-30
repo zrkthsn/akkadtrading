@@ -9,8 +9,8 @@ import LoadingLogo from '../components/LoadingLogo';
 const getBadgeStyle = (badge: string) => {
   const lower = badge.toLowerCase();
   if (lower.includes('limited')) return 'bg-violet-600 text-white';
-  if (lower.includes('vintage')) return 'bg-amber-800 text-amber-100';
-  return 'bg-amber-500 text-black';
+  if (lower.includes('vintage')) return 'bg-red-800 text-red-100';
+  return 'bg-red-500 text-black';
 };
 
 const AutomotiveDetailsPage: React.FC = () => {
@@ -193,18 +193,14 @@ const AutomotiveDetailsPage: React.FC = () => {
 
   return (
     <div className="bg-white text-gray-900 min-h-screen pt-20">
-      {productData && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(productData) }}
-        />
-      )}
       <SEO
-        title={`${vehicle.model} (${vehicle.brand})`}
-        description={vehicle.description}
+        title={`${vehicle.year ? vehicle.year + ' ' : ''}${vehicle.brand} ${vehicle.model} for Sale in Lebanon`}
+        description={vehicle.description || `Buy ${vehicle.brand} ${vehicle.model} (${vehicle.year}) in Lebanon from Akkad Trading with worldwide export options.`}
+        keywords={`${vehicle.brand} ${vehicle.model}, buy ${vehicle.brand} Lebanon, motorcycle ${vehicle.model} Tripoli, ${vehicle.style || 'motorcycle'} Lebanon`}
         image={allImages[0] || undefined}
-        url={`/inventory/${vehicle.id}`}
-        type="article"
+        url={`/automotive/${vehicle.id}`}
+        type="product"
+        schema={productData || undefined}
       />
       {/* Header */}
       <section className="py-2 md:py-4 px-6 bg-white shrink-0">
@@ -239,7 +235,7 @@ const AutomotiveDetailsPage: React.FC = () => {
                     src={allImages[currentImageIndex]}
                     alt={vehicle.model}
                     onError={handleImageError}
-                    className="w-full aspect-[4/3] md:aspect-auto md:h-[400px] object-contain md:object-cover bg-gray-100 transition-all duration-700 hover:scale-105"
+                    className="w-full aspect-[3/4] max-h-[560px] object-contain bg-transparent transition-all duration-700"
                   />
                 )}
                 
@@ -304,7 +300,7 @@ const AutomotiveDetailsPage: React.FC = () => {
                         src={image}
                         alt={`${vehicle.model} view ${index + 1}`}
                         onError={handleImageError}
-                        className="w-full h-20 object-cover"
+                        className="w-full aspect-[3/4] object-contain bg-transparent"
                       />
                     </button>
                   ))}
@@ -317,7 +313,7 @@ const AutomotiveDetailsPage: React.FC = () => {
                   onClick={() => {
                     const currentUrl = window.location.href;
                     const message = `Hi! I'm interested in the ${vehicle.model} (${vehicle.brand} ${vehicle.year}). Could you please provide me with more details about this automotive, including pricing and availability?\n\nYou can view the vehicle here: ${currentUrl}`;
-                    window.open(`https://wa.me/96170994538?text=${encodeURIComponent(message)}`, '_blank');
+                    window.open(`https://wa.me/96176666686?text=${encodeURIComponent(message)}`, '_blank');
                   }}
                   className="btn-primary w-full text-base py-3.5 hover:scale-105 transition-all duration-300"
                 >
@@ -365,7 +361,7 @@ const AutomotiveDetailsPage: React.FC = () => {
                     const message = vehicle.show_price && vehicle.price > 0
                       ? `Hi! I'm interested in the ${vehicle.model} (${vehicle.brand} ${vehicle.year}) listed for $${vehicle.price.toLocaleString()}. Could you please confirm its availability and provide more details?\n\nYou can view the vehicle here: ${currentUrl}`
                       : `Hi! I'm interested in the ${vehicle.model} (${vehicle.brand} ${vehicle.year}). Could you please provide me with more details about this automotive, including pricing and availability?\n\nYou can view the vehicle here: ${currentUrl}`;
-                    window.open(`https://wa.me/96170994538?text=${encodeURIComponent(message)}`, '_blank');
+                    window.open(`https://wa.me/96176666686?text=${encodeURIComponent(message)}`, '_blank');
                   }}
                   className="btn-primary w-full text-lg py-4 hover:scale-105 transition-all duration-300 diagonal-cut"
                 >
@@ -474,7 +470,7 @@ const AutomotiveDetailsPage: React.FC = () => {
               onClick={() => {
                 const currentUrl = window.location.href;
                 const message = `Hi! I'm very interested in the ${vehicle.model} (${vehicle.brand} ${vehicle.year}). Can we schedule a test drive and discuss pricing?\n\nVehicle details: ${currentUrl}`;
-                window.open(`https://wa.me/96170994538?text=${encodeURIComponent(message)}`, '_blank');
+                window.open(`https://wa.me/96176666686?text=${encodeURIComponent(message)}`, '_blank');
               }}
               className="btn-secondary transition-all duration-300"
             >

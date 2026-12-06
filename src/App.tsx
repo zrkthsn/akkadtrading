@@ -15,6 +15,7 @@ const InventoryPage = React.lazy(() => import('./pages/InventoryPage'));
 const BrandPage = React.lazy(() => import('./pages/BrandPage'));
 const AboutPage = React.lazy(() => import('./pages/AboutPage'));
 const ContactPage = React.lazy(() => import('./pages/ContactPage'));
+const DistributorPage = React.lazy(() => import('./pages/DistributorPage'));
 const AutomotiveDetailsPage = React.lazy(() => import('./pages/AutomotiveDetailsPage'));
 const AdminLoginPage = React.lazy(() => import('./pages/AdminLoginPage').then(m => ({ default: m.AdminLoginPage })));
 const AdminDashboardPage = React.lazy(() => import('./pages/AdminDashboardPage').then(m => ({ default: m.AdminDashboardPage })));
@@ -22,6 +23,8 @@ const AdminLeadsPage = React.lazy(() => import('./pages/AdminLeadsPage').then(m 
 const SymPage = React.lazy(() => import('./pages/SymPage'));
 const SymModelPage = React.lazy(() => import('./pages/SymModelPage'));
 const ShexPage = React.lazy(() => import('./pages/ShexPage'));
+const AkkadPage = React.lazy(() => import('./pages/AkkadPage'));
+const AkkadModelPage = React.lazy(() => import('./pages/AkkadModelPage'));
 
 import { AIChatbot } from './components/AIChatbot';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -68,11 +71,14 @@ function App() {
                           <Route path="sym/shex-125" element={<ShexPage />} />
                           <Route path="sym/:slug" element={<SymModelPage />} />
                           <Route path="shex" element={<Navigate to="/sym/shex-125" replace />} />
+                          <Route path="akkad" element={<AkkadPage />} />
+                          <Route path="akkad/:slug" element={<AkkadModelPage />} />
                           <Route path="inventory" element={<InventoryPage />} />
                           <Route path="inventory/brand/:brand" element={<BrandPage />} />
                           <Route path="inventory/:id" element={<AutomotiveDetailsPage />} />
                           <Route path="vehicle/:id" element={<AutomotiveDetailsPage />} />
                           <Route path="about" element={<AboutPage />} />
+                          <Route path="distributor" element={<DistributorPage />} />
                           <Route path="contact" element={<ContactPage />} />
                           <Route path="admin/login" element={<AdminLoginPage />} />
                           <Route path="admin/dashboard" element={<AdminDashboardPage />} />
@@ -117,8 +123,8 @@ const FooterContent: React.FC = () => {
           <div>
             <h4 className="font-bold mb-4 md:mb-6 text-black text-base md:text-lg">{t('footer.quickLinks')}</h4>
             <ul className="space-y-2 md:space-y-3 text-gray-600 text-sm md:text-base">
-              {(['home', 'sym', 'inventory', 'about', 'contact'] as const).map(key => (
-                <li key={key}><Link to={key === 'home' ? '/' : `/${key}`} className="hover:text-brand-orange transition-colors font-medium">{key === 'sym' ? 'SYM' : key === 'inventory' ? 'All Brands' : t(`nav.${key}` as Parameters<typeof t>[0])}</Link></li>
+              {(['home', 'sym', 'akkad', 'inventory', 'distributor', 'about', 'contact'] as const).map(key => (
+                <li key={key}><Link to={key === 'home' ? '/' : `/${key}`} className="hover:text-brand-orange transition-colors font-medium">{key === 'sym' ? 'SYM' : key === 'akkad' ? 'Akkad Brand' : key === 'inventory' ? 'All Brands' : key === 'distributor' ? 'Become a Distributor' : t(`nav.${key}` as Parameters<typeof t>[0])}</Link></li>
               ))}
             </ul>
           </div>

@@ -119,7 +119,9 @@ const Navigation: React.FC = () => {
   const navItems = [
     { to: '/', label: t('nav.home') },
     { to: '/sym', label: 'SYM' },
+    { to: '/akkad', label: 'Akkad Brand' },
     { to: '/inventory', label: 'All Brands' },
+    { to: '/distributor', label: 'Become a Distributor' },
     { to: '/about', label: t('nav.about') },
     { to: '/contact', label: t('nav.contact') },
   ];

@@ -208,7 +208,7 @@ export const AIChatbot: React.FC = () => {
     };
 
     const location = useLocation();
-    const mainPages = ['/', '/sym', '/inventory', '/about', '/contact'];
+    const mainPages = ['/', '/sym', '/akkad', '/inventory', '/distributor', '/about', '/contact'];
     const isMainPage = mainPages.includes(location.pathname);
 
     const getInitialMessage = (lang: Language): Message => ({
